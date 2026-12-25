@@ -13,7 +13,7 @@ if (list) {
   await puppeteerInstance.close({ silent: true });
 } else {
   let said = 0;
-  await renderMedia({ composition, serveUrl, codec: 'h264', crf: 20, audioBitrate: '192k', x264Preset: 'medium', pixelFormat: 'yuv420p', outputLocation: path.join(out, `khfi-${id}.mp4`), browserExecutable, chromeMode, concurrency: +(process.env.JOBS || 4), onProgress: ({ progress }) => { if (progress - said > .1) { said = progress; console.log(id, Math.round(progress * 100) + '%'); } } });
+  await renderMedia({ composition, serveUrl, codec: 'h264', crf: 20, audioBitrate: '192k', x264Preset: 'medium', pixelFormat: 'yuv420p', colorSpace: 'bt709', outputLocation: path.join(out, `khfi-${id}.mp4`), browserExecutable, chromeMode, concurrency: +(process.env.JOBS || 4), onProgress: ({ progress }) => { if (progress - said > .1) { said = progress; console.log(id, Math.round(progress * 100) + '%'); } } });
 }
 fs.rmSync(serveUrl, { recursive: true, force: true });
 console.log(id, 'done');

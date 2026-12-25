@@ -84,7 +84,7 @@ const poses = ({ W, H, tall }) => {
   const gone = { ...base, y: H * 1.75 };
   const list = [[0, { ...base, ...(tall ? {} : { x: W * .73 }) }], [S.logo.at - 4, gone]];
   for (const s of SCENES) {
-    if (s.clip) list.push([s.at - (s.id === 'map' ? 6 : 0), { ...base, x: tall ? W / 2 : W / 2 + s.side * W * .235, ry: -s.side * (tall ? 5 : 9), rz: s.side * (tall ? .6 : 1.2) }]);
+    if (s.clip) list.push([s.at + ({ map: -6, passport: 9 }[s.id] || 0), { ...base, x: tall ? W / 2 : W / 2 + s.side * W * .235, ry: -s.side * (tall ? 5 : 9), rz: s.side * (tall ? .6 : 1.2) }]);
     else if (s.id !== 'hook' && s.id !== 'logo') list.push([s.at - 6, gone]);
   }
   return list;
