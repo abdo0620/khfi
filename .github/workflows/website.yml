@@ -3,7 +3,7 @@ name: Website
 on:
   push:
     branches: [main]
-    paths-ignore: ['android/**', 'store/**', 'tools/**', 'data/**', 'README.md']
+    paths-ignore: ['video/**', 'android/**', 'store/**', 'tools/**', 'data/**', 'README.md']
   workflow_dispatch:
 permissions:
   contents: read
