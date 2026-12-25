@@ -1,0 +1,661 @@
+// Screen 3: the map of a whole region, with everything there is to do in every town.
+// The region map (js/regions/) is always there; street maps of the towns (js/towns/) load when you come close.
+// Every place gets the same star; js/places/<region>.js (written by tools/update_places.py) decides which places exist.
+window.KhfiCity = (() => {
+  const $ = s => document.querySelector(s), { t: T, number } = window.KhfiLang;
+  window.KhfiLang.apply();
+  const city = $('#city'), ground = $('#ground'), canvas = $('#streets'), pins = $('#pins'), kinds = $('#kinds'), card = $('#card');
+  const calm = matchMedia('(prefers-reduced-motion: reduce)');
+  const IVORY = a => `rgb(251 246 238 / ${a})`;
+  const KNOWN = { tangier: 'Tangier, Rabat, Casablanca', chefchaouen: 'Chefchaouen, Al Hoceima', fes: 'Fes, Meknes, Ifrane', marrakech: 'Marrakech, Ouarzazate, Imlil', essaouira: 'Essaouira, Oualidia, Safi', merzouga: 'Merzouga, Todra, Zagora', agadir: 'Agadir, Taghazout, Tafraoute', dakhla: 'Dakhla, Laayoune, Tarfaya' };
+  const KINDS = { best: 'Must see', gem: 'Hidden gems', history: 'History', museum: 'Museums', craft: 'Crafts & souks', food: 'Food & drink', nature: 'Nature & beaches', water: 'Water sports', ride: 'Rides & treks', tour: 'Guided tours', hammam: 'Hammams', stay: 'Hotels', fun: 'Family & sport' };
+  const GAP = 40;     // stars closer than this many pixels share one star with a number
+  const SPILL = .25;  // how far the drawn streets reach past the screen, so a drag shows no empty edge
+  const sizes = new Map(); // how big each name is on the screen
+  let here = null;    // where the visitor stands, once they have asked for it
+  let now = null;     // { m, places, towns, view, drawn, home, only, open }
+
+  /* ---------- Loading ---------- */
+  const files = {};
+  const script = src => files[src] ??= new Promise((ok, fail) => {
+    const s = document.createElement('script');
+    s.src = src;
+    s.onload = ok;
+    s.onerror = () => { s.remove(); delete files[src]; fail(new Error(`Could not load ${src}`)); };
+    document.head.append(s);
+  });
+  const load = id => Promise.all([script(`js/regions/${id}.js`), script(`js/places/${id}.js`), script('js/towns/index.js'), script(`js/hotels/${id}.js`).catch(() => {}), script('js/advice.js').catch(() => {})]);
+
+  /* ---------- Streets: ivory lines over the region's colour, darker water, zellige in the parks ---------- */
+  function draw() {
+    const { m, deep, view } = now, dpr = Math.min(devicePixelRatio || 1, 2), W = city.clientWidth, H = city.clientHeight;
+    const mx = W * SPILL, my = H * SPILL, w = Math.round((W + 2 * mx) * dpr), h = Math.round((H + 2 * my) * dpr);
+    if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    Object.assign(canvas.style, { left: -mx + 'px', top: -my + 'px', width: W + 2 * mx + 'px', height: H + 2 * my + 'px', transform: '' });
+    const c = canvas.getContext('2d'), { s } = view, x = view.x + mx, y = view.y + my;
+    c.setTransform(1, 0, 0, 1, 0, 0);
+    c.clearRect(0, 0, w, h);
+    c.lineJoin = c.lineCap = 'round';
+    const tile = c.createPattern(m.tile ??= zellige(dpr), 'repeat');
+    // One map of streets or of the region; k is its scale compared with the region's.
+    const layer = (m, k, x, y) => {
+      const z = s * k, path = m.paths ??= Object.fromEntries(['land', 'sea', 'coast', 'lake', 'green', 'sand', 'river', 'rail', 'minor', 'mid', 'major'].map(n => [n, m[n] && new Path2D(m[n])]));
+      c.setTransform(dpr * z, 0, 0, dpr * z, dpr * x, dpr * y);
+      const fill = (n, style) => { if (path[n]) { c.fillStyle = style; c.fill(path[n], 'evenodd'); } };
+      const line = (n, width, a) => { if (path[n]) { c.lineWidth = width / z; c.strokeStyle = IVORY(a); c.stroke(path[n]); } };
+      tile.setTransform(new DOMMatrix().scale(1 / z / dpr));
+      return { path, fill, line };
+    };
+        const rail = (line, w, k = 1) => { c.setLineDash([5 / s / k, 4 / s / k]); line('rail', w, .8); c.setLineDash([]); };
+    const closer = Math.max(1, Math.sqrt(s / now.home.s)), towns = now.towns.filter(t => t.map && t.near);
+    const { path, fill, line } = layer(m, 1, x, y);
+    c.globalAlpha = .8; fill('land', deep); c.globalAlpha = 1; // the landscape behind shows only faintly through the land
+    fill('land', IVORY(.13));
+    if (m.relief?.complete && m.relief.naturalWidth) c.drawImage(m.relief, 0, 0, m.w, m.h);
+    fill('sand', IVORY(.1));
+    fill('green', IVORY(.07));
+    if (closer < 5) fill('green', tile);
+    // Where a street map is showing, it takes the place of the region's rough roads.
+    if (towns.length) {
+      c.save();
+      const hole = new Path2D();
+      hole.rect(-x / s, -y / s, w / dpr / s, h / dpr / s);
+      for (const t of towns) hole.rect(t.x, t.y, t.w, t.h);
+      c.clip(hole, 'evenodd');
+    }
+    c.globalAlpha = .82; fill('lake', deep); c.globalAlpha = 1;
+    line('lake', 1, .6);
+    line('river', .7 * Math.min(2.4, closer), .3);
+    rail(line, 1);
+    if (closer > 1.4) line('minor', 1.2, .34);
+    line('mid', Math.min(1.8, .6 * closer), .42);
+    line('major', Math.min(2.6, 1 * closer), .6);
+    if (path.coast) line('coast', 2, .9);
+    if (towns.length) c.restore();
+    for (const t of towns) {
+      c.save();
+      const { fill, line } = layer(t.map, t.k, x + t.x * s, y + t.y * s), near = Math.min(2.2, Math.max(1, Math.sqrt(s * m.ky / 110.8 / 90)));
+      c.beginPath(); c.rect(0, 0, t.map.w, t.map.h); c.clip();
+      if (t.map.sea) { c.fillStyle = deep; c.fill(new Path2D(t.map.sea), 'evenodd'); }
+      fill('sand', IVORY(.12));
+      fill('green', IVORY(.1));
+      fill('green', tile);
+      c.globalAlpha = .82; fill('lake', deep); c.globalAlpha = 1;
+      line('lake', 1.2, .7);
+      rail(line, 1.4, t.k);
+      line('minor', .8 * near, .3);
+      line('mid', 1.3 * near, .5);
+      line('major', 2.4 * near, .75);
+      line('coast', 2.5, .95);
+      c.restore();
+    }
+    label(c, dpr, mx, my, W, H, towns);
+    now.drawn = { ...view };
+  }
+
+  // Names written on the map itself: towns, mountains, water, quarters and streets. Stars and their names go first.
+  const FONT = { 0: '700 17px', 1: '600 14px', 2: '500 12px', 3: '500 11.5px', 4: 'italic 500 12.5px', 5: 'italic 500 11.5px', 6: '600 13px', 7: '500 11.5px' };
+  const FROM = [0, 6, 28, 10, 7, 16, 0, 0]; // pixels per km from which each kind of name is worth showing
+  function label(c, dpr, mx, my, W, H, towns) {
+    const { m, view: v } = now, zoom = v.s * m.ky / 110.8, taken = [...(now.taken || [])], x0 = -mx, x1 = W + mx, y0 = -my, y1 = H + my;
+    const free = b => taken.every(t => b[2] < t[0] || b[0] > t[2] || b[3] < t[1] || b[1] > t[3]);
+    c.setTransform(dpr, 0, 0, dpr, dpr * mx, dpr * my);
+    c.textAlign = 'center'; c.textBaseline = 'middle';
+    c.lineWidth = 3; c.strokeStyle = now.deep;
+    const write = (x, y, kind, text, turn = 0) => {
+      if (x < x0 || x > x1 || y < y0 || y > y1) return;
+      c.font = `${FONT[kind]} "El Messiri",system-ui,sans-serif`;
+      const w = c.measureText(text).width, a = turn * Math.PI / 180, bw = (Math.abs(Math.cos(a)) * w + Math.abs(Math.sin(a)) * 13) / 2 + 4, bh = (Math.abs(Math.sin(a)) * w + Math.abs(Math.cos(a)) * 13) / 2 + 3;
+      const dy = kind === 3 ? 11 : 0, box = [x - bw, y + dy - bh - (kind === 3 ? 12 : 0), x + bw, y + dy + bh];
+      if (!free(box)) return;
+      taken.push(box);
+      c.save();
+      c.translate(x, y + dy); c.rotate(a);
+      c.globalAlpha = kind < 2 ? .95 : .8;
+      c.strokeText(text, 0, 1);
+      c.fillStyle = IVORY(1);
+      c.fillText(text, 0, 1);
+      if (kind === 3) c.fill(new Path2D('M-4 -8L0 -15L4 -8z'));
+      c.restore();
+    };
+    const said = new Set(now.shown.filter(p => p.side).map(p => p.text)); // already written beside a star
+    for (const [x, y, kind, text] of m.names) if (zoom > FROM[kind] && !said.has(text)) write(x * v.s + v.x, y * v.s + v.y, kind, text);
+    if (zoom > 70) for (const t of towns) for (const [x, y, kind, text, turn] of t.map.names || []) {
+      if (zoom < (kind === 6 ? 90 : 190)) continue;
+      write((t.x + x * t.k) * v.s + v.x, (t.y + y * t.k) * v.s + v.y, kind, text, turn);
+    }
+  }
+
+  // Street maps are only worth loading once streets can be told apart.
+  function approach() {
+    const { view: v } = now, W = city.clientWidth, H = city.clientHeight, me = now;
+    for (const t of now.towns) {
+      const near = v.s * now.m.ky / 110.8 > 20; // more than 20 pixels per km
+      t.near = near && t.x * v.s + v.x < W * 1.25 && (t.x + t.w) * v.s + v.x > -W * .25 && t.y * v.s + v.y < H * 1.25 && (t.y + t.h) * v.s + v.y > -H * .25;
+      if (!t.near || t.map || t.asked) continue;
+      t.asked = true;
+      script(`js/towns/${t.n}.js`).then(() => {
+        t.map = window.KHFI_STREETS[t.n];
+        t.k = now?.m.ky ? me.m.ky / t.map.ky : 1;
+        if (now === me) { arrange(); draw(); }
+      }, () => { t.asked = false; });
+    }
+  }
+
+  function zellige(dpr) {
+    const t = document.createElement('canvas'), n = 22 * dpr;
+    t.width = t.height = n;
+    const c = t.getContext('2d');
+    c.scale(n / 40, n / 40);
+    c.strokeStyle = IVORY(.42); c.lineWidth = 1.6;
+    c.stroke(new Path2D('M20 6l4.1 4.1h5.8v5.8L34 20l-4.1 4.1v5.8h-5.8L20 34l-4.1-4.1h-5.8v-5.8L6 20l4.1-4.1v-5.8h5.8zM20 0v6M20 34v6M0 20h6M34 20h6M0 0l10.1 10.1M40 0L29.9 10.1M0 40l10.1-10.1M40 40L29.9 29.9'));
+    return t;
+  }
+
+  /* ---------- The view: where the map sits on the screen, in pixels ---------- */
+  const beside = () => matchMedia('(min-width: 800px), (orientation: landscape)').matches; // the card opens at the side, not from below
+  const room = () => { // the part of the screen that is free for places
+    const W = city.clientWidth, H = city.clientHeight;
+    const r = { l: 0, t: $('#city-hint').getBoundingClientRect().bottom, r: W, b: $('#tools').getBoundingClientRect().top };
+    if (now.open) { if (beside()) r.r = W - card.offsetWidth - 16; else r.b = H - card.offsetHeight; }
+    return r;
+  };
+  function clamp(v) {
+    const { m } = now, W = city.clientWidth, H = city.clientHeight;
+    const s = Math.min(Math.max(v.s, now.least), now.closest), M = 90; // the region may be dragged until only M pixels of it are left
+    const keep = (p, size, max, slack, start = 0) => Math.min(max - M - slack, Math.max(M + start - size, p));
+    return { s, x: keep(v.x, m.w * s, W, now.open && beside() ? card.offsetWidth : 0), y: keep(v.y, m.h * s, H, now.open && !beside() ? card.offsetHeight : 0, now.top) };
+  }
+  function fit(places, r, closest = Infinity) {
+    const xs = places.map(p => p.x), ys = places.map(p => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+    const padX = Math.min(64, (r.r - r.l) * .16), tight = r.b - r.t < 260, padT = tight ? 14 : 34, padB = tight ? 24 : 50;
+    const s = Math.min((r.r - r.l - 2 * padX) / Math.max(x1 - x0, 1), (r.b - r.t - padT - padB) / Math.max(y1 - y0, 1), closest);
+    return { s, x: (r.l + r.r) / 2 - (x0 + x1) / 2 * s, y: (r.t + padT + r.b - padB) / 2 - (y0 + y1) / 2 * s };
+  }
+
+  // The row of photos steps aside when the map is looked at closely, or when one kind is chosen.
+  function strip() {
+    const hide = now.only !== 'best' || now.home && now.view.s > now.home.s * 1.3;
+    if (city.classList.contains('near') === hide) return;
+    city.classList.toggle('near', hide);
+    now.low = $('#tools').getBoundingClientRect().top;
+  }
+  const fits = p => now.only === 'best' ? p.best : now.only ? p.kind === now.only : p.kind !== 'stay'; // hotels show when asked for
+
+  let redraw = 0, flight = 0, arrival = 0;
+  function look(v, settled) {
+    now.view = clamp(v);
+    strip();
+    const a = now.view, d = now.drawn;
+    approach();
+    clearTimeout(redraw);
+    if (settled || !d) { arrange(); draw(); return; }
+    {
+      const mx = city.clientWidth * SPILL, my = city.clientHeight * SPILL, k = a.s / d.s;
+      canvas.style.transform = `translate(${a.x + mx - (d.x + mx) * k}px,${a.y + my - (d.y + my) * k}px) scale(${k})`;
+      redraw = setTimeout(() => { if (now) { arrange(); draw(); } }, 140);
+    }
+    arrange();
+  }
+  function fly(to) {
+    cancelAnimationFrame(flight);
+    to = clamp(to);
+    if (calm.matches) return look(to, true);
+    const from = { ...now.view }, W = city.clientWidth / 2, H = city.clientHeight / 2, t0 = performance.now();
+    const mid = v => [(W - v.x) / v.s, (H - v.y) / v.s], [ax, ay] = mid(from), [bx, by] = mid(to);
+    const run = t => {
+      if (!now) return;
+      const k = Math.min(1, (t - t0) / 520), e = 1 - (1 - k) ** 3, s = from.s * (to.s / from.s) ** e;
+      const f = Math.abs(1 / to.s - 1 / from.s) < 1e-9 ? e : (1 / s - 1 / from.s) / (1 / to.s - 1 / from.s); // keeps the target on a straight path
+      look({ s, x: W - (ax + (bx - ax) * f) * s, y: H - (ay + (by - ay) * f) * s }, k === 1);
+      if (k < 1) flight = requestAnimationFrame(run);
+    };
+    flight = requestAnimationFrame(run);
+  }
+
+  /* ---------- Stars: same for every place; crowded ones share a star with a number ---------- */
+  function make(p) {
+    const button = p.button = el('button', 'pin'), star = el('i');
+    p.number = el('b'); p.label = el('span', '', p.name);
+    button.type = 'button';
+    button.style.setProperty('--wait', 300 + Math.min(pins.childElementCount, 24) * 25 + 'ms');
+    star.append(icon('star'), icon(p.kind), p.number);
+    star.firstChild.classList.add('star8');
+    button.append(star, p.label);
+    button.addEventListener('click', () => press(p));
+    button.classList.toggle('sel', p === now.open);
+    button.classList.toggle('gem', p.kind === 'gem');
+    pins.append(button);
+    p.count = 1; p.text = p.name; p.on = true; p.side = '';
+  }
+  // Which town most of these places are in, for the name below a shared star.
+  const around = group => {
+    const n = {};
+    let best = null;
+    for (const p of group) if (p.town && (n[p.town] = (n[p.town] || 0) + 1) > (n[best] || 0)) best = p.town;
+    return best;
+  };
+  function arrange() {
+    const { view: v, places, only, open } = now, W = city.clientWidth, H = city.clientHeight, leads = [], cells = new Map();
+    const pool = places.filter(p => fits(p) || p === open);
+    if (open && pool.includes(open)) { pool.splice(pool.indexOf(open), 1); pool.unshift(open); } // the open place always shows as itself
+    for (const p of pool) {
+      p.sx = p.x * v.s + v.x; p.sy = p.y * v.s + v.y; p.group = [p];
+      const cx = Math.floor(p.sx / GAP), cy = Math.floor(p.sy / GAP);
+      let lead = null;
+      for (let i = -1; i < 2 && !lead; i++) for (let j = -1; j < 2 && !lead; j++)
+        lead = cells.get(`${cx + i},${cy + j}`)?.find(q => Math.abs(q.sx - p.sx) < GAP && Math.abs(q.sy - p.sy) < GAP && q !== open);
+      if (lead) lead.group.push(p);
+      else {
+        leads.push(p);
+        const key = `${cx},${cy}`;
+        cells.has(key) ? cells.get(key).push(p) : cells.set(key, [p]);
+      }
+    }
+    const shown = leads.filter(p => p.sx > -40 && p.sx < W + 40 && p.sy > -40 && p.sy < H + 40), live = new Set(shown);
+    for (const p of now.shown) if (!live.has(p)) { p.on = false; p.button.hidden = true; }
+    now.shown = shown;
+    for (const p of shown) {
+      if (!p.button) make(p);
+      if (!p.on) { p.on = true; p.button.hidden = false; }
+      p.button.style.transform = `translate(${p.sx}px,${p.sy}px)`;
+      const n = p.group.length, text = n > 1 ? around(p.group) || p.name : p.name;
+      if (p.count !== n) {
+        p.count = n;
+        p.button.classList.toggle('many', n > 1);
+        p.number.textContent = n > 1 ? n : '';
+      }
+      const gold = n > 1 && p.group.some(q => q.kind === 'gem');
+      if (p.gold !== gold) { p.gold = gold; p.button.classList.toggle('gold', gold); } // a hidden gem is somewhere in this group
+      if (p.text !== text) { p.text = text; p.label.textContent = T(text); }
+      const say = n > 1 ? T(only === 'stay' ? '{n} hotels around {place}' : '{n} things to do around {place}', { n, place: T(text) }) : `${T(p.name)}, ${T(KINDS[p.kind])}`;
+      if (p.aria !== say) { p.aria = say; p.button.setAttribute('aria-label', say); }
+    }
+    // Names go below their star, first come first served, wherever they cover nothing. Sizes are measured once per name.
+    const fresh = shown.filter(p => !sizes.has(p.text));
+    for (const [text, w, h] of fresh.map(p => [p.text, p.label.offsetWidth, p.label.offsetHeight])) if (w) sizes.set(text, [w, h]);
+    const taken = shown.map(p => [p.sx - 14, p.sy - 16, p.sx + 14, p.sy + 16]), free = b => taken.every(t => b[2] < t[0] || b[0] > t[2] || b[3] < t[1] || b[1] > t[3]);
+    const named = new Set(), weight = p => (p === open) * 1e6 + p.group.length + !!p.top * .5;
+    for (const p of [...shown].sort((a, b) => weight(b) - weight(a))) {
+      const many = p.group.length > 1, [wide, tall] = sizes.get(p.text) || [120, 34], w = wide / 2 + 3, x = p.sx, y = p.sy;
+      let side = '';
+      if (!many || !named.has(p.text)) { // a town's name appears once, on its biggest star
+        const spots = { below: [x - w, y + 18, x + w, y + 18 + tall], above: [x - w, y - 18 - tall, x + w, y - 18], right: [x + 19, y - tall / 2, x + 22 + wide, y + tall / 2], left: [x - 22 - wide, y - tall / 2, x - 19, y + tall / 2] };
+        for (const k in spots) {
+          const b = spots[k];
+          if (b[0] > 2 && b[2] < W - 2 && b[1] > now.top && b[3] < now.low && free(b)) { side = k; taken.push(b); if (many) named.add(p.text); break; }
+        }
+      }
+      if (p.side !== side) { p.side = side; if (side) p.button.dataset.side = side; p.button.classList.toggle('said', !!side); }
+    }
+    now.taken = taken;
+    if (here) {
+      if (here.dot.parentNode !== pins) pins.append(here.dot);
+      here.dot.style.transform = `translate(${(here.at[0] - now.m.x0) * now.m.kx * v.s + v.x}px,${(now.m.y1 - here.at[1]) * now.m.ky * v.s + v.y}px)`;
+    }
+  }
+
+  function press(p) {
+    if (p.group.length === 1) return show(p);
+    const r = room(), to = fit(p.group, r, now.closest), spread = q => Math.max(...['x', 'y'].map(a => Math.max(...q.map(o => o[a])) - Math.min(...q.map(o => o[a]))));
+    if (spread(p.group) * now.closest < GAP || now.view.s > now.closest * .98) return list(p.group); // cannot be told apart on the map
+    to.s = Math.min(now.closest, Math.max(to.s, now.view.s * 1.6));
+    const cx = p.group.reduce((t, o) => t + o.x, 0) / p.group.length, cy = p.group.reduce((t, o) => t + o.y, 0) / p.group.length;
+    if (to.s > fit(p.group, r).s) { to.x = (r.l + r.r) / 2 - cx * to.s; to.y = (r.t + r.b) / 2 - cy * to.s; }
+    fly(to);
+  }
+
+  /* ---------- The card ---------- */
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text) e.textContent = T(text); return e; };
+  const icon = k => { const t = document.createElement('template'); t.innerHTML = `<svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#k-${k}"/></svg>`; return t.content.firstChild; };
+  const km = (a, b) => Math.hypot((a[0] - b[0]) * 111.32 * Math.cos(a[1] * Math.PI / 180), (a[1] - b[1]) * 110.8);
+
+  const long = d => d < 1 ? `${Math.max(50, Math.round(d * 20) * 50)} m` : `${number(d, d < 10 ? 1 : 0)} km`;
+  const walk = d => Math.max(5, Math.round(d * 1.35 / 4.5 * 12) * 5); // minutes: streets are about a third longer than a straight line
+
+  function way(p) {
+    const t = now.places && (now.centres[p.town] || null);
+    if (!t) return T('Far from any town. Go with a local guide.');
+    const c = Array.isArray(t) ? { name: T('the centre of {town}', { town: T(p.town) }), at: t } : { name: T(t.name), at: t.at }, d = km(p.at, c.at);
+    if (d < .12) return T('Right beside {place}.', { place: c.name });
+    const angle = Math.atan2((p.at[0] - c.at[0]) * Math.cos(c.at[1] * Math.PI / 180), p.at[1] - c.at[1]) * 180 / Math.PI;
+    const side = ['north', 'north-east', 'east', 'south-east', 'south', 'south-west', 'west', 'north-west'][Math.round(angle / 45 + 8) % 8];
+    const how = p.way ? T(p.way) : d < 2.5 ? T('About {n} minutes on foot.', { n: walk(d) }) : T('Best by taxi or car.');
+    return T('{far} {side} of {place}, in a straight line.', { far: long(d), side: T(side), place: c.name + (c.name.includes(T(p.town)) ? '' : `, ${T(p.town)}`) }) + ' ' + how;
+  }
+
+  function lift(title, body, p) {
+    now.open = p; now.asked = true;
+    card.replaceChildren(...body);
+    const x = el('button', 'shut');
+    x.type = 'button';
+    x.setAttribute('aria-label', 'Close');
+    x.innerHTML = '<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-6-6L6 6M6-6L-6 6"/></svg>';
+    x.addEventListener('click', shut);
+    card.prepend(x);
+    card.setAttribute('aria-label', title);
+    card.scrollTop = 0;
+    card.inert = false;
+    city.classList.add('reading');
+    for (const q of now.places) q.button?.classList.toggle('sel', q === p);
+    card.focus({ preventScroll: true });
+  }
+
+  // Where a hotel stands: how far the main sights are, and how much there is to do on foot.
+  function position(h, places) {
+    const sights = places.filter(p => p.top && p.kind !== 'stay').map(p => [km(p.at, h.at), p]).sort((a, b) => a[0] - b[0]).slice(0, 2);
+    const near = places.filter(p => p.kind !== 'stay' && km(p.at, h.at) < 1).length;
+    return [sights.length && T('{list}, in a straight line.', { list: sights.map(([d, p]) => T('{far} from {place}', { far: long(d), place: T(p.name) })).join(', ') }), near && T(near > 1 ? '{n} things to do within 1 km.' : '1 thing to do within 1 km.', { n: near })].filter(Boolean).join(' ');
+  }
+  // Today's prices and guest scores are only on the booking sites.
+  const prices = h => {
+    const q = encodeURIComponent([h.name, h.town, 'Morocco'].filter(Boolean).join(' '));
+    return [['Prices and reviews', `https://www.google.com/travel/search?q=${q}`], ['Booking.com', `https://www.booking.com/searchresults.html?ss=${q}`]];
+  };
+  const credit = h => {
+    const s = el('small', '', 'From '), a = el('a', '', 'Wikivoyage');
+    a.href = `https://en.wikivoyage.org/wiki/${encodeURIComponent(h.page)}`; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    s.append(a, T(', CC BY-SA 4.0. Shortened.'));
+    return s;
+  };
+
+  const month = d => new Date(d.slice(0, 7) + '-15T12:00').toLocaleDateString(window.KhfiLang.lang, { month: 'long', year: 'numeric' });
+  function show(p, near = 0) {
+    const body = [], face = el('div', 'face'), text = el('div', 'text');
+    face.append(icon(p.kind));
+    if (p.photo) {
+      const img = new Image();
+      img.alt = p.name;
+      img.onload = () => img.classList.add('in');
+      img.onerror = () => { img.remove(); text.querySelector('.by')?.remove(); }; // the pattern and icon stay
+      img.src = `assets/places/${p.photo}.jpg`;
+      face.append(img);
+    }
+    const stay = p.kind === 'stay';
+    const part = (title, ...what) => { const s = el('section'); s.append(el('h4', '', title), ...what.map(w => typeof w === 'string' ? el('p', '', w) : w)); text.append(s); };
+    if (p.kind === 'gem') face.classList.add('gem');
+    text.append(el('span', 'kind', p.kind === 'gem' ? 'Hidden gem' : stay ? T(p.type[0].toUpperCase() + p.type.slice(1)) : KINDS[p.kind]), el('h3', '', p.name));
+    text.append(window.KhfiMe.actions(p, now.id));
+    if (!stay) text.append(p.idea ? el('p', 'sure', T('Checked by the KHFI team, {date}', { date: month(p.checked) })) : p.checked ? el('p', 'sure', T('Checked by a local, {date}', { date: month(p.checked) })) : el('p', 'unsure', 'Not checked by a local yet'));
+    if (!stay && !p.idea) text.append(window.KhfiPeople.check(p, now.id));
+    if (p.warn) { part('Warning', p.warn); text.lastChild.classList.add('warn'); }
+    if (!stay) part('What to do', p.activity);
+    if (p.hours) {
+      const { open, price, from, date } = p.hours, s = el('small', '', T('Seen in {date}. Ask before you go.', { date: month(date) }) + ' '), a = el('a', '', 'Source');
+      if (from) { a.href = from; a.target = '_blank'; a.rel = 'noopener noreferrer'; s.append(a); }
+      part('Opening hours and price', ...[open, price].filter(Boolean), s);
+    }
+    if (p.note) part('What travellers say', p.note, credit(p));
+    if (stay) part('Position', position(p, now.places));
+    if (p.history) part('History', p.history);
+    if (p.town) part('Where', p.town);
+    if (p.company) part('Company', p.company);
+    else if (p.offers) {
+      const near = now.places.filter(q => q.company && q.kind === p.offers && km(q.at, p.at) < 40).sort((a, b) => km(a.at, p.at) - km(b.at, p.at)).slice(0, 4);
+      if (near.length) part('Companies nearby', rows(near));
+    }
+    part('How to get there', way(p));
+    const solo = window.KHFI_ADVICE?.kinds[p.kind];
+    if (solo) part('Going on your own', solo);
+    const reach = el('ul', 'reach'), line = (label, text, href) => {
+      const li = el('li'), a = el('a', '', text);
+      a.href = href;
+      if (href.startsWith('http')) { a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+      li.append(el('span', '', label), a);
+      reach.append(li);
+    };
+    if (p.tel) line('Phone', p.tel, 'tel:' + p.tel.replace(/[^+\d]/g, ''));
+    if (p.tel2) line('Phone 2', p.tel2, 'tel:' + p.tel2.replace(/[^+\d]/g, ''));
+    if (p.mail) line('Email', p.mail, 'mailto:' + p.mail);
+    if (p.web) line('Website', new URL(p.web).hostname.replace(/^www\./, ''), p.web);
+    if (p.page) line('Facebook', 'Open their page', p.page);
+    if (p.insta) line('Instagram', 'Open their page', p.insta);
+    if (reach.childElementCount) part('Contact', reach);
+    const links = el('nav');
+    const link = (label, href) => { const a = el('a', '', label); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; links.append(a); };
+    const spot = p.company || stay ? encodeURIComponent([p.name, p.town, 'Morocco'].filter(Boolean).join(', ')) : `${p.at[1]},${p.at[0]}`;
+    link('Google Maps', `https://www.google.com/maps/search/?api=1&query=${spot}`);
+    if (stay) for (const [label, href] of prices(p)) link(label, href);
+    link('Directions', `https://www.google.com/maps/dir/?api=1&destination=${p.at[1]},${p.at[0]}`);
+    // Travellers' own videos and pictures of the place, one tap away.
+    const look = encodeURIComponent(`${p.name}${p.town && !p.name.includes(p.town) ? ' ' + p.town : ''} Morocco`);
+    link('Videos', `https://www.youtube.com/results?search_query=${look}`);
+    link('Photos', `https://www.google.com/search?udm=2&q=${look}`);
+    if (p.seen) link(/youtube/.test(p.seen) ? 'Seen on YouTube' : 'Read about it', p.seen);
+    text.append(links, window.KhfiMe.report(p, now.id, now.updated));
+    if (p.photo && p.by) text.append(el('small', 'by', T('Photo: {by}', { by: p.by })));
+    if (!p.top && !p.idea) text.append(el('small', '', T('From open map data, {date}. Check details before you go.', { date: now.updated })));
+    body.push(face, text);
+    lift(p.name, body, p);
+    // Bring the star into the part of the map the card leaves free.
+    const r = room(), s = Math.max(now.view.s, now.home.s * (p.top ? 1.6 : 1), near);
+    fly({ s, x: (r.l + r.r) / 2 - p.x * s, y: (r.t + r.b) / 2 - p.y * s });
+  }
+
+  function rows(places) {
+    const ul = el('ul');
+    for (const p of places) {
+      const li = el('li'), b = el('button');
+      b.type = 'button';
+      b.append(icon(p.kind), el('span', '', p.name));
+      b.addEventListener('click', () => { if (!fits(p)) filter(null); show(p); });
+      li.append(b);
+      ul.append(li);
+    }
+    return ul;
+  }
+  function list(group) {
+    const text = el('div', 'text');
+    const title = T(group[0].kind === 'stay' ? '{n} hotels here' : '{n} things to do here', { n: group.length });
+    text.append(el('h3', '', title), rows(group));
+    lift(title, [text], null);
+  }
+  function shut() {
+    if (window.KhfiPlan?.shut()) return true;
+    if (seeking()) { seek(false); return true; }
+    if (!now?.asked) return false;
+    const p = now.open;
+    now.open = null; now.asked = false;
+    city.classList.remove('reading');
+    card.inert = true;
+    p?.button?.classList.remove('sel');
+    look(now.view, true);
+    if (p?.on && p.button) p.button.focus({ preventScroll: true, focusVisible: false });
+    return true;
+  }
+
+  function filter(k) {
+    now.only = k;
+    for (const b of kinds.children) b.setAttribute('aria-pressed', b.dataset.kind === (k || 'all'));
+    if (now.asked) shut();
+    if (k === 'best') return fly(now.home);
+    strip();
+    fly(k ? fit(now.places.filter(fits), room(), now.closest * .3) : fit(now.corners, room()));
+  }
+
+  /* ---------- Drag, pinch, wheel ---------- */
+  const fingers = new Map();
+  let grip = null, dragged = false;
+  const hold = () => {
+    const f = [...fingers.values()], x = f.reduce((t, p) => t + p[0], 0) / f.length, y = f.reduce((t, p) => t + p[1], 0) / f.length;
+    grip = f.length ? { x, y, gap: f.length > 1 ? Math.hypot(f[0][0] - f[1][0], f[0][1] - f[1][1]) : 0, view: { ...now.view } } : null;
+  };
+  const zoom = (k, x, y, v = now.view) => {
+    const s = Math.min(Math.max(v.s * k, now.least), now.closest), q = s / v.s;
+    return { s, x: x - (x - v.x) * q, y: y - (y - v.y) * q };
+  };
+  ground.parentNode.addEventListener('pointerdown', e => {
+    if (!now || !e.target.closest('#ground, #pins') || e.button) return;
+    cancelAnimationFrame(flight);
+    if (!fingers.size) dragged = false;
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    hold();
+  });
+  addEventListener('pointermove', e => {
+    if (!now || !fingers.has(e.pointerId)) return;
+    fingers.set(e.pointerId, [e.clientX, e.clientY]);
+    const before = grip, f = [...fingers.values()], x = f.reduce((t, p) => t + p[0], 0) / f.length, y = f.reduce((t, p) => t + p[1], 0) / f.length;
+    if (!dragged && f.length < 2 && Math.hypot(x - before.x, y - before.y) < 6) return;
+    dragged = true;
+    const k = before.gap ? Math.hypot(f[0][0] - f[1][0], f[0][1] - f[1][1]) / before.gap : 1, v = zoom(k, before.x, before.y, before.view);
+    look({ s: v.s, x: v.x + x - before.x, y: v.y + y - before.y });
+  });
+  for (const type of ['pointerup', 'pointercancel']) addEventListener(type, e => { if (fingers.delete(e.pointerId) && now) hold(); });
+  city.addEventListener('click', e => { if (dragged) { dragged = false; if (e.target.closest('#ground, #pins')) { e.stopPropagation(); e.preventDefault(); } } }, true);
+  ground.addEventListener('click', () => now?.asked && shut());
+  ground.addEventListener('dblclick', e => now && fly(zoom(2.2, e.clientX, e.clientY)));
+  city.addEventListener('wheel', e => {
+    if (!now || e.target.closest('#card, #tools, #search, #plan')) return;
+    e.preventDefault();
+    cancelAnimationFrame(flight);
+    look(zoom(Math.exp(-e.deltaY * (e.ctrlKey ? .01 : .0022)), e.clientX, e.clientY));
+  }, { passive: false });
+  city.addEventListener('keydown', e => {
+    if (!now || e.target.closest('#card, #search, #plan')) return;
+    const W = city.clientWidth, H = city.clientHeight, v = now.view, step = { ArrowLeft: [90, 0], ArrowRight: [-90, 0], ArrowUp: [0, 90], ArrowDown: [0, -90] }[e.key];
+    if (e.key === '+' || e.key === '=') fly(zoom(1.7, W / 2, H / 2));
+    else if (e.key === '-') fly(zoom(1 / 1.7, W / 2, H / 2));
+    else if (step) { e.preventDefault(); look({ s: v.s, x: v.x + step[0], y: v.y + step[1] }); }
+  });
+
+  /* ---------- Open, close ---------- */
+  function layout() {
+    if (!now || !city.clientWidth) return;
+    sizes.clear();
+    const was = now.open;
+    now.open = null;
+    city.classList.toggle('near', now.only !== 'best');
+    const r = room();
+    now.top = r.t; now.low = r.b;
+    // Close enough to tell neighbours apart: 1.5 pixels per metre.
+    now.closest = 1500 * 110.8 / now.m.ky;
+    const m = now.m, home = fit(now.corners = [{ x: m.w * .03, y: m.h * .02 }, { x: m.w * .97, y: m.h * .98 }], r);
+    now.least = home.s * .85;
+    now.home = clamp(home);
+    now.open = was;
+    look(now.home, true);
+    if (was) { const q = room(), s = now.view.s; look({ s, x: (q.l + q.r) / 2 - was.x * s, y: (q.t + q.b) / 2 - was.y * s }, true); }
+  }
+
+  // Call after load(id) has finished.
+  function open(id, deep) {
+    const m = window.KHFI_STREETS[id], d = window.KHFI_PLACES[id];
+    city.style.setProperty('--deep', deep);
+    $('#city-name').textContent = T(d.name);
+    $('#city-hint').textContent = KNOWN[id].split(', ').map(s => T(s)).join(', ');
+    fingers.clear();
+    now = { id, m, deep, centres: d.towns, shown: [], updated: d.updated, only: 'best', open: null, asked: false, drawn: null };
+    if (!m.relief) {
+      m.relief = new Image();
+      m.relief.onload = () => now?.m === m && draw(); // hills appear when they have arrived
+      m.relief.src = `assets/relief/${id}.webp`;
+    }
+    now.places = [...d.places.filter(p => !window.KhfiPeople.gone(id, p)), ...window.KhfiPeople.places(id), ...(window.KHFI_HOTELS?.[id] || []).map(h => ({ ...h, kind: 'stay' }))].map(p => ({ ...p, x: (p.at[0] - m.x0) * m.kx, y: (m.y1 - p.at[1]) * m.ky }));
+    now.places.sort((a, b) => !!b.top - !!a.top);
+    // The fifteen to start with: the best known with a photo, and a few hidden gems.
+    const top = now.places.filter(p => p.top && !p.warn).sort((a, b) => !!b.photo - !!a.photo), gems = top.filter(p => p.kind === 'gem');
+    const best = [...top.filter(p => p.kind !== 'gem').slice(0, 15 - Math.min(5, gems.length)), ...gems].slice(0, 15);
+    for (const p of best) p.best = true;
+    now.towns = window.KHFI_TOWNS.map(([a, b, c, e], n) => ({ n, x: (a - m.x0) * m.kx, y: (m.y1 - e) * m.ky, w: (c - a) * m.kx, h: (e - b) * m.ky, map: window.KHFI_STREETS[n] })).filter(t => t.x < m.w && t.x + t.w > 0 && t.y < m.h && t.y + t.h > 0);
+    for (const t of now.towns) if (t.map) t.k = m.ky / t.map.ky;
+    pins.replaceChildren();
+    window.KhfiMe.strip(id, best);
+    kinds.replaceChildren(...['best', null, ...Object.keys(KINDS).slice(1)].flatMap(k => {
+      const n = now.places.filter(p => k === 'best' ? p.best : k ? p.kind === k : p.kind !== 'stay').length;
+      if (!n) return [];
+      const b = el('button');
+      b.type = 'button';
+      b.dataset.kind = k || 'all';
+      if (k) b.append(icon(k === 'best' ? 'star' : k));
+      b.append(el('span', '', k ? KINDS[k] : 'See all'), el('b', '', String(n)));
+      b.setAttribute('aria-pressed', k === 'best');
+      b.addEventListener('click', () => { filter(now.only === k ? 'best' : k); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); });
+      return [b];
+    }));
+    kinds.scrollLeft = 0;
+    city.classList.remove('reading');
+    card.inert = true;
+    layout();
+    city.inert = false;
+    document.body.classList.add('away');
+    city.classList.add('arriving'); // the stars pop in once, not again each time the map moves
+    clearTimeout(arrival);
+    arrival = setTimeout(() => city.classList.remove('arriving'), 1500);
+  }
+
+  function close() {
+    window.KhfiPlan?.shut();
+    if (seeking()) seek(false);
+    document.body.classList.remove('away');
+    city.classList.remove('reading');
+    city.inert = true;
+    clearTimeout(redraw);
+    cancelAnimationFrame(flight);
+    now = null;
+  }
+
+  // Go straight to one place, for the search.
+  function reveal(name, at) {
+    const p = now?.places.find(q => q.name === name && q.at[0] === at[0] && q.at[1] === at[1]);
+    if (!p) return;
+    if (!fits(p)) filter(p.kind === 'stay' ? 'stay' : null);
+    show(p, 45 * 110.8 / now.m.ky); // 45 pixels per km: the town and what is around it
+  }
+
+  /* ---------- Search ---------- */
+  const search = $('#search'), ask = $('#ask'), found = $('#found');
+  const IDEAS = ['A quiet beach to swim', 'Hidden waterfalls', 'Fun for kids near Marrakech', 'Buy a carpet', 'Hiking in the mountains', 'Romantic sunset'];
+  let typing = 0;
+  const seeking = () => city.classList.contains('seeking');
+  function seek(on) {
+    if (on === seeking()) return;
+    city.classList.toggle('seeking', on);
+    search.inert = !on;
+    for (const e of [pins, $('#tools'), $('#back'), $('#find')]) e.inert = on;
+    if (on) { if (now.asked) shut(); ask.focus(); answer(); window.KhfiSearch.load(script).then(answer, answer); }
+    else { ask.blur(); if (now) $('#find').focus({ preventScroll: true, focusVisible: false }); }
+  }
+  async function answer() {
+    const text = ask.value.trim();
+    if (!text) {
+      const ideas = el('div', 'ideas');
+      for (const t of IDEAS) { const b = el('button', '', t); b.type = 'button'; b.addEventListener('click', () => { ask.value = T(t); answer(); }); ideas.append(b); }
+      return found.replaceChildren(ideas);
+    }
+    try { await window.KhfiSearch.load(script); } catch { return found.replaceChildren(el('p', '', 'The search could not load. Check your connection and try again.')); }
+    if (ask.value.trim() !== text) return;
+    const hits = window.KhfiSearch.find(IDEAS.find(i => T(i) === text) || text); // the ideas are searched in the language of the lists
+    if (!hits.length) return found.replaceChildren(el('p', '', 'Nothing found. Try other words, such as "beach", "museum" or a town.'));
+    const ul = el('ul');
+    for (const { p, region } of hits) {
+      const li = el('li'), b = el('button', p.kind === 'gem' ? 'gem' : ''), t = el('span');
+      b.type = 'button';
+      t.append(el('b', '', p.name), el('small', '', [p.town && T(p.town), T(p.activity)].filter(Boolean).join('. ')));
+      if (p.photo) { const i = new Image(); i.alt = ''; i.loading = 'lazy'; i.src = `assets/places/${p.photo}.jpg`; i.onerror = () => i.replaceWith(icon(p.kind)); b.append(i); }
+      else b.append(icon(p.kind));
+      b.append(t);
+      b.addEventListener('click', () => { seek(false); window.KhfiCity.go(region, p.name, p.at); });
+      li.append(b);
+      ul.append(li);
+    }
+    found.replaceChildren(ul);
+    found.scrollTop = 0;
+  }
+  $('#find').addEventListener('click', () => seek(true));
+  search.querySelector('.shut').addEventListener('click', () => seek(false));
+  search.querySelector('form').addEventListener('submit', e => { e.preventDefault(); ask.blur(); answer(); });
+  ask.addEventListener('input', () => { clearTimeout(typing); typing = setTimeout(answer, 160); });
+
+  new ResizeObserver(layout).observe(city);
+  document.fonts?.ready.then(layout);
+  // Shows the visitor's own place on the map.
+  function stand(at) {
+    here?.dot.remove();
+    const dot = el('div', 'here');
+    dot.setAttribute('role', 'img');
+    dot.setAttribute('aria-label', T('You are here'));
+    here = { at, dot };
+    if (now) arrange();
+  }
+  return { region: () => now?.id, KNOWN, long, walk, stand, load, script, el, icon, km, position, prices, credit, open, close, shut, reveal, isOpen: () => !!now };
+})();

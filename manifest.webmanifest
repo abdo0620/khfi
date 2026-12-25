@@ -1,0 +1,14 @@
+{
+  "name": "KHFI, discover Morocco",
+  "short_name": "KHFI",
+  "description": "Things to do, hidden gems, trip plans and travel advice for all of Morocco.",
+  "id": "./", "start_url": "./", "scope": "./",
+  "display": "standalone",
+  "background_color": "#F6E9DA", "theme_color": "#F6E9DA",
+  "categories": ["travel"],
+  "icons": [
+    { "src": "assets/icons/icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "assets/icons/icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "assets/icons/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

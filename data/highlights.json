@@ -1,0 +1,1941 @@
+{
+  "tangier": {
+    "name": "North",
+    "towns": {
+      "Tangier": {
+        "name": "the Grand Socco",
+        "at": [
+          -5.813,
+          35.7843
+        ]
+      },
+      "Rabat": {
+        "name": "Bab Oudaia",
+        "at": [
+          -6.8367,
+          34.0311
+        ]
+      },
+      "Casablanca": {
+        "name": "Place Mohammed V",
+        "at": [
+          -7.6187,
+          33.5903
+        ]
+      },
+      "Tetouan": {
+        "name": "the medina gate",
+        "at": [
+          -5.3728,
+          35.5726
+        ]
+      }
+    },
+    "highlights": [
+      {
+        "name": "Cap Spartel",
+        "kind": "history",
+        "at": [
+          -5.9236,
+          35.7905
+        ],
+        "activity": "See the lighthouse where the Atlantic meets the Mediterranean.",
+        "history": "The lighthouse was first lit in 1864, and for decades several countries shared the cost of running it.",
+        "photo": "cap-spartel",
+        "by": "Atiqa ezahiri, CC BY-SA 4.0",
+        "same": "spartel!"
+      },
+      {
+        "name": "Hercules Caves",
+        "kind": "nature",
+        "at": [
+          -5.9391,
+          35.7598
+        ],
+        "activity": "Stand inside the sea cave with its famous opening onto the ocean.",
+        "history": "Legend says Hercules rested here. People also cut millstones from the rock, which left round marks on the walls.",
+        "photo": "hercules-caves",
+        "by": "Diego Delso, CC BY-SA 4.0",
+        "same": "hercul!"
+      },
+      {
+        "name": "Perdicaris Park",
+        "kind": "nature",
+        "at": [
+          -5.8577,
+          35.7944
+        ],
+        "activity": "Walk shaded forest paths above the Strait of Gibraltar.",
+        "history": "Ion Perdicaris, a wealthy resident of Tangier, built his home here in the 1870s. His kidnapping in 1904 became an international incident.",
+        "photo": "perdicaris-park",
+        "by": "Alae fahmi, CC BY-SA 4.0",
+        "same": "perdicaris|r.?milat!"
+      },
+      {
+        "name": "Café Hafa",
+        "kind": "food",
+        "at": [
+          -5.8218,
+          35.7913
+        ],
+        "activity": "Drink mint tea on clifftop terraces facing Spain.",
+        "history": "Open since 1921. Writers and musicians, Paul Bowles among them, were regulars.",
+        "company": "Café Hafa",
+        "photo": "cafe-hafa",
+        "by": "Alerumi, CC BY 2.0"
+      },
+      {
+        "name": "The medina",
+        "kind": "history",
+        "at": [
+          -5.8106,
+          35.7855
+        ],
+        "activity": "Get lost between the Petit Socco and the old city walls.",
+        "history": "From the 1920s until 1956 Tangier was run as an international zone, and traders and writers from many countries lived around these streets.",
+        "photo": "the-medina",
+        "by": "logopop, CC BY-SA 3.0"
+      },
+      {
+        "name": "The Corniche",
+        "kind": "nature",
+        "at": [
+          -5.7989,
+          35.7793
+        ],
+        "activity": "Stroll the long bay at sunset, like the locals do.",
+        "history": "The seafront was rebuilt in the 2010s, together with the new marina.",
+        "photo": "the-corniche",
+        "by": "calflier001, CC BY-SA 2.0",
+        "same": "corniche|tang\\w+ beach|playa de tanger|plage de tanger"
+      },
+      {
+        "name": "Asilah medina",
+        "kind": "history",
+        "at": [
+          -6.0395,
+          35.4654
+        ],
+        "activity": "Look for the murals painted on the white walls, then watch the sunset from the ramparts.",
+        "history": "Portuguese walls ring the old town. Artists have repainted it every summer since the arts festival began in 1978.",
+        "same": "asilah|assilah medina",
+        "photo": "asilah-medina",
+        "by": "Risingmoon123, CC BY-SA 4.0"
+      },
+      {
+        "name": "Lixus ruins",
+        "kind": "gem",
+        "at": [
+          -6.1085,
+          35.1999
+        ],
+        "activity": "Climb past Roman fish-salting tanks and an amphitheatre above the river.",
+        "history": "Phoenicians settled here before Rome did. Ancient writers placed the garden of the Hesperides at Lixus.",
+        "same": "lixus!"
+      },
+      {
+        "name": "Msoura stone circle",
+        "kind": "gem",
+        "at": [
+          -5.9444,
+          35.4036
+        ],
+        "activity": "Walk around a ring of standing stones in open farmland.",
+        "history": "More than 160 stones surround an old burial mound. It is usually dated to the 4th or 3rd century BC.",
+        "same": "m.?soura|mzora!",
+        "photo": "msoura-stone-circle",
+        "by": "Mkzm212, CC BY-SA 4.0",
+        "seen": "https://www.journeybeyondtravel.com/blog/monoliths-of-msoura-morocco-travel.html"
+      },
+      {
+        "name": "Belyounech bay",
+        "kind": "gem",
+        "at": [
+          -5.3936,
+          35.9095
+        ],
+        "activity": "Swim or snorkel in a quiet cove below the Jebel Musa mountain.",
+        "history": "Its springs once fed gardens and mills that served medieval Ceuta.",
+        "same": "belyoun",
+        "photo": "belyounech-bay",
+        "by": "Mario Sánchez Bueno, CC BY-SA 2.0"
+      },
+      {
+        "name": "Merja Zerga lagoon",
+        "kind": "gem",
+        "at": [
+          -6.2906,
+          34.8786
+        ],
+        "activity": "Take a fisherman’s boat to see flamingos and wading birds.",
+        "same": "merja|bousselham",
+        "photo": "merja-zerga-lagoon",
+        "by": "Younes MAHRACH, CC BY-SA 4.0"
+      },
+      {
+        "name": "Tetouan medina",
+        "kind": "history",
+        "at": [
+          -5.3693,
+          35.571
+        ],
+        "activity": "Wander white lanes, craft workshops and the old Jewish quarter.",
+        "history": "Families expelled from Spain rebuilt the town from the late 15th century. UNESCO listed the medina in 1997.",
+        "same": "medina de tet|^medina",
+        "photo": "tetouan-medina",
+        "by": "Adnane azougagh, CC BY-SA 4.0"
+      },
+      {
+        "name": "Kasbah of the Udayas",
+        "kind": "history",
+        "at": [
+          -6.8358,
+          34.0317
+        ],
+        "activity": "Stroll blue and white lanes to a terrace over the river mouth.",
+        "history": "The Almohads built the great gate in the 12th century, above the river Bou Regreg.",
+        "same": "ouda[iy]a|udaya!",
+        "photo": "kasbah-of-the-udayas",
+        "by": "Holger Uwe Schmitt, CC BY-SA 4.0"
+      },
+      {
+        "name": "Chellah",
+        "kind": "history",
+        "at": [
+          -6.8215,
+          34.007
+        ],
+        "activity": "See Roman ruins and royal tombs among gardens and storks’ nests.",
+        "history": "Rome had a town here called Sala. The Marinids later made it a royal burial place.",
+        "same": "chellah!",
+        "photo": "chellah",
+        "by": "xiquinhosilva, CC BY 2.0"
+      },
+      {
+        "name": "Hassan II Mosque",
+        "kind": "history",
+        "at": [
+          -7.6327,
+          33.6085
+        ],
+        "activity": "Join a guided visit of the prayer hall beside the ocean.",
+        "history": "It opened in 1993. Its minaret, about 200 metres high, is among the tallest in the world.",
+        "same": "mos\\w+ hassan ii|hassan ii mosque!",
+        "photo": "hassan-ii-mosque",
+        "by": "Walaadari, CC BY-SA 4.0"
+      }
+    ]
+  },
+  "chefchaouen": {
+    "name": "Rif",
+    "towns": {
+      "Chefchaouen": {
+        "name": "Place Outa el Hammam",
+        "at": [
+          -5.2624,
+          35.1688
+        ]
+      },
+      "Al Hoceima": {
+        "name": "Place Mohammed VI",
+        "at": [
+          -3.9317,
+          35.247
+        ]
+      },
+      "Nador": {
+        "name": "the seafront",
+        "at": [
+          -2.933,
+          35.168
+        ]
+      }
+    },
+    "highlights": [
+      {
+        "name": "Blue lanes",
+        "kind": "history",
+        "at": [
+          -5.2637,
+          35.169
+        ],
+        "activity": "Wander the painted alleys around Place Haouta.",
+        "history": "The town was founded in 1471 and grew with Muslim and Jewish families who had left Spain. People still give different reasons for the blue paint.",
+        "photo": "blue-lanes",
+        "by": "Hiroki Ogawa, CC BY 3.0"
+      },
+      {
+        "name": "Outa el Hammam",
+        "kind": "history",
+        "at": [
+          -5.2622,
+          35.1687
+        ],
+        "activity": "Sit down for mint tea on the main square, beside the Kasbah.",
+        "history": "The Kasbah beside the square goes back to Moulay Ali Ben Rachid, who founded the town in the 15th century.",
+        "photo": "outa-el-hammam",
+        "by": "Emilien Lebourgeois, Public domain",
+        "same": "kasbah chef|alkasaba|outa|^kasbah$"
+      },
+      {
+        "name": "Ras el Maa",
+        "kind": "nature",
+        "at": [
+          -5.2561,
+          35.1715
+        ],
+        "activity": "Cool off at the spring where the mountain water reaches town.",
+        "history": "The spring gave the town its water, turned its mills and is still used for washing.",
+        "same": "ras.el.?ma"
+      },
+      {
+        "name": "Spanish Mosque",
+        "kind": "history",
+        "at": [
+          -5.2556,
+          35.1657
+        ],
+        "activity": "Climb the hill path for sunset over the blue city.",
+        "history": "It was built by the Spanish in the 1920s, when they governed northern Morocco.",
+        "photo": "spanish-mosque",
+        "by": "Badr Rachadi, CC BY-SA 4.0"
+      },
+      {
+        "name": "Jebel el-Kelaa",
+        "kind": "nature",
+        "at": [
+          -5.2501,
+          35.1881
+        ],
+        "activity": "Hike up the mountain that rises behind the medina.",
+        "history": "The name Chefchaouen is usually explained as “look at the horns”, after the peaks above the town.",
+        "photo": "jebel-el-kelaa",
+        "by": "Bikerhiker75, CC BY-SA 4.0",
+        "way": "A steep mountain walk; start early and take a guide.",
+        "same": "kelaa"
+      },
+      {
+        "name": "Bab Souk",
+        "kind": "craft",
+        "at": [
+          -5.265,
+          35.17
+        ],
+        "activity": "Look for woven blankets and Jebala straw hats.",
+        "history": "Wool weaving has long been a trade of the town and of the Jebala villages around it.",
+        "photo": "bab-souk",
+        "by": "Ben Bender, CC BY-SA 3.0"
+      },
+      {
+        "name": "God’s Bridge, Akchour",
+        "kind": "gem",
+        "at": [
+          -5.1755,
+          35.2282
+        ],
+        "activity": "Walk beside turquoise pools to a natural rock arch high over the river.",
+        "same": "pont de dieu|god.s bridge|bridge of god!"
+      },
+      {
+        "name": "Akchour waterfalls",
+        "kind": "nature",
+        "at": [
+          -5.1385,
+          35.2185
+        ],
+        "activity": "Hike through the gorge to the big waterfall, with pools to cool off in.",
+        "same": "ak[cs]h?our!",
+        "photo": "akchour-waterfalls",
+        "by": "Yassine bu, CC BY-SA 4.0"
+      },
+      {
+        "name": "Oued Laou beach",
+        "kind": "gem",
+        "at": [
+          -5.0905,
+          35.451
+        ],
+        "activity": "Stay by a long, simple beach with fishing boats and a weekly market.",
+        "same": "oued laou"
+      },
+      {
+        "name": "Cala Iris and Torres beach",
+        "kind": "gem",
+        "at": [
+          -4.3266,
+          35.1577
+        ],
+        "activity": "Swim in clear coves at the edge of the Al Hoceima National Park.",
+        "same": "torres|cala iris",
+        "photo": "cala-iris-and-torres-beach",
+        "by": "Abdou3622, CC BY-SA 4.0"
+      },
+      {
+        "name": "Quemado beach",
+        "kind": "nature",
+        "at": [
+          -3.9261,
+          35.2439
+        ],
+        "activity": "Swim in the sheltered bay below the cliffs of Al Hoceima.",
+        "same": "quemado!",
+        "photo": "quemado-beach",
+        "by": "Ismailchahab1, CC0"
+      },
+      {
+        "name": "Cap des Trois Fourches",
+        "kind": "gem",
+        "at": [
+          -2.959,
+          35.4393
+        ],
+        "activity": "Drive the cape road north of Nador to a lighthouse and empty coves.",
+        "same": "trois fourches|tres forcas!",
+        "photo": "cap-des-trois-fourches",
+        "by": "Houssain tork, CC BY-SA 4.0"
+      },
+      {
+        "name": "El Jebha coves",
+        "kind": "gem",
+        "at": [
+          -4.667,
+          35.2075
+        ],
+        "activity": "Ask a fisherman to take you by boat to the coves around this small port, such as Marsdar.",
+        "seen": "https://www.blondieinmorocco.com/best-secret-places-to-visit-in-morocco/",
+        "same": "jebha|marsdar",
+        "photo": "el-jebha-coves",
+        "by": "Smartyzs, CC BY-SA 4.0"
+      },
+      {
+        "name": "Kaa Asras beach",
+        "kind": "gem",
+        "at": [
+          -5.0691,
+          35.4137
+        ],
+        "activity": "Swim and eat grilled fish in a quiet bay between Oued Laou and El Jebha.",
+        "same": "kaa asr|kaa srass"
+      }
+    ]
+  },
+  "fes": {
+    "name": "Saiss",
+    "towns": {
+      "Fes": {
+        "name": "Bab Boujloud",
+        "at": [
+          -4.9841,
+          34.0617
+        ]
+      },
+      "Meknes": {
+        "name": "Place el-Hedim",
+        "at": [
+          -5.565,
+          33.8932
+        ]
+      },
+      "Oujda": {
+        "name": "the medina",
+        "at": [
+          -1.908,
+          34.683
+        ]
+      }
+    },
+    "highlights": [
+      {
+        "name": "Bab Boujloud",
+        "kind": "history",
+        "at": [
+          -4.9841,
+          34.0617
+        ],
+        "activity": "Enter the old medina through its blue gate.",
+        "history": "The gate you see dates from 1913. It is blue on the outside and green on the medina side.",
+        "photo": "bab-boujloud",
+        "by": "Holger Uwe Schmitt, CC BY-SA 4.0",
+        "same": "boujl|bou jel!"
+      },
+      {
+        "name": "Chouara Tannery",
+        "kind": "craft",
+        "at": [
+          -4.971,
+          34.0659
+        ],
+        "activity": "Watch leather being dyed in stone vats, then find slippers.",
+        "history": "Hides have been worked here by hand for centuries, using much the same steps.",
+        "photo": "chouara-tannery",
+        "by": "Holger Uwe Schmitt, CC BY-SA 4.0",
+        "same": "tanner"
+      },
+      {
+        "name": "Al-Attarine Madrasa",
+        "kind": "history",
+        "at": [
+          -4.9736,
+          34.0652
+        ],
+        "activity": "Admire zellige, carved plaster and cedar in one courtyard.",
+        "history": "The Marinid sultan Abu Said Uthman II had it built between 1323 and 1325 as a college for students.",
+        "photo": "al-attarine-madrasa",
+        "by": "Holger Uwe Schmitt, CC BY-SA 4.0",
+        "same": "attarine!"
+      },
+      {
+        "name": "Potters’ quarter",
+        "kind": "craft",
+        "at": [
+          -4.9496,
+          34.0615
+        ],
+        "activity": "See Fes blue pottery shaped and painted by hand.",
+        "history": "Fes is known for its cobalt blue. The potters moved out of the medina to keep the kiln smoke away.",
+        "photo": "potters-quarter",
+        "by": "Schorle, CC BY-SA 4.0"
+      },
+      {
+        "name": "Merinid Tombs",
+        "kind": "history",
+        "at": [
+          -4.9794,
+          34.0698
+        ],
+        "activity": "Look over the whole medina from the hill at sunset.",
+        "history": "The Marinid dynasty, who made Fes their capital, built this burial place in the 14th century.",
+        "photo": "merinid-tombs",
+        "by": "Max Dawncat from Russia, CC BY 2.0",
+        "same": "marinid|merinid!"
+      },
+      {
+        "name": "Jnan Sbil",
+        "kind": "nature",
+        "at": [
+          -4.988,
+          34.0588
+        ],
+        "activity": "Rest among fountains and tall trees in the old royal garden.",
+        "history": "Once part of the royal palace grounds, it was opened to the public in the 19th century.",
+        "photo": "jnan-sbil",
+        "by": "ايمان اهياض, CC BY-SA 4.0",
+        "same": "sbil!"
+      },
+      {
+        "name": "Volubilis",
+        "kind": "history",
+        "at": [
+          -5.5552,
+          34.0735
+        ],
+        "activity": "See Roman mosaics still lying where they were made.",
+        "history": "This was one of Rome’s most distant towns, grown rich on olive oil. UNESCO listed it in 1997.",
+        "same": "volubilis!",
+        "photo": "volubilis",
+        "by": "Angela Schoettler († 2023), CC BY-SA 4.0"
+      },
+      {
+        "name": "Moulay Idriss Zerhoun",
+        "kind": "gem",
+        "at": [
+          -5.5255,
+          34.0552
+        ],
+        "activity": "Climb the steep holy town for its views and its round green minaret.",
+        "history": "It holds the tomb of Moulay Idriss I, who founded Morocco’s first Islamic dynasty in the 8th century.",
+        "same": "moulay idris\\w* zer",
+        "photo": "moulay-idriss-zerhoun",
+        "by": "David Rosen, CC BY 2.0"
+      },
+      {
+        "name": "Bhalil cave houses",
+        "kind": "gem",
+        "at": [
+          -4.8702,
+          33.8522
+        ],
+        "activity": "Ask a local guide to show you a home built into the rock, and the women who sew djellaba buttons.",
+        "history": "Families have lived in the caves under these houses for generations, though many have moved to newer homes.",
+        "same": "bhalil!",
+        "photo": "bhalil-cave-houses",
+        "by": "GearsDatapacks, CC BY 4.0",
+        "seen": "https://www.blondieinmorocco.com/best-secret-places-to-visit-in-morocco/"
+      },
+      {
+        "name": "Sefrou waterfall",
+        "kind": "gem",
+        "at": [
+          -4.8522,
+          33.8281
+        ],
+        "activity": "Walk from the old medina to the falls just outside town.",
+        "history": "Sefrou is known for its cherry festival, held each June. UNESCO recognised it in 2012.",
+        "same": "cascade\\w* (de )?sefrou|sefrou waterfall!",
+        "seen": "https://portailsudmaroc.com/actualite/8893/top-33-des-lieux-secrets-les-plus-envotants-du-maroc-",
+        "photo": "sefrou-waterfall",
+        "by": "SjRodier, CC0"
+      },
+      {
+        "name": "Friouato cave",
+        "kind": "gem",
+        "at": [
+          -4.0725,
+          34.1047
+        ],
+        "activity": "Go down into one of the largest known caves in North Africa. Ask in Taza if it is open.",
+        "same": "friou!",
+        "seen": "https://www.atlasobscura.com/places/friouato-caves",
+        "photo": "friouato-cave",
+        "by": "Wimmiden, CC BY-SA 3.0"
+      },
+      {
+        "name": "Cèdre Gouraud forest",
+        "kind": "nature",
+        "at": [
+          -5.1554,
+          33.4265
+        ],
+        "activity": "Walk among tall cedars where wild Barbary macaques live.",
+        "same": "gouraud!",
+        "photo": "cedre-gouraud-forest",
+        "by": "Sabah Elbezazi, CC BY-SA 4.0"
+      },
+      {
+        "name": "Aguelmam Azigza lake",
+        "kind": "gem",
+        "at": [
+          -5.443,
+          32.971
+        ],
+        "activity": "Picnic by a deep blue lake ringed with cedars.",
+        "same": "azigza|azegza!",
+        "seen": "https://allodestinations.com/10-endroits-secrets-au-maroc-ou-voyager-hors-sentiers-battus/",
+        "photo": "aguelmam-azigza-lake",
+        "by": "KARIM989796, CC BY-SA 4.0"
+      },
+      {
+        "name": "Oum er-Rbia springs",
+        "kind": "gem",
+        "at": [
+          -5.4107,
+          33.0509
+        ],
+        "activity": "See dozens of springs burst out of the rock and join into a river.",
+        "history": "This is the start of one of Morocco’s longest rivers.",
+        "same": "oum.*r.?bia!",
+        "seen": "https://rahalatmorocco.com/%D9%85%D9%86%D8%A7%D8%B7%D9%82-%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D8%BA%D9%8A%D8%B1-%D9%85%D8%B9%D8%B1%D9%88%D9%81%D8%A9/",
+        "photo": "oum-er-rbia-springs",
+        "by": "M.Rais, CC BY-SA 3.0"
+      },
+      {
+        "name": "Camel Cave, Zegzel",
+        "kind": "gem",
+        "at": [
+          -2.356,
+          34.8383
+        ],
+        "activity": "Walk up to a cave with a warm spring, in a valley of orange trees. Ask in Berkane if it is open.",
+        "history": "It is named after a rock shaped like a camel.",
+        "seen": "https://medias24.com/2023/09/26/oriental-dans-larriere-pays-vallees-plages-et-grottes-prehistoriques/",
+        "same": "chameau!",
+        "photo": "camel-cave-zegzel",
+        "by": "Bdv1978, CC BY-SA 3.0"
+      },
+      {
+        "name": "Pigeons’ Cave, Tafoughalt",
+        "kind": "gem",
+        "at": [
+          -2.4037,
+          34.8138
+        ],
+        "activity": "Visit a cave in green hills where some of the oldest human remains in North Africa were found.",
+        "history": "People lived here more than 15,000 years ago. One skull shows a very early operation.",
+        "seen": "https://fr.le360.ma/societe/tafoughalt-la-perle-des-montagnes-de-loriental-marocain-entre-nature-histoire-et-gastronomie_QLMRRJUERREEHJHAB2UZATQ5QU/",
+        "same": "grotte des pigeons!",
+        "photo": "pigeons-cave-tafoughalt",
+        "by": "TheNegativeOne47, CC BY-SA 4.0"
+      },
+      {
+        "name": "Figuig oasis",
+        "kind": "gem",
+        "at": [
+          -1.2354,
+          32.0985
+        ],
+        "activity": "Wander covered mud-brick lanes, palm gardens and old water channels beside the Algerian border.",
+        "history": "Seven old villages share the water of this remote oasis.",
+        "seen": "https://allodestinations.com/10-endroits-secrets-au-maroc-ou-voyager-hors-sentiers-battus/",
+        "same": "figuig|zenaga",
+        "photo": "figuig-oasis",
+        "by": "Mohammed Abdeljalil, CC BY-SA 4.0",
+        "warn": "The border with Algeria is closed and runs right beside the oasis. Never walk towards it. Canada advises staying 20 km away from the border."
+      },
+      {
+        "name": "Lake Tamda, Imouzzer Marmoucha",
+        "kind": "gem",
+        "at": [
+          -4.2949,
+          33.47
+        ],
+        "activity": "Hike to a hidden blue pool with a waterfall. Take a local guide, as maps do not show the way.",
+        "seen": "https://www.wildswimming.co.uk/wild-swimming-in-morocco/",
+        "same": "tamda.*marmoucha|imouzzer marmoucha!"
+      },
+      {
+        "name": "Lake Ouiouane",
+        "kind": "gem",
+        "at": [
+          -5.344,
+          33.1322
+        ],
+        "activity": "Picnic or stay the night beside a small lake in the cedar forest.",
+        "seen": "https://rahalatmorocco.com/%D9%85%D9%86%D8%A7%D8%B7%D9%82-%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D8%BA%D9%8A%D8%B1-%D9%85%D8%B9%D8%B1%D9%88%D9%81%D8%A9/",
+        "same": "ouiouane|wiwane",
+        "photo": "lake-ouiouane",
+        "by": "Najib kamali, CC BY-SA 4.0"
+      },
+      {
+        "name": "Lake Aguelmame Sidi Ali",
+        "kind": "gem",
+        "at": [
+          -4.999,
+          33.0717
+        ],
+        "activity": "Stop at a high mountain lake among bare volcanic hills, with nomads’ tents in summer.",
+        "same": "sidi ali",
+        "photo": "lake-aguelmame-sidi-ali",
+        "by": "Ayoub benkarroum, CC BY-SA 4.0"
+      },
+      {
+        "name": "Lake Ifrah",
+        "kind": "gem",
+        "at": [
+          -4.9298,
+          33.5586
+        ],
+        "activity": "Watch birds at one of the quieter lakes near Ifrane. It can shrink in dry years.",
+        "same": "ifrah!",
+        "photo": "lake-ifrah",
+        "by": "SuSanA Secretariat, CC BY 2.0"
+      },
+      {
+        "name": "Chiker cave and Tazekka",
+        "kind": "gem",
+        "at": [
+          -4.0469,
+          34.1148
+        ],
+        "activity": "Drive the mountain loop from Taza through cork oaks. Only cavers may go deep into the cave.",
+        "seen": "https://rahalatmorocco.com/%D9%85%D9%86%D8%A7%D8%B7%D9%82-%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D8%BA%D9%8A%D8%B1-%D9%85%D8%B9%D8%B1%D9%88%D9%81%D8%A9/",
+        "same": "chiker|chikker",
+        "photo": "chiker-cave-and-tazekka",
+        "by": "This Photo was taken by Timothy A. Gonsalves. Feel, CC BY-SA 4.0"
+      }
+    ]
+  },
+  "marrakech": {
+    "name": "Atlas",
+    "towns": {
+      "Marrakech": {
+        "name": "Jemaa el-Fna",
+        "at": [
+          -7.9889,
+          31.6258
+        ]
+      },
+      "Ouarzazate": {
+        "name": "Taourirt Kasbah",
+        "at": [
+          -6.906,
+          30.92
+        ]
+      }
+    },
+    "highlights": [
+      {
+        "name": "Jemaa el-Fna",
+        "kind": "food",
+        "at": [
+          -7.9889,
+          31.6258
+        ],
+        "activity": "Eat at the evening food stalls among musicians and storytellers.",
+        "history": "The square has been a meeting place for centuries. UNESCO recognised its storytellers and musicians in 2001.",
+        "photo": "jemaa-el-fna",
+        "by": "Holger Uwe Schmitt, CC BY-SA 4.0",
+        "same": "jem\\w+ el.?fn!"
+      },
+      {
+        "name": "Spice Square",
+        "kind": "craft",
+        "at": [
+          -7.9872,
+          31.6289
+        ],
+        "activity": "Browse the souks for lanterns, spices and carpets.",
+        "history": "Its name, Rahba Kedima, means “old square”. Grain was traded here, and enslaved people were once sold here.",
+        "photo": "spice-square",
+        "by": "Jakub Hałun, CC BY 4.0"
+      },
+      {
+        "name": "Ben Youssef Madrasa",
+        "kind": "history",
+        "at": [
+          -7.9862,
+          31.6319
+        ],
+        "activity": "Step into a courtyard covered in carved zellige patterns.",
+        "history": "Founded in the 14th century, it was rebuilt in the 1560s by the Saadian sultan Abdallah al-Ghalib.",
+        "photo": "ben-youssef-madrasa",
+        "by": "Heribert Bechen, CC BY-SA 2.0",
+        "same": "(medersa|madrasa) ben youssef|ben youssef madrasa!"
+      },
+      {
+        "name": "Majorelle Garden",
+        "kind": "nature",
+        "at": [
+          -8.0029,
+          31.6415
+        ],
+        "activity": "Walk between palms, cacti and the bright blue villa.",
+        "history": "The painter Jacques Majorelle began the garden in the 1920s. Yves Saint Laurent and Pierre Bergé bought it in 1980.",
+        "company": "Fondation Jardin Majorelle",
+        "photo": "majorelle-garden",
+        "by": "Marokistorique, CC0",
+        "same": "majorelle?|marjorelle!"
+      },
+      {
+        "name": "Bahia Palace",
+        "kind": "history",
+        "at": [
+          -7.982,
+          31.6217
+        ],
+        "activity": "Look up at painted cedar ceilings, and at the storks outside.",
+        "history": "It was built in the late 19th century for the grand vizier Si Moussa and enlarged by his son Ba Ahmed.",
+        "photo": "bahia-palace",
+        "by": "Holger Uwe Schmitt, CC BY-SA 4.0",
+        "same": "bahia"
+      },
+      {
+        "name": "Menara Gardens",
+        "kind": "nature",
+        "at": [
+          -8.02,
+          31.6137
+        ],
+        "activity": "Stroll through olive groves to the great water basin.",
+        "history": "The basin and orchards go back to the Almohads in the 12th century. The pavilion was rebuilt in the 19th.",
+        "photo": "menara-gardens",
+        "by": "Jean-Marc Astesana, CC BY-SA 2.0",
+        "same": "^(jardin\\w* )?(de la )?menara( park| garden\\w*)?$"
+      },
+      {
+        "name": "Ouzoud Falls",
+        "kind": "nature",
+        "at": [
+          -6.7193,
+          32.0152
+        ],
+        "activity": "Walk down through olive trees to the foot of the falls. Macaques often come by.",
+        "history": "The name comes from the Amazigh word for grinding grain; small mills still stand near the top.",
+        "same": "ou?zoud!",
+        "photo": "ouzoud-falls",
+        "by": "Jakub Hałun, CC BY 4.0"
+      },
+      {
+        "name": "Imi n’Ifri natural bridge",
+        "kind": "gem",
+        "at": [
+          -6.9714,
+          31.7244
+        ],
+        "activity": "Walk under a giant rock arch near Demnate, beside a stream and nesting birds.",
+        "same": "imi.?n.?.?ifri|iminifri!",
+        "photo": "imi-nifri-natural-bridge",
+        "by": "Abakhou, CC BY-SA 3.0"
+      },
+      {
+        "name": "Bin el Ouidane lake",
+        "kind": "gem",
+        "at": [
+          -6.415,
+          32.0978
+        ],
+        "activity": "Swim, kayak or take a boat on a wide mountain lake.",
+        "history": "The dam was built in the early 1950s.",
+        "same": "bin el ouidane!",
+        "seen": "https://agent-voyage.fr/meilleurs-endroits-secrets-a-visiter-au-maroc/"
+      },
+      {
+        "name": "Aït Bouguemez valley",
+        "kind": "gem",
+        "at": [
+          -6.4764,
+          31.6412
+        ],
+        "activity": "Walk between mud-brick villages, walnut trees and terraced fields.",
+        "history": "Locals call it the happy valley.",
+        "same": "boug[ue]+mm?e?z!",
+        "photo": "ait-bouguemez-valley",
+        "by": "Lucyin, CC BY-SA 4.0"
+      },
+      {
+        "name": "Aït Benhaddou",
+        "kind": "history",
+        "at": [
+          -7.1296,
+          31.0469
+        ],
+        "activity": "Climb through the earthen village to the granary at the top.",
+        "history": "It stood on the caravan route to Marrakech. UNESCO listed it in 1987, and many films have been shot here.",
+        "same": "ben ?h?addou!",
+        "photo": "ait-benhaddou",
+        "by": "Holger Uwe Schmitt, CC BY-SA 4.0"
+      },
+      {
+        "name": "Telouet Kasbah",
+        "kind": "gem",
+        "at": [
+          -7.2368,
+          31.2882
+        ],
+        "activity": "See painted ceilings and tilework inside a half-ruined palace.",
+        "history": "It was the seat of the Glaoui family, who ruled much of the south until 1956.",
+        "same": "telouet!",
+        "photo": "telouet-kasbah",
+        "by": "Jon Lean from Bristol, United Kingdom, CC BY-SA 2.0"
+      },
+      {
+        "name": "Tin Mal Mosque",
+        "kind": "gem",
+        "at": [
+          -8.2286,
+          30.9844
+        ],
+        "activity": "Stop at a 12th-century mosque in the High Atlas. Ask locally about access first.",
+        "history": "The Almohad movement grew from this valley. The 2023 earthquake badly damaged the mosque.",
+        "same": "tin.?mal|tinmel!"
+      },
+      {
+        "name": "Imlil and Toubkal",
+        "kind": "ride",
+        "at": [
+          -7.9208,
+          31.1368
+        ],
+        "activity": "Set out on mountain walks, or on the two-day climb of North Africa’s highest peak with a guide.",
+        "same": "^imlil$|toubkal",
+        "photo": "imlil-and-toubkal",
+        "by": "Buckerfing, CC BY-SA 4.0"
+      },
+      {
+        "name": "Setti Fatma waterfalls",
+        "kind": "nature",
+        "at": [
+          -7.6712,
+          31.2211
+        ],
+        "activity": "Scramble up from the riverside cafés to a chain of waterfalls.",
+        "same": "set?ti fa[td]ma!",
+        "photo": "setti-fatma-waterfalls",
+        "by": "Josep Renalias, CC BY-SA 3.0"
+      },
+      {
+        "name": "Fint oasis",
+        "kind": "gem",
+        "at": [
+          -6.9494,
+          30.8211
+        ],
+        "activity": "Follow a palm-lined stream between dark rocky hills near Ouarzazate.",
+        "same": "\\bfint!",
+        "seen": "https://theculturetrip.com/africa/morocco/articles/11-hidden-gems-in-morocco-thatll-give-you-wanderlust",
+        "photo": "fint-oasis",
+        "by": "Fraguando, CC BY-SA 4.0"
+      },
+      {
+        "name": "Imsfrane Cathedral",
+        "kind": "gem",
+        "at": [
+          -6.133,
+          31.9827
+        ],
+        "activity": "See a giant red cliff rise above the forest, or hike up behind it with a guide.",
+        "same": "imsfrane|amsafrane|cathedrale!"
+      },
+      {
+        "name": "Lake Ifni, High Atlas",
+        "kind": "gem",
+        "at": [
+          -7.8837,
+          31.0306
+        ],
+        "activity": "Trek to a deep green lake on the wild side of Toubkal.",
+        "same": "lac d.ifni!",
+        "photo": "lake-ifni-high-atlas",
+        "by": "notcreative123, CC BY-SA 2.0"
+      },
+      {
+        "name": "Lalla Takerkoust lake",
+        "kind": "gem",
+        "at": [
+          -8.139,
+          31.3352
+        ],
+        "activity": "Go boating or have lunch by the water, with snowy mountains behind.",
+        "history": "The dam was built between the two world wars.",
+        "seen": "https://portailsudmaroc.com/actualite/8893/top-33-des-lieux-secrets-les-plus-envotants-du-maroc-",
+        "same": "takerkh?oust"
+      },
+      {
+        "name": "Tamnougalt ksar",
+        "kind": "gem",
+        "at": [
+          -6.3889,
+          30.6754
+        ],
+        "activity": "Explore a fortified village of dark passages above the palm groves of the Draa.",
+        "same": "tamnougalt!",
+        "photo": "tamnougalt-ksar",
+        "by": "Dorieo, CC BY-SA 4.0"
+      },
+      {
+        "name": "Aïn Asserdoun spring",
+        "kind": "gem",
+        "at": [
+          -6.3362,
+          32.3257
+        ],
+        "activity": "Walk through gardens and pools up to a small castle over Beni Mellal.",
+        "same": "asserdoun",
+        "photo": "ain-asserdoun-spring",
+        "by": "Artha123, CC BY-SA 4.0"
+      },
+      {
+        "name": "Oukaïmeden rock carvings",
+        "kind": "gem",
+        "at": [
+          -7.8613,
+          31.2053
+        ],
+        "activity": "Look for carved daggers, animals and shields on the rocks of this high pasture. In winter people come here to ski.",
+        "history": "Herders carved them thousands of years ago.",
+        "same": "ouka[iy]+meden$"
+      }
+    ]
+  },
+  "essaouira": {
+    "name": "Coast",
+    "towns": {
+      "Essaouira": {
+        "name": "Place Moulay Hassan",
+        "at": [
+          -9.772,
+          31.5117
+        ]
+      },
+      "Safi": {
+        "name": "the medina",
+        "at": [
+          -9.2394,
+          32.2985
+        ]
+      },
+      "El Jadida": {
+        "name": "the Portuguese city",
+        "at": [
+          -8.503,
+          33.255
+        ]
+      }
+    },
+    "highlights": [
+      {
+        "name": "Skala ramparts",
+        "kind": "history",
+        "at": [
+          -9.7722,
+          31.515
+        ],
+        "activity": "Walk the sea wall with its row of old cannons.",
+        "history": "Sultan Mohammed ben Abdallah fortified the town in the 18th century. The medina became a UNESCO site in 2001.",
+        "photo": "skala-ramparts",
+        "by": "Holger Uwe Schmitt, CC BY-SA 4.0",
+        "same": "rampart|rempart|skala|sqala|bastion"
+      },
+      {
+        "name": "Fishing port",
+        "kind": "food",
+        "at": [
+          -9.7746,
+          31.5084
+        ],
+        "activity": "Watch the blue boats bring in the catch.",
+        "history": "In the 18th and 19th centuries this was one of Morocco’s main ports for trade with Europe.",
+        "photo": "fishing-port",
+        "by": "Holger Uwe Schmitt, CC BY-SA 4.0"
+      },
+      {
+        "name": "Place Moulay Hassan",
+        "kind": "food",
+        "at": [
+          -9.772,
+          31.5117
+        ],
+        "activity": "Have fresh orange juice on the square by the sea.",
+        "history": "It is one of the main stages of the Gnaoua music festival, held in the town since 1998."
+      },
+      {
+        "name": "The souk",
+        "kind": "craft",
+        "at": [
+          -9.7686,
+          31.5142
+        ],
+        "activity": "Hunt for drums, argan oil and carved thuya wood.",
+        "history": "The town was laid out from the 1760s along straight streets, which is unusual for a Moroccan medina.",
+        "photo": "the-souk",
+        "by": "Uploadmo, CC BY-SA 3.0",
+        "same": "^souk"
+      },
+      {
+        "name": "Kitesurfing",
+        "kind": "water",
+        "at": [
+          -9.7633,
+          31.4965
+        ],
+        "activity": "Take a lesson on the windy bay.",
+        "offers": "water",
+        "photo": "kitesurfing",
+        "by": "Isabelle Lemelin, CC BY-SA 4.0"
+      },
+      {
+        "name": "Diabat ride",
+        "kind": "ride",
+        "at": [
+          -9.7653,
+          31.4816
+        ],
+        "activity": "Ride a horse along the beach and dunes to Diabat.",
+        "history": "Jimi Hendrix came to Essaouira in 1969, and Diabat has kept the story alive ever since.",
+        "offers": "ride",
+        "photo": "diabat-ride",
+        "by": "Denis Luyten, Public domain"
+      },
+      {
+        "name": "Safi potters’ hill",
+        "kind": "gem",
+        "at": [
+          -9.2387,
+          32.3009
+        ],
+        "activity": "Watch potters throw, paint and fire the clay in old kilns.",
+        "history": "Safi has been one of Morocco’s main pottery towns for centuries.",
+        "same": "potiers!"
+      },
+      {
+        "name": "Oualidia lagoon",
+        "kind": "gem",
+        "at": [
+          -9.042,
+          32.735
+        ],
+        "activity": "Eat oysters by calm water, or go out in a small boat to see birds.",
+        "history": "Sultan al-Walid built a fort here in the 17th century and gave the town its name.",
+        "same": "lagun\\w+ .*oualidia|oualidia lag|^oualidia$",
+        "photo": "oualidia-lagoon",
+        "by": "Mustang Joe, CC0"
+      },
+      {
+        "name": "Portuguese cistern, El Jadida",
+        "kind": "history",
+        "at": [
+          -8.5023,
+          33.2565
+        ],
+        "activity": "See the walls and lanes of the old Portuguese town. The cistern, with its vaults over a thin sheet of water, is closed for repairs.",
+        "history": "The Portuguese built it in the 16th century. Orson Welles filmed part of Othello here.",
+        "same": "citerne|cisterna|cistern",
+        "warn": "The cistern has been closed since 2021. Repairs were under way in July 2026, with no reopening date. Ask in El Jadida before you go."
+      },
+      {
+        "name": "Sidi Kaouki",
+        "kind": "gem",
+        "at": [
+          -9.7967,
+          31.3536
+        ],
+        "activity": "Surf, ride a horse or walk on a wide, wild beach.",
+        "same": "sidi kaouki$",
+        "photo": "sidi-kaouki",
+        "by": "Mhobl, CC BY 4.0"
+      },
+      {
+        "name": "Moulay Bouzerktoun",
+        "kind": "gem",
+        "at": [
+          -9.6758,
+          31.6443
+        ],
+        "activity": "Watch some of the coast’s strongest windsurfers in the waves.",
+        "same": "moulay bouzer\\w+$",
+        "seen": "https://allodestinations.com/10-endroits-secrets-au-maroc-ou-voyager-hors-sentiers-battus/",
+        "photo": "moulay-bouzerktoun",
+        "by": "Arabi629, CC BY-SA 4.0"
+      },
+      {
+        "name": "Cap Beddouza",
+        "kind": "gem",
+        "at": [
+          -9.2833,
+          32.5431
+        ],
+        "activity": "Stop at the lighthouse and the beach below the cliffs.",
+        "same": "bed+ouza!"
+      },
+      {
+        "name": "Sidi M’Barek waterfall",
+        "kind": "gem",
+        "at": [
+          -9.7866,
+          31.3205
+        ],
+        "activity": "Walk along a wild beach to a small waterfall that runs down to the sand.",
+        "seen": "https://agent-voyage.fr/meilleurs-endroits-secrets-a-visiter-au-maroc/",
+        "same": "m.?barek!"
+      },
+      {
+        "name": "Tafedna bay",
+        "kind": "gem",
+        "at": [
+          -9.8205,
+          31.0945
+        ],
+        "activity": "Eat the catch of the day in a tiny fishing village on a sheltered bay.",
+        "seen": "https://rahalatmorocco.com/%D9%85%D9%86%D8%A7%D8%B7%D9%82-%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D8%BA%D9%8A%D8%B1-%D9%85%D8%B9%D8%B1%D9%88%D9%81%D8%A9/",
+        "same": "tafedna"
+      }
+    ]
+  },
+  "merzouga": {
+    "name": "Tafilalt",
+    "towns": {
+      "Merzouga": {
+        "name": "Merzouga village",
+        "at": [
+          -4.0117,
+          31.0992
+        ]
+      }
+    },
+    "highlights": [
+      {
+        "name": "Erg Chebbi by camel",
+        "kind": "ride",
+        "at": [
+          -4.0171,
+          31.131
+        ],
+        "activity": "Ride into the dunes in time for sunset.",
+        "history": "The dunes reach about 150 metres. Caravans once crossed this region on the way to Sijilmasa.",
+        "offers": "ride",
+        "photo": "erg-chebbi-by-camel",
+        "by": "Holger Uwe Schmitt, CC BY-SA 4.0",
+        "way": "Rides start at the edge of the dunes.",
+        "same": "erg chebbi|^sahara desert|merzouga desert!"
+      },
+      {
+        "name": "The Great Dune",
+        "kind": "nature",
+        "at": [
+          -3.9924,
+          31.0777
+        ],
+        "activity": "Climb the highest sand near the village for sunrise.",
+        "history": "A local legend says the sand buried a rich family who refused shelter to a poor woman and her child.",
+        "photo": "the-great-dune",
+        "by": "Holger Uwe Schmitt, CC BY-SA 4.0",
+        "way": "On foot over soft sand, or by camel.",
+        "same": "grand\\w* dune"
+      },
+      {
+        "name": "Khamlia",
+        "kind": "history",
+        "at": [
+          -4.0072,
+          31.0334
+        ],
+        "activity": "Hear Gnawa music played in the village.",
+        "history": "Many Gnawa families descend from people brought across the Sahara, often as slaves. Their music keeps that memory."
+      },
+      {
+        "name": "Dayet Srij lake",
+        "kind": "nature",
+        "at": [
+          -4.053,
+          31.0945
+        ],
+        "activity": "Look for flamingos when the seasonal lake has water.",
+        "way": "By car or 4x4. It can be dry for much of the year.",
+        "same": "dayet|srij|srji"
+      },
+      {
+        "name": "Fossil workshops",
+        "kind": "craft",
+        "at": [
+          -4.0306,
+          31.1408
+        ],
+        "activity": "See trilobites and ammonites cut from desert stone.",
+        "history": "Around 400 million years ago this desert lay under a shallow sea.",
+        "photo": "fossil-workshops",
+        "by": "Joaoleitao, CC BY-SA 3.0"
+      },
+      {
+        "name": "Oubira oasis",
+        "kind": "nature",
+        "at": [
+          -3.961,
+          31.1033
+        ],
+        "activity": "Rest in the shade of palms deep in the dunes.",
+        "photo": "oubira-oasis",
+        "by": "Hamza ZIDANE, CC BY-SA 4.0",
+        "way": "By camel or 4x4 with a guide."
+      },
+      {
+        "name": "Todra Gorge",
+        "kind": "nature",
+        "at": [
+          -5.5916,
+          31.584
+        ],
+        "activity": "Walk between rock walls that rise about 300 metres, or climb with a guide.",
+        "same": "(gorge\\w*|canyon).*tod[gr]|tod[gr]\\w+ gorge!",
+        "photo": "todra-gorge",
+        "by": "Holger Uwe Schmitt, CC BY-SA 4.0"
+      },
+      {
+        "name": "Dadès Gorge",
+        "kind": "nature",
+        "at": [
+          -5.9255,
+          31.5296
+        ],
+        "activity": "Drive the famous hairpin bends, then walk to the red rocks shaped like fingers.",
+        "same": "(gorge\\w*).*dades|dades gorge!",
+        "photo": "dades-gorge",
+        "by": "Anderson sady, CC BY-SA 3.0"
+      },
+      {
+        "name": "Kasbah Amridil",
+        "kind": "gem",
+        "at": [
+          -6.5812,
+          31.0463
+        ],
+        "activity": "Tour a lived-in earthen kasbah in the palm groves of Skoura.",
+        "history": "Built in the 17th century, it once appeared on Morocco’s 50 dirham note.",
+        "same": "amridil!",
+        "photo": "kasbah-amridil",
+        "by": "Angela Stefanoni, CC BY 3.0"
+      },
+      {
+        "name": "Blue Spring of Meski",
+        "kind": "gem",
+        "at": [
+          -4.282,
+          31.8564
+        ],
+        "activity": "Cool off in a spring-fed pool among palms.",
+        "history": "The French Foreign Legion built the bathing pool.",
+        "same": "meski!"
+      },
+      {
+        "name": "Khettaras of Fezna",
+        "kind": "gem",
+        "at": [
+          -4.4957,
+          31.5307
+        ],
+        "activity": "Go underground to see hand-dug channels that carried water to the oasis.",
+        "history": "Farmers dug tunnels like these for centuries to bring water from far away.",
+        "same": "khet+ara!",
+        "photo": "khettaras-of-fezna",
+        "by": "Marokko-erfahren, CC BY-SA 4.0"
+      },
+      {
+        "name": "Rissani market and ksour",
+        "kind": "gem",
+        "at": [
+          -4.267,
+          31.2847
+        ],
+        "activity": "Visit the market, where donkeys have their own parking, then the mud-brick villages around it.",
+        "history": "Beside it lie the ruins of Sijilmasa, a great caravan city from the 8th century on.",
+        "same": "ali cherif",
+        "photo": "rissani-market-and-ksour",
+        "by": ".mw-parser-output .commons-creator-table{backgroun, CC BY-SA 4.0"
+      },
+      {
+        "name": "Valley of Roses",
+        "kind": "gem",
+        "at": [
+          -6.1293,
+          31.2377
+        ],
+        "activity": "Come in spring, when the roses are picked, and see how rose water is made.",
+        "history": "A rose festival is held here each May.",
+        "same": "valle\\w* (des|of) roses!"
+      },
+      {
+        "name": "Lakes Isli and Tislit",
+        "kind": "gem",
+        "at": [
+          -5.6359,
+          32.1961
+        ],
+        "activity": "Camp or walk between two high mountain lakes near Imilchil.",
+        "history": "Legend says the lakes are the tears of two lovers kept apart. A marriage festival is held nearby each September.",
+        "seen": "https://portailsudmaroc.com/actualite/8893/top-33-des-lieux-secrets-les-plus-envotants-du-maroc-",
+        "same": "tisl?it|\\bisli",
+        "photo": "lakes-isli-and-tislit",
+        "by": "MiriamM, CC BY-SA 4.0"
+      },
+      {
+        "name": "Tamegroute library and potters",
+        "kind": "gem",
+        "at": [
+          -5.6795,
+          30.2619
+        ],
+        "activity": "See old handwritten books, then the workshops that make green-glazed pottery.",
+        "history": "The religious school here has drawn scholars since the 17th century.",
+        "same": "tamegrout!",
+        "photo": "tamegroute-library-and-potters",
+        "by": "Emilien Lebourgeois, Public domain"
+      },
+      {
+        "name": "Bab n’Ali, Jebel Saghro",
+        "kind": "gem",
+        "at": [
+          -5.7888,
+          31.0478
+        ],
+        "activity": "Trek between giant rock towers in one of the emptiest parts of the south.",
+        "same": "bab n.? ?ali!",
+        "photo": "bab-nali-jebel-saghro",
+        "by": "EL-Boukhou, CC BY-SA 4.0"
+      },
+      {
+        "name": "Boutharar valleys",
+        "kind": "gem",
+        "at": [
+          -6.1222,
+          31.3895
+        ],
+        "activity": "Walk through river gorges between rose fields and mud-brick villages.",
+        "same": "bou ?thrarar|boutharar!"
+      },
+      {
+        "name": "Erg Chegaga",
+        "kind": "gem",
+        "at": [
+          -6.22,
+          29.85
+        ],
+        "activity": "Sleep among high dunes that only 4x4s and camels can reach, west of M’Hamid.",
+        "same": "ch[ei]gaga!",
+        "photo": "erg-chegaga",
+        "by": "Hammou bakkass, CC BY-SA 4.0"
+      }
+    ]
+  },
+  "agadir": {
+    "name": "Souss",
+    "towns": {
+      "Agadir": {
+        "name": "the marina",
+        "at": [
+          -9.6128,
+          30.4249
+        ]
+      },
+      "Taroudant": {
+        "name": "Place Assarag",
+        "at": [
+          -8.877,
+          30.4705
+        ]
+      },
+      "Tiznit": {
+        "name": "Place Mechouar",
+        "at": [
+          -9.731,
+          29.697
+        ]
+      }
+    },
+    "highlights": [
+      {
+        "name": "Agadir Oufella",
+        "kind": "history",
+        "at": [
+          -9.6247,
+          30.4303
+        ],
+        "activity": "Go up to the hilltop kasbah for a view of the whole bay.",
+        "history": "The kasbah was built around 1540 to watch over the bay. The earthquake of 1960 destroyed almost everything but its walls.",
+        "photo": "agadir-oufella",
+        "by": "karel291, CC BY 3.0",
+        "same": "oufella|oufla|c?k?asbah,? (d')?agadir!"
+      },
+      {
+        "name": "The marina",
+        "kind": "food",
+        "at": [
+          -9.6128,
+          30.4249
+        ],
+        "activity": "Watch the boats and stay for a seafood dinner.",
+        "photo": "the-marina",
+        "by": "Sir James, CC BY 3.0",
+        "same": "marina"
+      },
+      {
+        "name": "Agadir beach",
+        "kind": "nature",
+        "at": [
+          -9.6022,
+          30.4078
+        ],
+        "activity": "Walk or ride along the wide sandy bay.",
+        "history": "After the 1960 earthquake the city was rebuilt further south, around this bay.",
+        "offers": "ride",
+        "photo": "agadir-beach",
+        "by": "Holger Uwe Schmitt, CC BY-SA 4.0",
+        "same": "^(la )?(plage|playa|beach)?( d.| de )?agadir( beach)?$|^plage d.agadir"
+      },
+      {
+        "name": "Vallée des Oiseaux",
+        "kind": "fun",
+        "at": [
+          -9.602,
+          30.4196
+        ],
+        "activity": "Visit the small bird park in the city centre.",
+        "same": "oiseaux"
+      },
+      {
+        "name": "Souk El Had",
+        "kind": "craft",
+        "at": [
+          -9.5785,
+          30.412
+        ],
+        "activity": "Taste oranges, dates and olives in the huge market.",
+        "history": "The name means “Sunday market”, from the day it was first held.",
+        "photo": "souk-el-had",
+        "by": "Melissamarzo, CC BY-SA 4.0",
+        "same": "souk el had"
+      },
+      {
+        "name": "Taghazout",
+        "kind": "water",
+        "at": [
+          -9.6969,
+          30.5321
+        ],
+        "activity": "Surf, or learn to, at the village up the coast.",
+        "history": "It was a small fishing village until travelling surfers found its waves in the 1960s and 70s.",
+        "offers": "water",
+        "photo": "taghazout",
+        "by": "Heather Cowper, CC BY 2.0",
+        "same": "^taghazout"
+      },
+      {
+        "name": "Legzira beach",
+        "kind": "gem",
+        "at": [
+          -10.1182,
+          29.4437
+        ],
+        "activity": "Walk at low tide to a great red rock arch.",
+        "history": "A second arch stood beside it until it collapsed in 2016.",
+        "same": "le[gk]zira|lagzira!",
+        "photo": "legzira-beach",
+        "by": "angelius1979, CC BY-SA 3.0"
+      },
+      {
+        "name": "Mirleft beaches",
+        "kind": "gem",
+        "at": [
+          -10.0479,
+          29.5783
+        ],
+        "activity": "Choose between a string of quiet coves for surfing and swimming.",
+        "same": "aftas",
+        "photo": "mirleft-beaches",
+        "by": "Abdeaitali, CC BY-SA 4.0",
+        "seen": "https://www.afar.com/places/mirleft-morocco-mirhleft"
+      },
+      {
+        "name": "Painted rocks of Tafraoute",
+        "kind": "gem",
+        "at": [
+          -8.9717,
+          29.6726
+        ],
+        "activity": "Find boulders painted blue and pink in an empty valley.",
+        "history": "The Belgian artist Jean Vérame painted them in 1984.",
+        "same": "roches? bleu|rochers? bleu|blue rock|painted rock|rochers? peint!"
+      },
+      {
+        "name": "Amtoudi granary",
+        "kind": "gem",
+        "at": [
+          -9.1839,
+          29.2427
+        ],
+        "activity": "Climb about 40 minutes to a fortified granary on a cliff.",
+        "history": "The Agadir Id Aissa has 73 storerooms. Villages kept grain and valuables here until 1956.",
+        "same": "amtoudi|id aissa!",
+        "seen": "https://www.youtube.com/watch?v=bkkNrdVzODs",
+        "photo": "amtoudi-granary",
+        "by": "Mhobl, CC BY-SA 4.0"
+      },
+      {
+        "name": "Taroudant ramparts",
+        "kind": "history",
+        "at": [
+          -8.8746,
+          30.4725
+        ],
+        "activity": "Ride a horse carriage or a bike around the walls, then visit the souks.",
+        "history": "The Saadian dynasty made the town its first capital in the 16th century.",
+        "same": "rempart|rampart",
+        "photo": "taroudant-ramparts",
+        "by": "Holger Uwe Schmitt, CC BY-SA 4.0"
+      },
+      {
+        "name": "Paradise Valley",
+        "kind": "nature",
+        "at": [
+          -9.534,
+          30.588
+        ],
+        "activity": "Hike through palms to rock pools. Go early to avoid the crowds.",
+        "same": "paradise valley|vallee du paradis!",
+        "seen": "https://www.youtube.com/watch?v=OyoMfrt2VBg"
+      },
+      {
+        "name": "Imouzzer waterfalls",
+        "kind": "gem",
+        "at": [
+          -9.4809,
+          30.6776
+        ],
+        "activity": "Follow the honey road to falls that are strongest after rain.",
+        "same": "cascades? d.im+ou[sz]+er|im+ouz+er waterfall!",
+        "seen": "https://theculturetrip.com/africa/morocco/articles/11-hidden-gems-in-morocco-thatll-give-you-wanderlust"
+      },
+      {
+        "name": "Tiout oasis",
+        "kind": "gem",
+        "at": [
+          -8.6926,
+          30.3895
+        ],
+        "activity": "Ride a donkey through the palms below an old kasbah.",
+        "same": "tiout|tioute"
+      },
+      {
+        "name": "Sidi Ifni",
+        "kind": "gem",
+        "at": [
+          -10.1735,
+          29.3795
+        ],
+        "activity": "Walk past faded Art Deco buildings on a cliff above the ocean.",
+        "history": "Spain governed the town until 1969.",
+        "same": "^sidi ifni$",
+        "photo": "sidi-ifni",
+        "by": "L. Vadillo - MaLéPhotoSpain, CC BY-SA 4.0"
+      },
+      {
+        "name": "Plage Blanche",
+        "kind": "gem",
+        "at": [
+          -10.5622,
+          28.997
+        ],
+        "activity": "See about 40 km of empty beach and dunes. Go with a 4x4 and a guide.",
+        "same": "plage blanche!",
+        "seen": "https://www.ou-et-quand.net/ou-aller/maroc/secrets/"
+      },
+      {
+        "name": "Aït Mansour gorge",
+        "kind": "gem",
+        "at": [
+          -8.8687,
+          29.5429
+        ],
+        "activity": "Walk a palm-shaded path under red cliffs, about 30 km south of Tafraoute.",
+        "seen": "https://www.youtube.com/watch?v=EcQXeecfMF4",
+        "same": "ait mansour!"
+      },
+      {
+        "name": "Tizourgane kasbah",
+        "kind": "gem",
+        "at": [
+          -9.0019,
+          29.8869
+        ],
+        "activity": "Sleep in a restored hilltop village on the road to Tafraoute.",
+        "same": "tizou?rgane!",
+        "photo": "tizourgane-kasbah",
+        "by": "Holger Uwe Schmitt, CC BY-SA 4.0"
+      },
+      {
+        "name": "Ameln Valley and Lion’s Head",
+        "kind": "gem",
+        "at": [
+          -8.9425,
+          29.7621
+        ],
+        "activity": "Walk between pink villages under a cliff that looks like a lion’s face in the afternoon.",
+        "same": "oumesnat|ameln|lion.s head"
+      },
+      {
+        "name": "Attiq waterfalls, Tissint",
+        "kind": "gem",
+        "at": [
+          -7.32,
+          29.907
+        ],
+        "activity": "Swim in clear pools on the edge of the desert.",
+        "seen": "https://www.wildswimming.co.uk/wild-swimming-in-morocco/",
+        "same": "attiq!"
+      },
+      {
+        "name": "Akka oasis",
+        "kind": "gem",
+        "at": [
+          -8.2556,
+          29.4139
+        ],
+        "activity": "Walk in the palm groves and ask a guide for the rock carvings nearby.",
+        "seen": "https://explore-agadirsoussmassa.com/en/tag/tata-en/page/3",
+        "same": "akka oasis"
+      },
+      {
+        "name": "Lake Iriqui",
+        "kind": "gem",
+        "at": [
+          -6.5173,
+          29.8417
+        ],
+        "activity": "Cross a vast dry lake between dunes, on the 4x4 track to Foum Zguid.",
+        "seen": "https://explore-agadirsoussmassa.com/es/parque-nacional-iriqui-presentacion",
+        "same": "iri[qk]ui!"
+      },
+      {
+        "name": "Cap Rhir caves and lighthouse",
+        "kind": "gem",
+        "at": [
+          -9.88,
+          30.63
+        ],
+        "activity": "Stop where the High Atlas meets the ocean, north of Taghazout.",
+        "same": "cap (gh|rh)ir|(gh|rh)ir$"
+      },
+      {
+        "name": "Imsouane bay",
+        "kind": "gem",
+        "at": [
+          -9.82,
+          30.8419
+        ],
+        "activity": "Ride one of the longest, gentlest waves in Morocco, then eat at the port.",
+        "same": "^imsouane( bay| beach| plage)?$",
+        "photo": "imsouane-bay",
+        "by": "رشيدة رقي, CC BY-SA 4.0"
+      }
+    ]
+  },
+  "dakhla": {
+    "name": "Sahara",
+    "towns": {
+      "Dakhla": {
+        "name": "Dakhla town",
+        "at": [
+          -15.9316,
+          23.6966
+        ]
+      },
+      "Laayoune": {
+        "name": "the town centre",
+        "at": [
+          -13.202,
+          27.15
+        ]
+      }
+    },
+    "highlights": [
+      {
+        "name": "Lagoon kitesurfing",
+        "kind": "water",
+        "at": [
+          -15.7713,
+          23.8939
+        ],
+        "activity": "Ride flat, windy water at the head of the lagoon.",
+        "offers": "water",
+        "photo": "lagoon-kitesurfing",
+        "by": "Nomadz, CC BY-SA 3.0",
+        "way": "By taxi, or the pick-up most kite camps offer."
+      },
+      {
+        "name": "The White Dune",
+        "kind": "nature",
+        "at": [
+          -15.7448,
+          23.822
+        ],
+        "activity": "Climb pale sand that slides straight into the lagoon.",
+        "way": "Go with a local driver or boat; the last part is off the road.",
+        "same": "dune blanche|white dune$",
+        "photo": "the-white-dune",
+        "by": "Houssain tork, CC BY-SA 4.0"
+      },
+      {
+        "name": "Herné Island",
+        "kind": "nature",
+        "at": [
+          -15.7856,
+          23.8709
+        ],
+        "activity": "Take a boat to the island in the middle of the lagoon.",
+        "history": "Some historians have linked it to Cerne, an island named in ancient accounts of this coast.",
+        "way": "Reached across the lagoon with a local operator."
+      },
+      {
+        "name": "Oyster tasting",
+        "kind": "food",
+        "at": [
+          -15.8582,
+          23.8423
+        ],
+        "activity": "Eat oysters raised in the lagoon, straight from the water."
+      },
+      {
+        "name": "Foum Labouir beach",
+        "kind": "water",
+        "at": [
+          -15.9246,
+          23.7681
+        ],
+        "activity": "Surf or walk the open Atlantic side.",
+        "offers": "water",
+        "same": "labou?ir|lbayr"
+      },
+      {
+        "name": "Dakhla town",
+        "kind": "history",
+        "at": [
+          -15.9316,
+          23.6966
+        ],
+        "activity": "Share Sahrawi tea after a walk by the port.",
+        "history": "Spain founded the town in 1884 under the name Villa Cisneros.",
+        "photo": "dakhla-town",
+        "by": "YoTuT from United States, CC BY 2.0"
+      },
+      {
+        "name": "Naïla lagoon, Khenifiss",
+        "kind": "gem",
+        "at": [
+          -12.2397,
+          28.0284
+        ],
+        "activity": "Take a small boat to see flamingos, with dunes meeting the water behind them.",
+        "history": "The lagoon is part of Khenifiss National Park.",
+        "same": "naila|kh[ae]?nifiss!",
+        "photo": "naila-lagoon-khenifiss",
+        "by": "ElWaliElAlaoui, CC BY-SA 4.0",
+        "seen": "https://www.youtube.com/shorts/o1dfhKr9yOI"
+      },
+      {
+        "name": "Tarfaya and Casa Mar",
+        "kind": "gem",
+        "at": [
+          -12.933,
+          27.942
+        ],
+        "activity": "See the abandoned sea fort at low tide and the museum about the pilots of the mail planes.",
+        "history": "A Scottish trader built Casa Mar in the 1880s. Antoine de Saint-Exupéry ran the airfield here in the 1920s.",
+        "same": "casa.?mar!",
+        "photo": "tarfaya-and-casa-mar",
+        "by": "andrez_1, CC BY 2.0"
+      },
+      {
+        "name": "Imlili pools",
+        "kind": "gem",
+        "at": [
+          -15.918,
+          23.2881
+        ],
+        "activity": "See small fish living in salty pools in the middle of the desert. Go with a guide.",
+        "same": "imlili!"
+      },
+      {
+        "name": "Smara old town",
+        "kind": "gem",
+        "at": [
+          -11.672,
+          26.741
+        ],
+        "activity": "Visit the stone zawiya of Sheikh Ma al-Aynayn.",
+        "history": "He founded the town at the end of the 19th century as a centre of learning.",
+        "same": "ma.? ?el.?ainin",
+        "photo": "smara-old-town",
+        "by": "Nassima Chahboun, CC BY-SA 4.0",
+        "warn": "The UK and Australia advise against all travel here. Smara is close to the Berm, a military line with minefields. Read your own government’s advice first."
+      },
+      {
+        "name": "Lassarga beach",
+        "kind": "gem",
+        "at": [
+          -15.995,
+          23.6319
+        ],
+        "activity": "Drive to the tip of the peninsula, past the fishing village.",
+        "same": "lassarga|la sarga!"
+      },
+      {
+        "name": "Porto Rico beach",
+        "kind": "gem",
+        "at": [
+          -15.9526,
+          23.4779
+        ],
+        "activity": "Camp by white sand and clear water south of Dakhla. Bring your own water.",
+        "same": "(porto|puerto) rico!"
+      },
+      {
+        "name": "Boujdour lighthouse and beach",
+        "kind": "gem",
+        "at": [
+          -14.4955,
+          26.12071
+        ],
+        "activity": "Break the long desert drive at a quiet Atlantic beach.",
+        "seen": "https://rahalatmorocco.com/%D9%85%D9%86%D8%A7%D8%B7%D9%82-%D8%B3%D9%8A%D8%A7%D8%AD%D9%8A%D8%A9-%D9%81%D9%8A-%D8%A7%D9%84%D9%85%D8%BA%D8%B1%D8%A8-%D8%BA%D9%8A%D8%B1-%D9%85%D8%B9%D8%B1%D9%88%D9%81%D8%A9/",
+        "same": "boujdour"
+      }
+    ]
+  }
+}

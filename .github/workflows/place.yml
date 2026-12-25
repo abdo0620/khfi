@@ -1,0 +1,38 @@
+# For the KHFI team, also on a phone: Actions > Add or hide a place > Run workflow.
+# It appears in the app and on the website within minutes, without a new version.
+name: Add or hide a place
+on:
+  workflow_dispatch:
+    inputs:
+      do: { description: What to do, type: choice, options: [add, hide, show again] }
+      region: { description: Region, type: choice, options: [North, Rif, Saiss, Atlas, Coast, Tafilalt, Souss, Sahara] }
+      name: { description: 'Name of the place (to hide: exactly as in KHFI)', required: true }
+      kind: { description: Kind, type: choice, options: [nature, history, craft, food, water, ride, tour, museum, hammam, fun] }
+      town: { description: Town }
+      text: { description: What to do there, in English (300 letters at most) }
+      spot: { description: 'Spot from Google Maps, such as 31.6258, -7.9891' }
+      checked: { description: 'I read it, looked for it, called the place if it has a number, and it is safe and legal', type: boolean }
+permissions: { contents: write, actions: write }
+concurrency: { group: place, cancel-in-progress: false }
+jobs:
+  place:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with: { ref: main }
+      - env:
+          DO: ${{ inputs.do }}
+          REGION: ${{ inputs.region }}
+          NAME: ${{ inputs.name }}
+          KIND: ${{ inputs.kind }}
+          TOWN: ${{ inputs.town }}
+          TEXT: ${{ inputs.text }}
+          SPOT: ${{ inputs.spot }}
+          CHECKED: ${{ inputs.checked }}
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          python3 tools/place.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Change a place" added.json && git pull --rebase && git push
+          gh workflow run website.yml --ref main

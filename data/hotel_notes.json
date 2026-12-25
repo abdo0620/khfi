@@ -1,0 +1,3339 @@
+[
+{
+"name": "Hotel Diaf",
+"note": "If you're on a budget this hotel is a great place to stay. It's near where the bus stops (1 min walk), right next to an internet cafe and about 20 min walk or a 6 dirham taxi ride (don't forget to get them to turn the meter on) to the seafront.",
+"page": "Agadir",
+"at": [
+-9.599788,
+30.394676
+],
+"near": [
+-9.6128,
+30.4249
+],
+"tel": "+212 528 82 58 82"
+},
+{
+"name": "Hotel Petit Suede",
+"note": "Close to the centre, rooms with shower (shared toilet), very clean, breakfast served in a rooftop eatery. Street-facing rooms can be a bit noisy.",
+"page": "Agadir",
+"at": [
+-9.599788,
+30.394676
+],
+"near": [
+-9.6128,
+30.4249
+],
+"tel": "+212 5 28 84 07 79",
+"web": "http://www.petitesuede.com/EN/index.php"
+},
+{
+"name": "Hotel Tamri",
+"note": "Cheap place to stay. Hot shower outside - from 07:00-10:00 morning and 18:00-21:00. The electricity plugs are hidden on left side of the neon lamp above sink in your room. Just ask receptionist.",
+"page": "Agadir",
+"at": [
+-9.595397,
+30.423342
+],
+"near": [
+-9.6128,
+30.4249
+]
+},
+{
+"name": "Residence Fleurie",
+"note": "This is a nice cheapie downtown with private balconies, pool, a/c, wifi, free breakfast, and kitchenettes. From here, you can walk around the center of town or to the beach.",
+"page": "Agadir",
+"at": [
+-9.5946,
+30.41814
+],
+"near": [
+-9.6128,
+30.4249
+],
+"tel": "+212 528843624",
+"web": "http://www.residence-fleurie.com/"
+},
+{
+"name": "Hotel Sud Bahia",
+"note": "Four-storey with 246 rooms 400 meters from the beach in the center of Agadir and with an outdoor pool.",
+"page": "Agadir",
+"at": [
+-9.597578,
+30.39457
+],
+"near": [
+-9.6128,
+30.4249
+]
+},
+{
+"name": "Anezi Hotel Agadir",
+"note": "The hotel has a commanding position with a magnificent view of the bay and the city. Guests can keep in shape in the gym, have a swim in one of the 3 beautiful outdoor pools, or relax in the health club with a sauna, or a massage.",
+"page": "Agadir",
+"at": [
+-9.6012,
+30.4169
+],
+"near": [
+-9.6128,
+30.4249
+],
+"tel": "+212 528 84 09 40",
+"web": "http://www.hotelanezi.com"
+},
+{
+"name": "Atlas Kasbah Ecolodge",
+"note": "20 minutes from Agadir, this ecolodge is the perfect place to discover centuries-old Berber culture and the UNESCO Argan Biosphere Reserve. It features gourmet food using fresh and natural product especially ones from the organic garden of the Kasbah.",
+"page": "Agadir",
+"at": [
+-9.599788,
+30.394676
+],
+"near": [
+-9.6128,
+30.4249
+],
+"tel": "+212 661 488 504",
+"web": "http://www.atlaskasbah.com"
+},
+{
+"name": "Hôtel Timoulay & Spa Agadir",
+"note": "10 minute walk from the beach. This hotel is on the smaller side, but the rooms are clean and spacious. Has free wifi, pool, working A/C, and a restaurant.",
+"page": "Agadir",
+"at": [
+-9.593961,
+30.396722
+],
+"near": [
+-9.6128,
+30.4249
+],
+"tel": "+212 528 23 42 20",
+"web": "http://www.timoulayhotel.com/"
+},
+{
+"name": "Auberge La Goulade",
+"note": "The first auberge along the road into Ait Benhaddou, run by a French man and his Moroccan wife. Very friendly, excellent food and good price.",
+"page": "Ait_Benhaddou",
+"at": null,
+"near": [
+-7.1318,
+31.0472
+]
+},
+{
+"name": "Riad Ksar Ighnda",
+"note": "In an authentic yet modern setting, Riad Ksar Ighnda opens its doors for you onto the Atlas Mountains with rooms in tadelakt with air conditioning.",
+"page": "Ait_Benhaddou",
+"at": null,
+"near": [
+-7.1318,
+31.0472
+],
+"tel": "+212 5 24 88 76 44",
+"mail": "contact@ighnda.net",
+"web": "http://ksarighnda.com/"
+},
+{
+"name": "La kasbah Ait Benhaddou",
+"note": "Ideally located near the famous Ksar, our tourist resort has more than 100 rooms equipped to meet different tastes and budgets.",
+"page": "Ait_Benhaddou",
+"at": null,
+"near": [
+-7.1318,
+31.0472
+],
+"tel": "+212 661580567",
+"mail": "contact@hotelkasbahaitbenhaddou.com",
+"web": "https://hotelkasbahaitbenhaddou.com"
+},
+{
+"name": "Kasbah Tebi",
+"note": "Authentic renovated Berber Kasbah. Magnificent view. Tranquillity. Hospitable.",
+"page": "Ait_Benhaddou",
+"at": null,
+"near": [
+-7.1318,
+31.0472
+],
+"tel": "+212 6 61 94 11 53",
+"web": "http://www.kasbah-tebi.com"
+},
+{
+"name": "Hotel Riad Caravane",
+"note": "Chic hotel in restored Berber house. Small pool and views towards the Ksar. Located around one kilometre from the village.",
+"page": "Ait_Benhaddou",
+"at": null,
+"near": [
+-7.1318,
+31.0472
+],
+"tel": "+212 651 469 087",
+"web": "http://www.riad-caravane.com"
+},
+{
+"name": "Christina's Place",
+"note": "Beautiful hostel/guesthouse a 3-minute walk from the Medina.",
+"page": "Asilah",
+"at": [
+-6.036101,
+35.462037
+],
+"near": [
+-6.03766,
+35.46179
+]
+},
+{
+"name": "Seaview Flat Marina Golf",
+"note": "A fully equipped serviced flat for up to 4 people in the Asilah Marina Golf, security 24/7, communal gardens and swimming pools, during summer period they organize animation for kids around the swimming pool.",
+"page": "Asilah",
+"at": null,
+"near": [
+-6.03766,
+35.46179
+]
+},
+{
+"name": "Hotel Belle-Vue",
+"note": "It has Wi-Fi in the lobby. Fairly negative reviews.",
+"page": "Asilah",
+"at": [
+-6.03635,
+35.46496
+],
+"near": [
+-6.03766,
+35.46179
+]
+},
+{
+"name": "Hôtel Beau-Séjour",
+"note": "Cheap basic place, rooms have balconies looking out on the square. No breakfast.",
+"page": "Azrou",
+"at": null,
+"near": [
+-5.22191,
+33.43612
+]
+},
+{
+"name": "Hotel Terminus",
+"note": "Located directly across from the Casa Voyageurs train station. The price is very high for what it is. 250 dirham for a 2-bed room with a sink. There are communal toilets on each floor and a shower behind the reception desk.",
+"page": "Casablanca",
+"at": [
+-7.592221,
+33.589534
+],
+"near": [
+-7.6187,
+33.5903
+]
+},
+{
+"name": "Hotel Central",
+"note": "Located in the Old Medina, this simple hotel is a good budget option. The owners are friendly and have been known to give complimentary cups of mint tea to weary travelers. Keep your wits about you as the Medina isn't the safest area at night.",
+"page": "Casablanca",
+"at": [
+-7.617329,
+33.599981
+],
+"near": [
+-7.6187,
+33.5903
+]
+},
+{
+"name": "Hotel Guynemer",
+"note": "In a time-honored building, most rooms classical style, but some rooms have been refurbished to modern style; WiFi in all rooms.",
+"page": "Casablanca",
+"at": [
+-7.6155,
+33.5928
+],
+"near": [
+-7.6187,
+33.5903
+],
+"tel": "+212 522-27-57-64",
+"mail": "hotelguynemer@yahoo.com"
+},
+{
+"name": "Hôtel Ibis Casa Voyageurs",
+"note": "Excellent location right next to Casa Voyageurs train station. Excellent garden in the back, perfect for playing with kids.",
+"page": "Casablanca",
+"at": [
+-7.591775,
+33.588956
+],
+"near": [
+-7.6187,
+33.5903
+],
+"tel": "+212 22 40 19 84",
+"web": "https://all.accor.com/hotel/A0G4/index.en.shtml"
+},
+{
+"name": "Hotel Ajiad Casablanca",
+"note": "This central hotel has 24-hour reception, free parking and air-conditioned rooms.",
+"page": "Casablanca",
+"at": [
+-7.615166,
+33.596624
+],
+"near": [
+-7.6187,
+33.5903
+]
+},
+{
+"name": "Hyatt Regency Casablanca",
+"note": "You can choose rooms with views of Hassan II Mosque. Has a pool and several good restaurants. Live entertainment in the evenings.",
+"page": "Casablanca",
+"at": [
+-7.618987,
+33.596113
+],
+"near": [
+-7.6187,
+33.5903
+],
+"tel": "+212 22 43 1234",
+"mail": "sales.casablanca@hyattintl.com",
+"web": "https://casablanca.regency.hyatt.com"
+},
+{
+"name": "Novotel Casablanca City Center",
+"note": "A four-star hotel with over 200 rooms, this is a great spot for conferences and people looking for a bit of luxury. Expansive buffet breakfast, although a touch pricey. Located near the Old Medina and Hussan II Mosque and across the street from Gare Port.",
+"page": "Casablanca",
+"at": [
+-7.613351,
+33.59825
+],
+"near": [
+-7.6187,
+33.5903
+],
+"tel": "+212 522466500",
+"mail": "H6572@accor.com",
+"web": "https://all.accor.com/hotel/6572/index.en.shtml"
+},
+{
+"name": "Sheraton Casablanca Hotel & Towers",
+"note": "This modern hotel houses 6 bars and restaurants and the popular nightclub, Caesar's. There's also an outdoor pool and a fitness center.",
+"page": "Casablanca",
+"at": [
+-7.61227,
+33.596199
+],
+"near": [
+-7.6187,
+33.5903
+],
+"tel": "+212 522 43 9494"
+},
+{
+"name": "Atlas Airport Hotel",
+"note": "A modern 4-star hotel very close to the airport. This is the default accommodation for passengers with missed connections, so the price will most likely be covered by the airline. Food is basic but adequate.",
+"page": "Casablanca",
+"at": [
+-7.566469,
+33.393852
+],
+"near": [
+-7.6187,
+33.5903
+],
+"tel": "+212 5 29 080113",
+"mail": "reservation@hotelsatlas.com",
+"web": "https://acollectionhotels.com/en/our-destinations/casablanca/business/atlas-sky-casablanca"
+},
+{
+"name": "Dar Antonio",
+"note": "Nice guesthouse right in the Medina. Clean and quiet with a great view on the top floors. Hot water on demand. Shared facilities. Not for people with mobility problems.",
+"page": "Chefchaouen",
+"at": [
+-5.26169,
+35.1695
+],
+"near": [
+-5.2624,
+35.1688
+],
+"tel": "+212 539 989 997",
+"web": "https://darantonio-chefchaouen.com/"
+},
+{
+"name": "Harmony Hotel",
+"note": "Good value for solo travellers, who pay less but still get double beds.",
+"page": "Chefchaouen",
+"at": [
+-5.264352,
+35.168688
+],
+"near": [
+-5.2624,
+35.1688
+]
+},
+{
+"name": "Hotel Andaluz",
+"note": "A popular little budget hotel with a nice rooftop terrace and cool (occasionally damp if on the ground floor) rooms. It's not far from the main road in the medina, most locals can point the way.",
+"page": "Chefchaouen",
+"at": [
+-5.265736,
+35.168736
+],
+"near": [
+-5.2624,
+35.1688
+],
+"tel": "+212 39-986034",
+"web": "https://facebook.com/hotel.andaluz.chaouen"
+},
+{
+"name": "Hotel Ouarzazate",
+"note": "In the medina is a decent choice with a good location.",
+"page": "Chefchaouen",
+"at": [
+-5.263959,
+35.17007
+],
+"near": [
+-5.2624,
+35.1688
+]
+},
+{
+"name": "Hostel Aline",
+"note": "A nice, clean place; catch it during low season and you'll likely end up with a room to yourself. Amenities include a big terrace with a hammock, laundry service, kitchen, and 24 hour hot water. The staff don't speak much English.",
+"page": "Chefchaouen",
+"at": [
+-5.25927,
+35.168726
+],
+"near": [
+-5.2624,
+35.1688
+]
+},
+{
+"name": "Hotel Zerktouni",
+"note": "Nice and clean, perfect for travelers on a budget, in an interesting building with wooden decorations; the staff speak mostly Spanish, and the reception boy is very kind and enjoys as a painter. The Hostel has a terrace (with rooms facing it).",
+"page": "Chefchaouen",
+"at": [
+-5.265192,
+35.167503
+],
+"near": [
+-5.2624,
+35.1688
+]
+},
+{
+"name": "Pension Cordoba",
+"note": "Very friendly staff, nice welcoming rooms and a big and comfy roof terrace.",
+"page": "Chefchaouen",
+"at": [
+-5.261427,
+35.169401
+],
+"near": [
+-5.2624,
+35.1688
+],
+"tel": "+212 5399-89968"
+},
+{
+"name": "Pension la Castellana",
+"note": "It has a central courtyard and roof terrace.",
+"page": "Chefchaouen",
+"at": [
+-5.262977,
+35.168818
+],
+"near": [
+-5.2624,
+35.1688
+],
+"tel": "+212 539986295"
+},
+{
+"name": "Casa Perleta",
+"note": "Inside the medina (Bab Souk entrance), freshly renovated. Most rooms have en suite bathrooms. Run by native Spanish speakers.",
+"page": "Chefchaouen",
+"at": [
+-5.263992,
+35.169993
+],
+"near": [
+-5.2624,
+35.1688
+],
+"tel": "+212 59988979",
+"web": "http://www.casaperleta.com"
+},
+{
+"name": "Dar Meziana",
+"note": "A beautiful riad carefully decorated by the owners, giving each bedroom an individual character full of warmth and beauty.",
+"page": "Chefchaouen",
+"at": [
+-5.264177,
+35.170544
+],
+"near": [
+-5.2624,
+35.1688
+],
+"tel": "+212 539 987 806",
+"web": "http://www.darmezianahotel.com/"
+},
+{
+"name": "Dar Rass El Maa",
+"note": "A charming guest house below the spring.",
+"page": "Chefchaouen",
+"at": [
+-5.25697,
+35.17016
+],
+"near": [
+-5.2624,
+35.1688
+],
+"web": "http://www.chefchaouen.ch"
+},
+{
+"name": "Dar Lbakal Guesthouse",
+"note": "Guesthouse with a unique interior, a charming and artistic furniture and amazing scenery that you can enjoy while relaxing on the terrace.",
+"page": "Chefchaouen",
+"at": [
+-5.259539,
+35.170046
+],
+"near": [
+-5.2624,
+35.1688
+],
+"tel": "+212 539989494"
+},
+{
+"name": "Hotel Madrid",
+"note": "Great service staff, always willing to help. They have maps and can give information on the town. The rooms aren't special, and have the \"cheap hotel\" feel. They have hot water - and one cannot stress enough the importance of hot water during the cold months!",
+"page": "Chefchaouen",
+"at": [
+-5.26217,
+35.16718
+],
+"near": [
+-5.2624,
+35.1688
+],
+"web": "http://www.hotelmadridchefchaouen.ma/"
+},
+{
+"name": "Hostel Gernika",
+"note": "Inside the medina, very clean, luminous rooms. Has shared showers, with lots of hot water. Some rooms ensuite. Some rooms have heating (250 dirham) that is a very nice thing to have during rather humid winter.",
+"page": "Chefchaouen",
+"at": [
+-5.259566,
+35.169898
+],
+"near": [
+-5.2624,
+35.1688
+],
+"tel": "+212 539987434"
+},
+{
+"name": "Casa Hassan",
+"note": "Popular traveler hotel in the medina, often booked, is wise to call ahead. Breakfast is included.",
+"page": "Chefchaouen",
+"at": [
+-5.2619,
+35.169499
+],
+"near": [
+-5.2624,
+35.1688
+],
+"tel": "+212 39 986153",
+"web": "http://www.casahassan.com"
+},
+{
+"name": "Hotel Hicham",
+"note": "It has 7 rooms, very well-decorated and -equipped rooms, and outdoor panoramic terrace to see the mountain views and enjoy a good breakfast and fresh fruit smoothies with a welcome tea.",
+"page": "Chefchaouen",
+"at": [
+-5.261697,
+35.169077
+],
+"near": [
+-5.2624,
+35.1688
+],
+"tel": "+212 642 88 13 70"
+},
+{
+"name": "Auberge Dardara",
+"note": "With gastronomic restaurant with local specialities and local farm products.",
+"page": "Chefchaouen",
+"at": [
+-5.28026,
+35.10509
+],
+"near": [
+-5.2624,
+35.1688
+],
+"tel": "+212 39 77 07 07",
+"web": "https://aubergedardara.ma"
+},
+{
+"name": "Maison d'hôtes Akchour",
+"note": "10-minute drive from downtown, far from city centers in a rural environment.",
+"page": "Chefchaouen",
+"at": [
+-5.231,
+35.2653
+],
+"near": [
+-5.2624,
+35.1688
+],
+"tel": "+212 539 707 985",
+"mail": "dardiafaakchour@gmail.com",
+"web": "https://maisondhotesakchour.com"
+},
+{
+"name": "Hotel Dakhla Attitude",
+"note": "Offers nautical activities, seafood tasting and desert excursions. The hotel is sheltered from the wind by the mountains. Has three camps gathering seven types of accommodation.",
+"page": "Dakhla",
+"at": [
+-15.771217,
+23.893685
+],
+"near": [
+-15.9316,
+23.6966
+],
+"tel": "+212 661 83 50 10",
+"mail": "booking@dakhla-attitude.ma",
+"web": "http://dakhla-attitude.ma/"
+},
+{
+"name": "Hotel Ocean Vagabond",
+"note": "In the style of a beach cabin, with its deckchairs, parasols, musical atmosphere and catering service with good food. Also offers kitesurfing and surfing lessons to beginners and experienced surfers alike, as well as equipment hire, with windsurfing.",
+"page": "Dakhla",
+"at": [
+-15.763533,
+23.91455
+],
+"near": [
+-15.9316,
+23.6966
+],
+"tel": "+212 613 03 78 61",
+"mail": "reservation@oceanvagabond.com",
+"web": "http://www.oceanvagabond.com/dakhla-en.html"
+},
+{
+"name": "Hotel Riad",
+"note": "in the centre (pedestrian zone), it has rooms from 30 dirham per person. The facilities are shared and a bit disgusting. There are similar places nearby, including Hotel Sahara.",
+"page": "Dakhla",
+"at": null,
+"near": [
+-15.9316,
+23.6966
+]
+},
+{
+"name": "Hotel Sahara Regency",
+"note": "A high-end option in town offering all the modern amenities a desert traveller could long for, including free WiFi and a restaurant serving up wines and spirits.",
+"page": "Dakhla",
+"at": [
+-15.928008,
+23.702088
+],
+"near": [
+-15.9316,
+23.6966
+],
+"web": "http://www.sahararegency.com"
+},
+{
+"name": "Hotel Calipau Sahara",
+"note": "Upscale hotel just at the outer rims of Dakhla. Located at a private bay, has sea-water pools. Good breakfast, extensive dinner menu and serves alcohol. Prices are steep, about 5 times what one pays at supermarkets.",
+"page": "Dakhla",
+"at": [
+-15.908602,
+23.748774
+],
+"near": [
+-15.9316,
+23.6966
+],
+"web": "http://www.dakhla-hotel-sahara.com/"
+},
+{
+"name": "Hotel Soukina",
+"note": "In the centre right behind the souk, but surprisingly quiet. Clean double room with private bathroom for 200 dirham in January 2024.",
+"page": "Dakhla",
+"at": null,
+"near": [
+-15.9316,
+23.6966
+]
+},
+{
+"name": "Dar El Jadida",
+"note": "A cheap B&B ruled by Massimo, an Italian guy. Nice rooms, private bathrooms, and a panoramic terrace. Includes breakfast.",
+"page": "El_Jadida",
+"at": null,
+"near": [
+-8.503,
+33.255
+],
+"tel": "+212 6 10 26 61 45"
+},
+{
+"name": "Riad Harmonie",
+"note": "Riad Harmonie is a guesthouse run by a lovely French couple who live on the spot with their two kids. The riad was opened in 2011. This place has a cozy and very friendly atmosphere and the owners speak very good English.",
+"page": "El_Jadida",
+"at": [
+-8.509518,
+33.25553
+],
+"near": [
+-8.503,
+33.255
+],
+"tel": "+212 523395424",
+"mail": "riad-harmonie@hotmail.fr"
+},
+{
+"name": "Mazagan Beach Resort",
+"note": "Mazagan Beach Resort is a 5-star hotel, set in 250 ha of undeveloped land, at the center of the oasis, next to a 7-km-long beach, with 500 rooms and suites.",
+"page": "El_Jadida",
+"at": [
+-8.383282,
+33.281552
+],
+"near": [
+-8.503,
+33.255
+],
+"tel": "+212 5 2338 8000",
+"mail": "reservations@mazaganbeachresort.com",
+"web": "http://www.mazaganbeachresort.com/"
+},
+{
+"name": "Essaouira Wind Palace",
+"note": "A few meters from the port, the beach, Skala, the place and the souks. Restored in authentic Arab-Andalusian style. Room rates (November 2023) listed on their site as Double 55€, Superior Double 60€, Suite with balcony 70€.",
+"page": "Essaouira",
+"at": [
+-9.76964,
+31.51305
+],
+"near": [
+-9.772,
+31.5117
+],
+"tel": "+212 5244-72146",
+"mail": "info@essaouira-windpalace.com",
+"web": "http://www.essaouira-windpalace.com"
+},
+{
+"name": "Dar 91",
+"note": "Private, self-contained house with its own roof terraces, in the walled old town. The house is a chilled-out and authentic ‘home from home’, which is let out as a whole, rather than ‘by the room’.",
+"page": "Essaouira",
+"at": null,
+"near": [
+-9.772,
+31.5117
+],
+"mail": "info@moroccoholidayhome.com",
+"web": "http://www.moroccoholidayhome.com"
+},
+{
+"name": "Dar Leila",
+"note": "Restored, staffed riad sleeping up to 10 in the heart of the medina. It has 5 beds, 3 baths and a secluded roof terrace. Breakfast included, other meals available. Minimum 2 people per reservation.",
+"page": "Essaouira",
+"at": null,
+"near": [
+-9.772,
+31.5117
+],
+"tel": "+44 1962 771476",
+"mail": "stay@darleila.com",
+"web": "http://www.darleila.com"
+},
+{
+"name": "Dar Zahira",
+"note": "Relaxed retreat hidden in one of the medina's narrow alleys. The small riad is built around a courtyard and sleeps a maximum of 6 persons. The house can be rented as a whole. Breakfast is served every morning. Wi-Fi available.",
+"page": "Essaouira",
+"at": null,
+"near": [
+-9.772,
+31.5117
+],
+"web": "http://www.darzahira.com"
+},
+{
+"name": "Riad de la Mer",
+"note": "Very large 18th century riad, retaining original features and character. Stunning views of the ocean, centrally located just off the main square, 5 minutes from the beach. Sleeps 10. Think Villa Maroc, but smaller and cheaper.",
+"page": "Essaouira",
+"at": null,
+"near": [
+-9.772,
+31.5117
+],
+"tel": "+44 20 8788-0701",
+"web": "https://www.facebook.com/riaddelameressaouira/"
+},
+{
+"name": "Riad Lunetoile",
+"note": "200-year-old family home with a beautiful terrace giving a breathtaking view of the Atlantic Ocean, the bay and Diabet in the distance, as well as a lovely panoramic view of the rooftops and streets of the Medina.",
+"page": "Essaouira",
+"at": [
+-9.768493,
+31.515643
+],
+"near": [
+-9.772,
+31.5117
+],
+"tel": "+212 661-880340",
+"mail": "suehunt21@yahoo.com",
+"web": "https://riad-essaouira-seaview.business.site"
+},
+{
+"name": "Riad Malaika",
+"note": "This former Moroccan home has been beautifully restored and converted and is in the center of town. The staff is extremely hospitable and courteous. It has a beautiful terrace rooftop perfect for private lounging.",
+"page": "Essaouira",
+"at": null,
+"near": [
+-9.772,
+31.5117
+],
+"tel": "+212 44 473861",
+"mail": "riadmalaika@yahoo.fr"
+},
+{
+"name": "Hotel Smara",
+"note": "One of the cheapest (and therefore most popular) hotels in town, so you may need to book ahead during peak season. The spartan roof terrace has nice views over the cannons used in the opening sequence of Orson Welles' Othello.",
+"page": "Essaouira",
+"at": null,
+"near": [
+-9.772,
+31.5117
+],
+"tel": "+212 44-472334"
+},
+{
+"name": "Sofitel Essaouira Mogador Golf & Spa",
+"note": "Right on the beach, it will be happy to indulge your every whim, for a hefty price. Luxury suites are also available and there is a Sofitel-branded health spa next door for those in urgent need of a hydrotherapy session and facial.",
+"page": "Essaouira",
+"at": [
+-9.7656,
+31.50845
+],
+"near": [
+-9.772,
+31.5117
+],
+"tel": "+212 5244-79400"
+},
+{
+"name": "Riad Bab Essaouira",
+"note": "4 ensuite accommodations in a designed riad with sub-Saharan African vibes. 2 roof terraces with a fantastic ocean view at 360. Dinner on site on request and concierge service.",
+"page": "Essaouira",
+"at": [
+-9.770509,
+31.514634
+],
+"near": [
+-9.772,
+31.5117
+],
+"tel": "+212 661-439221",
+"web": "http://riad-bab-essaouira.com/"
+},
+{
+"name": "Hotel Argana",
+"note": "Rooms are clean. Toilets outside. Not for honeymooners, but rather for people who just need a clean and very quiet place to sleep. Nice grandma at Reception.",
+"page": "Essaouira",
+"at": null,
+"near": [
+-9.772,
+31.5117
+]
+},
+{
+"name": "Hotel Bab Doukkala",
+"note": "Cheap and quiet hotel in the center. Prices are negotiable - no plain tariffs. One traveller paid 80 dirham for one night in room with bathroom outside and no window. It gets a little colder in the night there in winter, as the ocean is close.",
+"page": "Essaouira",
+"at": null,
+"near": [
+-9.772,
+31.5117
+]
+},
+{
+"name": "Hostel Green milk",
+"note": "Previously Blue milk. This hostel in the Medina is a bit hidden but worth the search effort. From Av. Sidi Mohhamed Ben Abdullah find \"Bob Music\", Rue ceuta is a mostly covered road across from it.",
+"page": "Essaouira",
+"at": null,
+"near": [
+-9.772,
+31.5117
+]
+},
+{
+"name": "Riad Dar Nafoura-Mogador",
+"note": "Beach, free breakfast, free high speed internet (WiFi), 9 rooms.",
+"page": "Essaouira",
+"at": null,
+"near": [
+-9.772,
+31.5117
+],
+"tel": "+212 44472855",
+"mail": "s.renan@menara.ma"
+},
+{
+"name": "Essaouira Lodge",
+"note": "Luxury hotel residence, outside of town, with high-end hotel service, including shuttle. They also claim to have a great restaurant, which is around a heated pool and has a wifi connection.",
+"page": "Essaouira",
+"at": null,
+"near": [
+-9.772,
+31.5117
+],
+"tel": "+212 540 13-26-96",
+"mail": "contact@essaouira-lodge.com",
+"web": "http://www.essaouira-lodge.com/fr/"
+},
+{
+"name": "Camping Diamant Vert",
+"note": "Decent amount of shade, French toilets and (sometimes warm) showers",
+"page": "Fez",
+"at": null,
+"near": [
+-4.9841,
+34.0617
+]
+},
+{
+"name": "HI youth hostel",
+"note": "Clean, bright, friendly and well placed in the ville nouvelle. Unfortunately there is a debilitating 10PM curfew and a five hour lockout",
+"page": "Fez",
+"at": null,
+"near": [
+-4.9841,
+34.0617
+],
+"tel": "+212 035 624085"
+},
+{
+"name": "Hotel Cascades",
+"note": "The owner is hospitable and the rooms are clean, noisy and simple. Shared bathrooms on the first and second floor, free hot shower on the first.",
+"page": "Fez",
+"at": null,
+"near": [
+-4.9841,
+34.0617
+],
+"tel": "+212 35 638 442"
+},
+{
+"name": "Hôtel Royal Urban Concept",
+"note": "Big rooms, slightly antique feeling, hot water only in the morning.",
+"page": "Fez",
+"at": null,
+"near": [
+-4.9841,
+34.0617
+],
+"tel": "+212 5356 24656",
+"web": "http://hotelroyalfes.com/"
+},
+{
+"name": "Hotel Volubilis",
+"note": "Bed bathrooms (cold shower, just over the toilet).",
+"page": "Fez",
+"at": null,
+"near": [
+-4.9841,
+34.0617
+],
+"tel": "+212 035 620463"
+},
+{
+"name": "Dar Bouânania",
+"note": "Riad-style, wonderfully decorated rooms, nice roof-terrace, wifi and very welcoming staff.",
+"page": "Fez",
+"at": null,
+"near": [
+-4.9841,
+34.0617
+]
+},
+{
+"name": "Riad-Boutique Borj Dhab Fez",
+"note": "Spa, free breakfast, wifi. Lots of Moroccan decor.",
+"page": "Fez",
+"at": [
+-4.97348,
+34.06053
+],
+"near": [
+-4.9841,
+34.0617
+],
+"tel": "+212 5356 34477",
+"web": "http://riadborjdhabfes.com/"
+},
+{
+"name": "Dar Nour Fes",
+"note": "Delicious free breakfast and rooftop seating where you can look out on the medina.",
+"page": "Fez",
+"at": [
+-4.98471,
+34.06061
+],
+"near": [
+-4.9841,
+34.0617
+],
+"tel": "+212 675-369377",
+"web": "http://darnourfes.com/"
+},
+{
+"name": "Riad Jamai",
+"note": "A traditional riad that has been restored to its former slendour, with extremely helpful and welcoming staff. The rooms are large and comfortable and the breakfast will keep you going all day.",
+"page": "Fez",
+"at": null,
+"near": [
+-4.9841,
+34.0617
+],
+"tel": "+212 5 35 64 85 73",
+"web": "http://www.riadjamai.com/"
+},
+{
+"name": "Riad Layalina Fes",
+"note": "Guesthouse with 7 rooms and suites, reachable by car, with a free private car park at the door. Outdoor pool, rooftop terrace with views over the medina, Moroccan restaurant for guests on reservation. Air conditioning, heating and free Wi-Fi.",
+"page": "Fez",
+"at": [
+-4.981613,
+34.065005
+],
+"near": [
+-4.9841,
+34.0617
+],
+"tel": "+212 6 62 09 64 33",
+"mail": "info@riad-layalina-fes.com",
+"web": "https://riad-layalina-fes.com/ryad-fez/"
+},
+{
+"name": "Dar El Menia",
+"note": "This 14th-century dar, or courtyard house, has been completely restored using local craftsmen, techniques and materials and provides the perfect luxurious base to begin exploring the Medina of Fez.",
+"page": "Fez",
+"at": null,
+"near": [
+-4.9841,
+34.0617
+],
+"web": "http://www.medinafes.com/"
+},
+{
+"name": "Dar Anebar",
+"note": "Beautiful riad decorated in a traditional Moroccan style, but including a host of modern amenities.",
+"page": "Fez",
+"at": null,
+"near": [
+-4.9841,
+34.0617
+]
+},
+{
+"name": "Dar Bennis",
+"note": "A traditional 18th-century house (riad) in the Medina for vacation or holiday rental for up to five people. This website also has lots of information about Fez museums, architecture, restaurants, real estate and monuments.",
+"page": "Fez",
+"at": null,
+"near": [
+-4.9841,
+34.0617
+],
+"web": "http://www.houseinfez.com/"
+},
+{
+"name": "Hotel Batha",
+"note": "The outside of the hotel is great but the room are very basic and old.",
+"page": "Fez",
+"at": [
+-4.981917,
+34.060175
+],
+"near": [
+-4.9841,
+34.0617
+]
+},
+{
+"name": "Dar Bensouda",
+"note": "Lovely riad transformed from a traditional palace with two courtyards and a swimming pool. Friendly and helpful English-speaking staff.",
+"page": "Fez",
+"at": null,
+"near": [
+-4.9841,
+34.0617
+],
+"tel": "+212 5 35638949",
+"web": "http://www.riaddarbensouda.com"
+},
+{
+"name": "Riad Verus Dorm",
+"note": "Single-sex dorm rooms in a beautiful riad. Includes hot showers, fresh linen and soft towels, free Wifi, air-con and heating, flat screen TVs.",
+"page": "Fez",
+"at": [
+-4.979018,
+34.059354
+],
+"near": [
+-4.9841,
+34.0617
+],
+"tel": "+212 535741040",
+"mail": "info@riadverus.com",
+"web": "http://www.riadverus.com"
+},
+{
+"name": "Dar Othmane",
+"note": "Lovely family-run guesthouse in the heart of the medina, beautiful courtyard, roof terasse for relaxed evenings, 4 en suite rooms (single, double, triple), the souk is around the corner, Bab Boujiloud about 10 minutes walk.",
+"page": "Fez",
+"at": null,
+"near": [
+-4.9841,
+34.0617
+],
+"tel": "+212 0671014710",
+"web": "https://darothmanefes.wordpress.com/"
+},
+{
+"name": "Dar Fes Medina",
+"note": "Built in 2008. The Guesthouse features easy access and Moorish decor.",
+"page": "Fez",
+"at": null,
+"near": [
+-4.9841,
+34.0617
+],
+"tel": "+212-535 638 392",
+"mail": "contact@darfesmedina.com",
+"web": "https://www.darfesmedina.com"
+},
+{
+"name": "Riad Fes",
+"note": "Riad Fes is renowned for its luxury, impeccable service and fine restaurant. Its Andalous pavilion and lounge have brought an even more vibrant edge to Fez’s most stylish Riad.",
+"page": "Fez",
+"at": null,
+"near": [
+-4.9841,
+34.0617
+],
+"tel": "+212 35 94 76 10",
+"web": "http://www.riadfes.com"
+},
+{
+"name": "Riad Numero 9",
+"note": "Intimate boutique hotel. Franco-Mediterranean cuisine. What sets this establishment apart is the interesting decoration which is a juxtaposition of French and English vintage and Asian contemporary.",
+"page": "Fez",
+"at": [
+-4.978822,
+34.06379
+],
+"near": [
+-4.9841,
+34.0617
+],
+"tel": "+212 535 634045",
+"web": "http://www.riad9.com"
+},
+{
+"name": "Riad Tizwa",
+"note": "Riad Tizwa is Morocco's first recognised environmental riad (by Clef Verte) a traditional Moroccan home in the heart of the medina. Five double bedrooms and English speaking staff makes for good service.",
+"page": "Fez",
+"at": null,
+"near": [
+-4.9841,
+34.0617
+],
+"tel": "+212 66190872",
+"web": "http://www.riadtizwa.com"
+},
+{
+"name": "Riad Verus",
+"note": "Riad Verus is the brainchild of Nor and Nora. Between them they speak 7 languages and are very tourist savvy and will bend over backwards to ensure you enjoy your stay and are safe. All rooms have Wi-Fi, air con, heating and are ensuite.",
+"page": "Fez",
+"at": [
+-4.979018,
+34.059354
+],
+"near": [
+-4.9841,
+34.0617
+],
+"tel": "+212 535741040",
+"mail": "info@riadverus.com",
+"web": "http://www.riadverus.com"
+},
+{
+"name": "Riad El Yacout",
+"note": "A fassi house in the medina restored on the norms and of tradition by the artisans of Fez.",
+"page": "Fez",
+"at": null,
+"near": [
+-4.9841,
+34.0617
+]
+},
+{
+"name": "Riad Kettani",
+"note": "Riad in the Medina. Has Hammam.",
+"page": "Fez",
+"at": [
+-4.97179,
+34.06597
+],
+"near": [
+-4.9841,
+34.0617
+],
+"tel": "+212 5 35 741106",
+"mail": "riadkettani@gmail.com",
+"web": "http://www.riadkettanifes.com/"
+},
+{
+"name": "Hotel Michliffen",
+"note": "It is one of the most luxurious hotels in the area. There are two pools.",
+"page": "Ifrane",
+"at": null,
+"near": [
+-5.10741,
+33.52761
+],
+"tel": "+212 535 56 66 07"
+},
+{
+"name": "Hotel Malaga",
+"note": "Simple, but clean and large rooms. Some have balconies.",
+"page": "Larache",
+"at": [
+-6.15189,
+35.19633
+],
+"near": [
+-6.15403,
+35.19509
+]
+},
+{
+"name": "Hotel Hay Essalam",
+"note": "Spacious and clean rooms, also has wifi & air-conditioning. Cheaper to book directly than online.",
+"page": "Larache",
+"at": [
+-6.15208,
+35.19591
+],
+"near": [
+-6.15403,
+35.19509
+],
+"tel": "+212 539916822"
+},
+{
+"name": "Erg Chigaga Luxury Desert Camp",
+"note": "Established in 2010, the camp operators have been offering discreet, understated, and simple luxury in the Moroccan desert. Their guiding ethos is to combine an unforgettable and enjoyable desert adventure with refined simplicity.",
+"page": "M'Hamid",
+"at": [
+-6.153305,
+29.805609
+],
+"near": [
+-5.7203,
+29.8259
+],
+"tel": "+212 654 398520",
+"mail": "nickg@desertcampmorocco.com",
+"web": "https://www.desertcampmorocco.com/"
+},
+{
+"name": "Dar Azawad",
+"note": "Rooms are stylish imitations of Berber tents and small kasbahs.",
+"page": "M'Hamid",
+"at": null,
+"near": [
+-5.7203,
+29.8259
+],
+"tel": "+212 524 848730",
+"web": "http://www.darazawad.com/"
+},
+{
+"name": "Dar Sidi Bounou",
+"note": "A traditional daub house in a palmerie garden. Renovated by a Canadian artist Nancy and her Berber husband.",
+"page": "M'Hamid",
+"at": null,
+"near": [
+-5.7203,
+29.8259
+],
+"tel": "+212 524 848730",
+"web": "http://www.darsidibounou.com"
+},
+{
+"name": "Camp Sahara holidays",
+"note": "Local staff have some English language skills. Rooms are simple and good. Good for travellers setting off on a desert trip. Coffee, tea and local food.",
+"page": "M'Hamid",
+"at": null,
+"near": [
+-5.7203,
+29.8259
+],
+"tel": "+212 668 167458",
+"mail": "abdoul.saharaholiday@gmail.com",
+"web": "https://sahara-holiday.com/"
+},
+{
+"name": "Hotel Sahara",
+"note": "Run by the friendly Naamani brothers, Habib and Hassan. It is basic but after a week on a camel even hot water is luxurious and they have internet.",
+"page": "M'Hamid",
+"at": [
+-5.723405,
+29.828658
+],
+"near": [
+-5.7203,
+29.8259
+]
+},
+{
+"name": "Chegaga Berber Camp",
+"note": "The camp is 55 km west of M'hamid, under the foot of Chigaga, one of the two highest Moroccan dunes.",
+"page": "M'Hamid",
+"at": null,
+"near": [
+-5.7203,
+29.8259
+],
+"tel": "+212 649-767422",
+"mail": "saharaexperience1@gmail.com",
+"web": "http://www.exploresahara.com"
+},
+{
+"name": "Dar Jaguar",
+"note": "Dar Jaguar is an ancient riad that has been restored as a beautiful private guesthouse. It is situated in the heart of the old medina, neighbouring the exotic Place des Epices (spice market).",
+"page": "Marrakech",
+"at": [
+-7.98596,
+31.628424
+],
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 524 445 606",
+"mail": "escape@darjaguar.com",
+"web": "https://www.darjaguar.com"
+},
+{
+"name": "Riad Abaka",
+"note": "A spacious riad with seven beautifully furnished bedrooms and ensuite bathrooms.",
+"page": "Marrakech",
+"at": [
+-7.991989,
+31.62758
+],
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 6 6697 8703",
+"mail": "guesthouseabaka@gmail.com"
+},
+{
+"name": "Riad Amazigh",
+"note": "A former luxury riad, now a beautiful hostel. Doubles, singles, and dorms which house up to 8 people. Roof top terrace with nice views, unheated pool, restaurant and bar. Wi-Fi in communal areas, breakfast included.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 524-440-793",
+"mail": "infomarrakech@equity-point.com",
+"web": "http://www.equity-point.com/index.php?Itemid=161&lang=en"
+},
+{
+"name": "Riad Basma",
+"note": "5 double rooms with bathroom.",
+"page": "Marrakech",
+"at": [
+-7.984995,
+31.625691
+],
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 6 5051 7223",
+"mail": "riadbasma@gmail.com"
+},
+{
+"name": "Riad Chennaoui",
+"note": "Simple and basic riad in the Medina. The staff are friendly and happy to discuss Moroccan life and culture over a shisha in the evening.",
+"page": "Marrakech",
+"at": [
+-7.991989,
+31.62758
+],
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 5 2437 6140",
+"mail": "riad.chennaoui@gmail.com"
+},
+{
+"name": "Riad Cinnamon",
+"note": "Designed and rebuilt to a very high standard with attention to detail. Unexpected extras such as the loan of a local mobile phone and ipad. Dinners served on roof terrace with nice views, pools on patio and roof garden terrace.",
+"page": "Marrakech",
+"at": [
+-7.988026,
+31.632171
+],
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+44 7584 327625",
+"mail": "contact@marrakech-riad.co.uk",
+"web": "http://www.marrakech-riad.co.uk/marrakech-riad-cinnamon/"
+},
+{
+"name": "Riad Dar Eliane",
+"note": "Four spacious double bedrooms and bathrooms with A/C. Accommodation is on two floors of a restored 300 year old riad in an older quarter of Marrakesh. Ten minute walk to Jamaa el Fna.",
+"page": "Marrakech",
+"at": [
+-7.985235,
+31.629941
+],
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 5 2437 5710",
+"mail": "contact@dareliane.com",
+"web": "http://riad-dar-eliane.hotelsmarrakech.net/en/"
+},
+{
+"name": "Riad Iaazane",
+"note": "A restored riad with extensive use of traditional styling and ceramics, includes a roof terrace with views. Shower, internet with Wi-Fi access, washing, shisha (hooka), free mint tea, city map. An authentic local style breakfast included (08:30–11:30).",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 5 2438 3205",
+"mail": "riadiaazane@gmail.com"
+},
+{
+"name": "Riad LakLak",
+"note": "A riad built in the 17th century, which sleeps 12 in 2 suites and 3 bedrooms, that can be rented as a whole.",
+"page": "Marrakech",
+"at": [
+-7.983398,
+31.619165
+],
+"near": [
+-7.9889,
+31.6258
+],
+"mail": "info@riad-laklak-marrakech.com",
+"web": "http://www.riad-laklak-marrakech.com"
+},
+{
+"name": "Riad Laksiba",
+"note": "£25-30 per person depending on season. A very popular Riad with UK visitors. Five bedrooms all with bespoke hand carved beds designed to be split to make twin bedrooms.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+44 7850 39 01 07",
+"mail": "simon@Laksiba.com",
+"web": "http://riadinmarrakech.com/"
+},
+{
+"name": "Riad Lotus Perle",
+"note": "Riad Lotus Perle is in the Medina, in an old neighborhood near the lively souks and Djemaa El-Fna square, this is a wonderful riad composed of rooms and suites combining authenticity and modernity.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 524431537",
+"mail": "info@riadslotus.com",
+"web": "https://riad-lotus-perle.hotelsmarrakech.net/en/"
+},
+{
+"name": "Riad Magellan",
+"note": "An elegant six-bedroom riad which offers a restful and relaxing atmosphere, in the Mouassine district. Traditional Moroccan meals are available as well as complementary Wi-Fi internet. Airport transfer service available on request.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 6 6108 2042",
+"mail": "info@riadmagellan.com",
+"web": "http://www.riadmagellan.com"
+},
+{
+"name": "Riad Melhoun",
+"note": "Located in central Marrakech, a 3-minute walk from the El Badi and El Bahia Palaces, it features an interior courtyard with a swimming pool and a furnished rooftop terrace with views of the medina.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 524 386 252",
+"mail": "contact@riad-melhoun.com",
+"web": "https://riad-marrakech-bahia.com/}"
+},
+{
+"name": "Riad Naila",
+"note": "Riad Naila Marrakech is a gorgeous private rental home in the Medina of Marrakech built around a patio with a large roof terrace. It is in the Medina of Marrakech in a calm area a fifteen-minute walk away from the Djemaa El-Fna square.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"mail": "info@riad-naila.com",
+"web": "http://www.riad-naila.com"
+},
+{
+"name": "Riad Dar Najat",
+"note": "Jacuzzi on the roof terrace, Wi-Fi throughout the riad, 7 ensuite shower and A/C accommodation with great gastronomy. French owner, friendly team and atmosphere.",
+"page": "Marrakech",
+"at": [
+-7.983495,
+31.623889
+],
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 6 6143 9221",
+"mail": "contact@dar-najat.com",
+"web": "http://www.dar-najat.com"
+},
+{
+"name": "Riad Papillon",
+"note": "A riad with five beautiful rooms: Rose, Jasmine, Bougainvillea, Hibiscus and Geranium. It is located in the heart of the Dar el Basha antique district which is very safe. Cuisine is exceptional, service is warm and attentive but discrete.",
+"page": "Marrakech",
+"at": [
+-7.990918,
+31.631961
+],
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 6678451893",
+"mail": "contat@marrakech-riad.co.uk",
+"web": "http://www.marrakech-riad.com"
+},
+{
+"name": "Hotel Riad Primavera",
+"note": "The only kosher hotel in all of Morocco. The kosher certification is in the lobby and is issued by the Beth Din of Marrakech. 22 rooms with personal A/C units, TVs, bathrooms with showers, decorated in typical Moroccan style.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 2433 2570",
+"mail": "contact@primavera-marrakech.com"
+},
+{
+"name": "Riad Dar Zaman",
+"note": "A gorgeous old riad with four en suite rooms, in the historic Sidi Ben Slimane district. Cuisine is exquisite, service is warm and attentive, price includes breakfast, designer toiletries, mint tea and pastries and Wi-Fi internet.",
+"page": "Marrakech",
+"at": [
+-7.99101,
+31.635828
+],
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 611266998",
+"mail": "info@darzaman.com",
+"web": "http://www.darzaman.com"
+},
+{
+"name": "Riad Zara",
+"note": "Run by the friendly and helpful owner Monique and her assistant Hassan. Features a rooftop terrace with nice views of Medina and cozy cane chairs, and a small pool in the center of the Riad. Traditional meals such as Tajines can be served any time of the day.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 2444 2940",
+"mail": "riad.zara@menara.ma",
+"web": "http://www.riadzara.com/"
+},
+{
+"name": "Riad Zolah",
+"note": "Chic while cozy and informal riad run by Ismail and his team. The house cook, Fadila, makes fabulous fresh baked breads at breakfast. Gorgeous roof terrace and two candle-lit/petal-strewn courtyard patios (one with plunge pool).",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 2438 7535",
+"mail": "info@riadzolah.com",
+"web": "http://www.riadzolah.com"
+},
+{
+"name": "Ryad Dyor",
+"note": "Riad hotel with 7 luxury suites.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 524 375 980",
+"mail": "info@ryaddyor.com",
+"web": "http://www.ryaddyor.com/"
+},
+{
+"name": "Riad Al Loune",
+"note": "Charming Riad with pool and hammam.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 5243 80225",
+"mail": "info@riadalloune.com",
+"web": "http://www.riadalloune.com/"
+},
+{
+"name": "Hotel Ali",
+"note": "Rue Moulay Ismail. Beds in en suite, dorms, and rooftop terrace mattresses for 60 dirham per person per night, including cooked breakfasts served with orange juice and fresh coffee. Dorm guests can use the internet cafe for 5 dirham per hour.",
+"page": "Marrakech",
+"at": [
+-7.989772,
+31.624605
+],
+"near": [
+-7.9889,
+31.6258
+],
+"web": "http://www.hotel-ali.com/"
+},
+{
+"name": "Hotel Salam (laksor)",
+"note": "Cheap and clean hotels, doesn't seem to have showers.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 5 24443861"
+},
+{
+"name": "Hotel Atlas",
+"note": "50 Derb Sidi Bouloukat. A 2-min walk to the famous square of Djemaa El-Fna. Clean and friendly with nice rooms with shared bathrooms. Singles from 90 dirham, doubles from 170 dirham, for 3 people 250 dirham, for 4 people 280 dirham, for 5 people 320 dirham.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 5 2439 1051",
+"mail": "hotel-atlas@hotmail.fr",
+"web": "http://www.hotel-atlas-marrakech.com"
+},
+{
+"name": "Hotel Central Palace",
+"note": "Rooms are around a noisy and echoey central courtyard. Rooms are clean, but the shared toilets can be another story. Indifferent staff and housekeepers.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+]
+},
+{
+"name": "Hotel el-Ward",
+"note": "Clean, quite comfortable, and the owners are very friendly whenever they feel like it. The rooftop terrace isn't lavish, but being one of the highest it does have a great view. 60/120/170/220 dirham for single/double/triple/quadruple.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 5 2444 3354",
+"mail": "elward.hotel@caramail.com"
+},
+{
+"name": "Hotel Essaouira",
+"note": "The hotel has singles with a shared bath from 50 dirham and doubles from 90 dirham. It is more or less like the others, but it's all painted in the traditional way, which gives it charm. Toilets and showers are bare-bones, a norm at this price range.",
+"page": "Marrakech",
+"at": [
+-7.98779,
+31.624076
+],
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 5 2444 3805",
+"web": "http://www.jnanemogador.com/eng/hotelessaouira-marrakech.htm"
+},
+{
+"name": "Hotel Imouzzer",
+"note": "One of the cheapest and best-value hotels with rooms starting at 65 dirham for singles and 120 dirham for doubles (slightly higher in high season), all with shared bathrooms.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 5 2444 5336",
+"mail": "hotel_imozzer@yahoo.fr",
+"web": "http://www.hotel-imouzzer.com/hotelen.php"
+},
+{
+"name": "Hotel Sindi",
+"note": "Sud 109, Derb Sidi Bouloukat, Riad Zitoun El Kidim,",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 4444 3337"
+},
+{
+"name": "Hotel Smara",
+"note": "Very clean, friendly people, nice rooms. 50 dirham and doubles 80 dirham.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 5 2444 5568"
+},
+{
+"name": "Hotel Cecil",
+"note": "At the Djemaa El-Fna, Bouloukate. Offers doorms, rooms with shared bathroom (from US$13 per person), and ensuite rooms with AC (from US$18 per person). Rooftop breakfast and Wi-Fi included.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"web": "https://www.facebook.com/pages/category/Hotel-Resort/Hotel-Cecil-Marrakech-504488376320374/"
+},
+{
+"name": "Palm Plaza Hotel and Spa",
+"note": ". Luxurious and comfortable providing 230 rooms, including 151 twin, 52 double, 2 rooms for disabled persons, 6 junior suites, 20 senior suites and a royal suite. The hotel has a piano bar, night club and a restaurant. Snacks are available at the pool bar.",
+"page": "Marrakech",
+"at": [
+-7.989655,
+31.594779
+],
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 524 388 700",
+"mail": "reservation@hotelpalmplaza.com",
+"web": "http://www.hotelpalmplaza.com/"
+},
+{
+"name": "Riad Lyla",
+"note": "In Laksour district, 2 min from Djemaa El-Fna, Lyla Riad Marrakech opens its doors. Gérard is the riad's passionate owner.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"web": "https://riad-lyla.hotelsmarrakech.net/en/"
+},
+{
+"name": "Riad Rahba",
+"note": "Offers private, en suite rooms and is a minute from Djemaa El-Fna, at the entrance to the Souks. The Riad combines the traditional Moroccan atmosphere with the comforts of a modern hostel and hotel. The rates include breakfast and wifi.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"web": "http://www.riad-rahba.hostel.com/index.php"
+},
+{
+"name": "Le Vizir Center Park Resort",
+"note": "Suites decorated in 3 different styles of architecture.",
+"page": "Marrakech",
+"at": [
+-7.973111,
+31.703848
+],
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 05243-54141",
+"mail": "reservation@vizircenter.ma",
+"web": "https://www.vizircenter.ma/en"
+},
+{
+"name": "Marrakech Rose",
+"note": "Charming little hostel right in the center of town, with small dorms and super-friendly staff. Great place to meet other travellers and socialize - mostly a younger crowd. Not the best choice if you want an early night's sleep.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 618444328"
+},
+{
+"name": "Massine II",
+"note": "2nd backpackers in Marrakech in the old Medina. Originally a 16th century house. Central garden, and rooftop. Shower, internet, washing facilities. Breakfast is available, book early, this is a popular establishment.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 6 6815 6412",
+"mail": "marrakech.kamal@gmail.com",
+"web": "http://www.lesjardinsdemouassine.com/"
+},
+{
+"name": "The Heart of the Medina backpackers hostel",
+"note": "1st backpackers hostel to be located in the Medina. 1 minute walk from Place Djemaa El-Fna. Rooftop terrace, hot showers, comfortable surroundings. No more than 6 beds to a room. Breakfast included as are bed linens, towels, and free Wi-Fi.",
+"page": "Marrakech",
+"at": [
+-7.985301,
+31.62702
+],
+"near": [
+-7.9889,
+31.6258
+],
+"mail": "reservations@marrakech-hostel.com",
+"web": "https://www.instantworldbooking.com/Morocco-hotels/Heart-of-the-Medina-Backpackers-Hostel_Marrakech.htm"
+},
+{
+"name": "Rue Mohammed el-Hansali",
+"note": "A clean hostel with a 23:30 curfew and obligatory wake up call at 08:00. Daily daytime lockout. It is a fair distance from the action in the heart of the Medina. A taxi can cost 15-20 dirham.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 524 447713"
+},
+{
+"name": "Sirayane boutique hotel & spa",
+"note": "Spread across nearly 5 acres of gardens, this boutique hotel faces the Atlas Mountains.",
+"page": "Marrakech",
+"at": [
+-8.045544,
+31.559183
+],
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 525 118880",
+"mail": "contact@sirayane.com",
+"web": "https://www.sirayane.com/en/"
+},
+{
+"name": "Hotel Toulousain",
+"note": "A budget-friendly hotel with rooms going off two nice courtyards, located in a rear building and therefore quiet, no luxury equipment but clean, tidy and friendly and helpful staff",
+"page": "Marrakech",
+"at": [
+-8.010525,
+31.635135
+],
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 524-430-033",
+"mail": "hoteltoulousain@yahoo.fr",
+"web": "http://hoteltoulousain.ma/"
+},
+{
+"name": "Hotel al Kabir",
+"note": "This modern, airy hotel is one of a group of similar standard hotels in this area of Guéliz.",
+"page": "Marrakech",
+"at": null,
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 2443 9540"
+},
+{
+"name": "La Mamounia",
+"note": "Conceived in 1923 by architects Henri Prost and Antoine Marchisio, the hotel opened in 1929, combining Moroccan architecture with the Art Deco style. Renovated in 2009 and 2020.",
+"page": "Marrakech",
+"at": [
+-7.997222,
+31.620833
+],
+"near": [
+-7.9889,
+31.6258
+],
+"web": "http://www.mamounia.com"
+},
+{
+"name": "Hotel Ibis",
+"note": "A more impersonal European chain hotel, but very clean and peaceful. It is within a short taxi ride of all the action. If you want to be able to escape the hustle and bustle during the heat of the day and chill out by a pool, this place is perfect.",
+"page": "Marrakech",
+"at": [
+-8.018048,
+31.629952
+],
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 5 2443 5929",
+"web": "https://all.accor.com/hotel/2034/index.en.shtml"
+},
+{
+"name": "Moroccan House Hotel",
+"note": "A colorful and personable hotel. As the name suggests, this is more like a house than a standard block hotel. The extravagantly painted and decorated interior is entered through bright blue heavy wood studded doors.",
+"page": "Marrakech",
+"at": [
+-8.010357,
+31.636983
+],
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 4442 0305",
+"web": "http://www.moroccanhousehotels.com/"
+},
+{
+"name": "Oudaya Hotel",
+"note": "Situated close to the railway station, the Oudaya is a good alternative for travellers looking for a medium prized hotel in the Ville Nouvelle. The rooms are clean and well-kept with good size bathrooms, air-condition and TV.",
+"page": "Marrakech",
+"at": [
+-8.015916,
+31.635923
+],
+"near": [
+-7.9889,
+31.6258
+],
+"tel": "+212 4444 8512",
+"web": "http://www.hoteloudayamarrakech.com/en/"
+},
+{
+"name": "HI-affiliated youth hostel",
+"note": "Wedged between the medina and ville nouvelle, just two doors down from the much swankier and well known Hotel Transatlantique.",
+"page": "Meknes",
+"at": [
+-5.55751,
+33.9034
+],
+"near": [
+-5.565,
+33.8932
+],
+"tel": "+212-535-401020",
+"web": "https://www.hihostels.com/hostels/meknes"
+},
+{
+"name": "Hotel Majestic",
+"note": "Renovated, the Majestic offers a lovely garden as well as clean and nice rooms overlooking the most busy avenue in Meknes. 180-210 dirham including a simple breakfast.",
+"page": "Meknes",
+"at": [
+-5.54609,
+33.89895
+],
+"near": [
+-5.565,
+33.8932
+],
+"tel": "+212 035522035"
+},
+{
+"name": "Riad ma Bohème Chez Amal et David",
+"note": "Homey guest house with wifi and nuptials. Really close to Lahdim Square and the other Medina attractions.",
+"page": "Meknes",
+"at": [
+-5.56611,
+33.89433
+],
+"near": [
+-5.565,
+33.8932
+],
+"tel": "+212 5355 53393"
+},
+{
+"name": "Riad Yanis",
+"note": "Economical and good breakfast. Close to Medina attractions.",
+"page": "Meknes",
+"at": [
+-5.56342,
+33.89397
+],
+"near": [
+-5.565,
+33.8932
+],
+"tel": "+212 5355 54917"
+},
+{
+"name": "Riad Atika",
+"note": "Guest house in the old Medina with 14 rooms and a beautiful terrace.",
+"page": "Meknes",
+"at": null,
+"near": [
+-5.565,
+33.8932
+],
+"web": "http://www.riad-atika.com/"
+},
+{
+"name": "Riad Hiba",
+"note": "Beautiful guest house in the old city (Medina) with 7 rooms.",
+"page": "Meknes",
+"at": null,
+"near": [
+-5.565,
+33.8932
+],
+"tel": "+212 535 460 109",
+"web": "http://www.riadhiba.com/"
+},
+{
+"name": "Palais Didi",
+"note": "A restored old palace/riad in the medina right by a palace wall. Maison d'hotes - restaurant.",
+"page": "Meknes",
+"at": null,
+"near": [
+-5.565,
+33.8932
+],
+"tel": "+212 55 558 590",
+"web": "http://www.palaisdidi.com/"
+},
+{
+"name": "Riad d'Or",
+"note": "A very nice guest house - Bed & Breakfast - restaurant. A traditional restored old palace/riad in the old medina.",
+"page": "Meknes",
+"at": null,
+"near": [
+-5.565,
+33.8932
+],
+"tel": "+212 64 10 78 625",
+"web": "http://www.riaddor.com"
+},
+{
+"name": "Ryad Bahia",
+"note": "The first riad to open in Meknes, its owners, and most of the staff, speak English and are extraordinarily helpful in arranging tours and the like. The roof terrace overlooks Place Hedim and the restaurant is open for non-guests as well.",
+"page": "Meknes",
+"at": [
+-5.56623,
+33.894301
+],
+"near": [
+-5.565,
+33.8932
+],
+"tel": "+212 035554541",
+"mail": "contact@ryad-bahia.com",
+"web": "http://www.ryad-bahia.com/"
+},
+{
+"name": "Hotel Malta",
+"note": "Open daily. This renovated hotel offers a restaurant, nightclub and English-style bar.",
+"page": "Meknes",
+"at": [
+-5.549878,
+33.900668
+],
+"near": [
+-5.565,
+33.8932
+],
+"tel": "+212 35515020",
+"mail": "maltahotel@hotmail.com",
+"web": "http://hotel-malta.ma/"
+},
+{
+"name": "Riad Felloussia",
+"note": "Open daily. A traditional home in the heart of the medina. Great view of El-Hedim square. 600 dirham for large suites with private bathroom (breakfast included).",
+"page": "Meknes",
+"at": null,
+"near": [
+-5.565,
+33.8932
+],
+"tel": "+212 35530840",
+"mail": "felloussia@gmail.com",
+"web": "http://riadfelloussia.com"
+},
+{
+"name": "Riad Lahboul",
+"note": "This beautifully restored riad is on the edge of the medina (overlooks the magnificent \"Lahboul Gardens\"). Run by an English and Moroccan couple, this family guest house serves delicious home-made food.",
+"page": "Meknes",
+"at": [
+-5.5612,
+33.8958
+],
+"near": [
+-5.565,
+33.8932
+],
+"tel": "+212 535559878",
+"web": "http://riadlahboul.com"
+},
+{
+"name": "ibis Meknes",
+"note": "A stylish hotel with pool and appealing dining within walking distance of the Medina.",
+"page": "Meknes",
+"at": [
+-5.5538,
+33.89564
+],
+"near": [
+-5.565,
+33.8932
+],
+"tel": "+212 5354-04141"
+},
+{
+"name": "Zaki Hotel",
+"note": "Meknes' most beautiful hotel includes a nightclub, bar, restaurant, conference center, and a gorgeous swimming pool.",
+"page": "Meknes",
+"at": null,
+"near": [
+-5.565,
+33.8932
+],
+"tel": "+212-55514146",
+"web": "http://www.hotelzaki.ma/"
+},
+{
+"name": "Dar Gamra",
+"note": "A decent house, rated pretty well. The owner is relaxed and not too pressuring about selling you anything and you could just stay around, use that WiFi and wait for the heat to vanish in the afternoon. They apparently also have their own camel tour.",
+"page": "Merzouga",
+"at": [
+-4.006796,
+31.093682
+],
+"near": [
+-4.0117,
+31.0992
+]
+},
+{
+"name": "Auberge Soleil Bleu",
+"note": "A locally-owned and -operated traditional Kasbah hotel five minutes' walk from the Erg Chebbi sand dunes. The hotel has a roof terrace and provides food for their guests from their kitchen.",
+"page": "Merzouga",
+"at": null,
+"near": [
+-4.0117,
+31.0992
+],
+"tel": "+212 661792455",
+"mail": "albergue_soleilbleu@yahoo.es",
+"web": "http://www.desiertomarruecos.com"
+},
+{
+"name": "Complexe touristique de Merzouga",
+"note": "This is the nearest hotel to the sand dunes of Erg Chebbi, and offers 42 rooms, a restaurant, snack bar, bar, terrace, swimming pool, bivouac and provides excursions by 4x4 or camel.",
+"page": "Merzouga",
+"at": null,
+"near": [
+-4.0117,
+31.0992
+],
+"tel": "+212 535576322",
+"mail": "chez_sadoq@hotmail.com"
+},
+{
+"name": "Auberge Les Dunes D'or",
+"note": "35 rooms. Children's activities, restaurant, room service, shuttle bus service, swimming pool, airport transportation",
+"page": "Merzouga",
+"at": null,
+"near": [
+-4.0117,
+31.0992
+],
+"tel": "+212 6135-0665",
+"mail": "reservation@aubergedunesdor.com"
+},
+{
+"name": "Auberge Sahara Hotel",
+"note": "Clean hotel in an oasis at the edge of the Erg Chebbi sand dunes run by flexible staff. Swimming pool, restaurant, free parking, and a variety of accommodation options including camping under palm trees.",
+"page": "Merzouga",
+"at": null,
+"near": [
+-4.0117,
+31.0992
+],
+"tel": "+212 3557-7039",
+"mail": "info@auberge-sahara-merzouga.com",
+"web": "https://aubergesahara.com"
+},
+{
+"name": "Chez Julia",
+"note": "Spotless, very friendly French/English/German-speaking staff, great meals (tajines can be shared).",
+"page": "Merzouga",
+"at": null,
+"near": [
+-4.0117,
+31.0992
+],
+"tel": "+212 3557-3182"
+},
+{
+"name": "Dar el Khamlia",
+"note": "Dar el Khamlia is just outside of Merzouga, offering lodging for those who like to be more near the local people. Comfortable rooms, meals included. Camel trekking into dunes, excursions by 4x4, pick up at airports of Errachidia, Ouarzazate or Marrakech.",
+"page": "Merzouga",
+"at": null,
+"near": [
+-4.0117,
+31.0992
+],
+"tel": "+212 7091-4351",
+"mail": "info@khamliahouse.com",
+"web": "http://www.khamliahouse.com"
+},
+{
+"name": "Desert Fish",
+"note": "Right next to the sand dunes. A bivouac with a space to eat and relax and very nice, comfortable Berber tents. The place is managed by some very friendly young boys.",
+"page": "Merzouga",
+"at": null,
+"near": [
+-4.0117,
+31.0992
+],
+"tel": "+212 7208-5113"
+},
+{
+"name": "Auberge Haven La Chance Desert Hotel",
+"note": "Modern, comfortable hotel right next to the sand dunes and palm trees in a private setting. A swimming pool (11 m by 6 m) has been added amongst the olive trees and roses. 15 rooms are en-suite with toilets and showers.",
+"page": "Merzouga",
+"at": null,
+"near": [
+-4.0117,
+31.0992
+],
+"tel": "+212 53557-7269",
+"mail": "info@desert-hotel.com",
+"web": "http://www.desert-hotel.com"
+},
+{
+"name": "Hotel Yasmina",
+"note": "Yasmina is located right on the bottom of the dunes of Erg Chebbi, on a hill with great views of the dunes. Pool, on site restaurant and camel safaris.",
+"page": "Merzouga",
+"at": null,
+"near": [
+-4.0117,
+31.0992
+],
+"tel": "+212 3557-6783",
+"mail": "yasminadesert@yahoo.fr",
+"web": "http://www.hotelyasminamerzouga.com"
+},
+{
+"name": "Ksar Bicha",
+"note": "A traditional, family-run kasbah with views of the dunes from the roof terrace. En suite rooms arranged around two plant-filled courtyards. English, French, Spanish, German and Italian are spoken.",
+"page": "Merzouga",
+"at": [
+-4.01058,
+31.1073
+],
+"near": [
+-4.0117,
+31.0992
+],
+"tel": "+212 5355-77113",
+"mail": "info@ksarbicha.com"
+},
+{
+"name": "Les Portes du Desert",
+"note": "A comfortable hotel decorated in a mix of Arabesque, Andalusian and European styles. Pool, on site restaurant, and camel safaris.",
+"page": "Merzouga",
+"at": null,
+"near": [
+-4.0117,
+31.0992
+],
+"tel": "+212 7369-4601",
+"mail": "lesportesdudesert@free.fr",
+"web": "http://www.lesportesdudesert.com"
+},
+{
+"name": "Nasser Palace",
+"note": "Nasser Palace is a hotel with swimming pool and spa located on the dunes of Merzouga. 20 rooms with private toilets, bivouac and camel treks on Sahara dunes.",
+"page": "Merzouga",
+"at": null,
+"near": [
+-4.0117,
+31.0992
+],
+"tel": "+212 7078-0028",
+"mail": "info@nasserpalace.com",
+"web": "http://www.nasserpalace.com"
+},
+{
+"name": "Hotel Nomad Palace",
+"note": "Hotel Nomad Palace is located outside Merzouga, on the way to Taouz, before Khamlia. Comfortable, quiet, with terraces, swimming pool, restaurant, all rooms with private bathrooms, suite with king size beds. Half board included.",
+"page": "Merzouga",
+"at": null,
+"near": [
+-4.0117,
+31.0992
+],
+"tel": "+212 662191244",
+"mail": "info@hotelnomadpalace.com",
+"web": "http://www.hotelnomadpalace.com"
+},
+{
+"name": "Snack Hassi Labied",
+"note": "Snack Hassi Labied located in center of Hassi Labied. tagine, couscous, Kalia, juices and sandwich. Snack Hassi Labied can arrange also camel trekking into the desert, ski with sand boards, rent bike, quads, excursion with 4x4.",
+"page": "Merzouga",
+"at": null,
+"near": [
+-4.0117,
+31.0992
+],
+"tel": "+212 662042881"
+},
+{
+"name": "Hotel Kasbah Mohayut",
+"note": "Beautiful hotel with a friendly and knowledgeable staff, fluent in English/French/Arabic/Berber and other languages. Many rooms include terraces overlooking the Erg Chebbi and air conditioning.",
+"page": "Merzouga",
+"at": [
+-4.01723,
+31.13115
+],
+"near": [
+-4.0117,
+31.0992
+],
+"tel": "+212 666-039-185",
+"mail": "mohayut@hotmail.com",
+"web": "http://mohayut.com/index.html"
+},
+{
+"name": "Hotel Kanz Erremal",
+"note": "Hotel Kanz Erremal is located at the base of the desert dunes Erg Chebbi, in the southeast of Morocco. Kanz Erremal has a haimas camp and also organizes a ridding a camel trip in order to spend a night in the desert.",
+"page": "Merzouga",
+"at": null,
+"near": [
+-4.0117,
+31.0992
+],
+"tel": "+212 55577265",
+"mail": "info@kanzerremal.com",
+"web": "http://www.kanzerremal.com"
+},
+{
+"name": "Merzouga Luxury Desert Camp",
+"note": "Spend an unforgettable night in a haima in the Merzouga desert",
+"page": "Merzouga",
+"at": null,
+"near": [
+-4.0117,
+31.0992
+],
+"tel": "+34 638 903 318",
+"mail": "contact@moroccosaharatourism.com",
+"web": "https://moroccosaharatourism.com/merzouga-luxury-desert-camp/"
+},
+{
+"name": "Sunrise Palace Merzouga",
+"note": "Located next to the dunes, the Sunrise Palace is a luxury hotel in Merzouga with 12 rooms, a restaurant, and a pool overlooking the desert.",
+"page": "Merzouga",
+"at": [
+-3.99233,
+31.22389
+],
+"near": [
+-4.0117,
+31.0992
+],
+"tel": "+212 661 063 821",
+"mail": "sunrisepalacemorocco@gmail.com",
+"web": "https://www.sunrisepalacemorocco.com/"
+},
+{
+"name": "Mirleft Soul Hostel",
+"note": "Mirleft's first hostel, with a homely atmosphere, a Berber tent to relax in and great views overlooking the valley. Breakfast, WiFi, sheets and towels included with free mint tea all day. Dorms for 10, 8, or 6 people.",
+"page": "Mirleft",
+"at": null,
+"near": [
+-10.03173,
+29.57971
+],
+"tel": "+212 528719149",
+"mail": "Mirleft.soul.hostel@gmail.com",
+"web": "http://www.mirleftsoulhostel.com"
+},
+{
+"name": "Hotel Abertih",
+"note": "clean, with restaurant and bar.",
+"page": "Mirleft",
+"at": null,
+"near": [
+-10.03173,
+29.57971
+],
+"tel": "+212 5 28 71 93 04",
+"web": "https://www.abertih.com/"
+},
+{
+"name": "Asarag",
+"note": "2 suites and a double room, with large garden and cafe/restaurant",
+"page": "Mirleft",
+"at": null,
+"near": [
+-10.03173,
+29.57971
+],
+"tel": "+212 693-336529",
+"web": "https://www.facebook.com/asarag.mirleft"
+},
+{
+"name": "Hotel le Lagon",
+"note": "Features a swimming pool with beautiful panoramic views of the lagoon and the Atlantic Ocean. It is about 10 minutes walk from the beach. There is a restaurant served with Moroccan cuisine. Free wi-fi is provided.",
+"page": "Moulay_Bousselham",
+"at": [
+-6.2941,
+34.8766
+],
+"near": [
+-6.29064,
+34.87857
+]
+},
+{
+"name": "Mercure Rif Nador",
+"note": "A plushy resort on the shore of Mar Chica. Indoor and outdoor pools, spa, gym, restaurant, wifi. Dogs okay.",
+"page": "Nador",
+"at": [
+-2.92191,
+35.17842
+],
+"near": [
+-2.933,
+35.168
+],
+"tel": "+212 536328500",
+"web": "https://all.accor.com/hotel/9677/index.en.shtml"
+},
+{
+"name": "Hotel Leonor",
+"note": "Mountain resort near Mount Gourougou with free breakfast, restaurant, golf course.",
+"page": "Nador",
+"at": [
+-3.03207,
+35.23067
+],
+"near": [
+-2.933,
+35.168
+],
+"tel": "+212 641606198",
+"web": "https://byhotelleonor.com/"
+},
+{
+"name": "Hotel Le Mont Vert",
+"note": "Another mountain-type resort with pool, spa, breakfast, bar, wifi.",
+"page": "Nador",
+"at": [
+-3.0181,
+35.16299
+],
+"near": [
+-2.933,
+35.168
+],
+"tel": "+212 536351709",
+"web": "http://www.lemontvert.com/"
+},
+{
+"name": "La Palmeraie",
+"note": "Not the most beautiful and best rated hotel, but centrally located, and they have good offers sometimes, which includes a swimming pool, breakfast, air-con and nice rooms. Check Booking.com beforehand and quote the price.",
+"page": "Ouarzazate",
+"at": [
+-6.91004,
+30.92485
+],
+"near": [
+-6.906,
+30.92
+]
+},
+{
+"name": "La Gazelle",
+"note": "Clean, cheap hotel, safe parking in the courtyard, ATM just next door, bakery across the road.",
+"page": "Ouarzazate",
+"at": null,
+"near": [
+-6.906,
+30.92
+]
+},
+{
+"name": "Hotel Atlas",
+"note": "Convenient location, English and French spoken, WiFi, clean rooms, Hassan can guide desert tours.",
+"page": "Ouarzazate",
+"at": null,
+"near": [
+-6.906,
+30.92
+],
+"tel": "+212 0524887745"
+},
+{
+"name": "Hotel Amlal",
+"note": "Simple and clean hotel located right on the town center. This is a nice cheap option and great quality price and facilities. All rooms have private bathrooms and TV. Breakfast served in downstairs restaurant.",
+"page": "Ouarzazate",
+"at": null,
+"near": [
+-6.906,
+30.92
+],
+"tel": "+212 672-730-585",
+"web": "https://www.hotelriadamlal.com"
+},
+{
+"name": "Zaghro Hotel",
+"note": "It is located a bit far from the village but is neat and clean, has a restaurant and a pool to enjoy after some time in the desert.",
+"page": "Ouarzazate",
+"at": [
+-6.907528,
+30.909775
+],
+"near": [
+-6.906,
+30.92
+],
+"tel": "+212 524 85 41 35",
+"mail": "hotelrestaurantzaghro@yahoo.fr"
+},
+{
+"name": "Hotel Royale",
+"note": "In the centre, has ugly rooms. It can get very cold in winter, and the street facing rooms are very noisy.",
+"page": "Ouarzazate",
+"at": null,
+"near": [
+-6.906,
+30.92
+]
+},
+{
+"name": "Hotel el Salam",
+"note": "Not bad for budget people, however cold in the night.",
+"page": "Ouarzazate",
+"at": null,
+"near": [
+-6.906,
+30.92
+]
+},
+{
+"name": "Hotel Marmar",
+"note": "Cheap hotel with good location and breakfast. Right by many transportation areas.",
+"page": "Ouarzazate",
+"at": [
+-6.924423,
+30.928427
+],
+"near": [
+-6.906,
+30.92
+],
+"web": "http://www.hotel-marmar.com/"
+},
+{
+"name": "Hotel la Vallée",
+"note": "Offers accommodation, restaurant service, swimming pool, Moroccan caidal tent party lounge, tours and organized excursions in Morocco and 4wd/ATV adventure activities. Rooms decorated in traditional Moroccan style.",
+"page": "Ouarzazate",
+"at": null,
+"near": [
+-6.906,
+30.92
+],
+"tel": "+212 24-85-40-34",
+"web": "http://www.hotellavalleemaroc.com/"
+},
+{
+"name": "Dar Rita",
+"note": "New riad in Ouarzazate located on the typical district of Tassoumate near the river bank and palm trees. 7 rooms with private bathroom, terrace tend, all amenities.",
+"page": "Ouarzazate",
+"at": null,
+"near": [
+-6.906,
+30.92
+],
+"tel": "+212 672-730-585",
+"web": "https://www.darrita.com/"
+},
+{
+"name": "I Roccha",
+"note": "Extremely friendly hosts and international mix of travellers. Quiet and relaxing place overseeing a valley in a small village of Tisselday. For New Year holidays, normally confirms booking only for those who visited previously (and hosts liked them).",
+"page": "Ouarzazate",
+"at": null,
+"near": [
+-6.906,
+30.92
+],
+"web": "http://www.irocha.com"
+},
+{
+"name": "Dar Ahlam",
+"note": "10-room hotel in Skoura, about 40 km from Ouarzazate. Expensive, but distinctive in every element: architecture, style, service, and food. They also have villas.",
+"page": "Ouarzazate",
+"at": null,
+"near": [
+-6.906,
+30.92
+]
+},
+{
+"name": "Riad Ksar Ighnda",
+"note": "On the edge of the desert, the Riad Ksar Ighnda opens its doors onto the Atlas Mountains. Authentic yet modern setting.",
+"page": "Ouarzazate",
+"at": [
+-7.143002,
+31.06615
+],
+"near": [
+-6.906,
+30.92
+],
+"tel": "+212 5 24 88 76 44",
+"mail": "contact@ighnda.net",
+"web": "http://www.ksar.ighnda.net"
+},
+{
+"name": "Riad DAR AL FASSIA",
+"note": "Clean rooms, breakfast, wifi. Comfortable accommodations and Moroccan style decor.",
+"page": "Oujda",
+"at": [
+-1.90777,
+34.68178
+],
+"near": [
+-1.908,
+34.683
+],
+"tel": "+212 651960095"
+},
+{
+"name": "hôtel (riad) Cafeteria Lahlou",
+"note": "Hotel close to medina with rooftop balcony overlooking souk and a/c. Free breakfast with delicious food and pet-friendly policy.",
+"page": "Oujda",
+"at": [
+-1.9137,
+34.68035
+],
+"near": [
+-1.908,
+34.683
+],
+"tel": "+212 677672866",
+"web": "https://hotel-cafeteria-lahlou.business.site/"
+},
+{
+"name": "HI Hostel Rabat",
+"note": "A youth hostel on the edge of the medina walls. Four large dorm rooms with 16 bunks. A 10-minute walk from the train station. Breakfast is included.",
+"page": "Rabat",
+"at": [
+-6.846357,
+34.023982
+],
+"near": [
+-6.8367,
+34.0311
+],
+"web": "https://www.hihostels.com/hostels/rabat"
+},
+{
+"name": "Hotel Splendide",
+"note": "In the Ville Nouvelle, an easy walk from the train station. Large rooms and big windows, lots of light, around a central courtyard. Quiet and clean. They offer meals which are just food from the place across the street brought across on a tray.",
+"page": "Rabat",
+"at": [
+-6.83702,
+34.020991
+],
+"near": [
+-6.8367,
+34.0311
+],
+"tel": "+212 5377-23283"
+},
+{
+"name": "Hotel de la Paix",
+"note": "Dingy and dank. If you don't get a room with an en suite shower, you don't get to take one at all.",
+"page": "Rabat",
+"at": [
+-6.838855,
+34.021106
+],
+"near": [
+-6.8367,
+34.0311
+]
+},
+{
+"name": "Hotel Central",
+"note": "Bright room with shower and sink, toilet outside. 10-minute walk to Medina. 2-minute walk from Rabat Ville Train Station. Next to main street Ave. Mohammed V.",
+"page": "Rabat",
+"at": [
+-6.838855,
+34.021106
+],
+"near": [
+-6.8367,
+34.0311
+]
+},
+{
+"name": "Medina Surfing Association",
+"note": "Hostel in an old home in the Medina. Comfortable, free breakfast and occasional dinners on the terrace. 150 dirham per person. Staff are helpful and friendly, beds should be booked in advance. Surfing lessons every day for 250 dirham/person.",
+"page": "Rabat",
+"at": [
+-6.838855,
+34.021106
+],
+"near": [
+-6.8367,
+34.0311
+]
+},
+{
+"name": "Hotel Sofitel Jardin Des Roses",
+"note": "5-star hotel close to the Royal Palace and a park, considered by some the best (and one of the most expensive) hotel in the city.",
+"page": "Rabat",
+"at": [
+-6.83708,
+33.99046
+],
+"near": [
+-6.8367,
+34.0311
+],
+"tel": "+212 5376-75656",
+"web": "https://all.accor.com/hotel/6813/index.en.shtml"
+},
+{
+"name": "Golden Tulip Farah Rabat",
+"note": "192 rooms on the banks of the Bourgreg river. Practically within the city centre, next to some of the most recognized monuments within Rabat: the Hassan Tower, and the mausoleum of the late King Mohamed V. It's next to an extremely noisy area of the city.",
+"page": "Rabat",
+"at": [
+-6.82607,
+34.025719
+],
+"near": [
+-6.8367,
+34.0311
+],
+"tel": "+212 5377-34747"
+},
+{
+"name": "Villa Mandarine",
+"note": "Set in an exotic orange grove hidden away from the hustle and bustle of the city, quite expensive",
+"page": "Rabat",
+"at": [
+-6.838855,
+34.021106
+],
+"near": [
+-6.8367,
+34.0311
+],
+"web": "http://www.villamandarine.com/"
+},
+{
+"name": "Hôtel Valley Boutique",
+"note": "Modern hotel near the stadium.",
+"page": "Safi",
+"at": [
+-9.23271,
+32.30248
+],
+"near": [
+-9.2394,
+32.2985
+],
+"tel": "+212 5246-12819"
+},
+{
+"name": "Riad du Pêcheur",
+"note": "Across the road from the fishing port and next to a park. Free breakfast, wifi. Rooftop terrace.",
+"page": "Safi",
+"at": [
+-9.24401,
+32.30386
+],
+"near": [
+-9.2394,
+32.2985
+],
+"tel": "+212 6718-15570"
+},
+{
+"name": "Riad Le Cheval Blanc Hôtel",
+"note": "Inside the Medina, near the ocean. Has a nice terrace. A bit of a moldy smell.31 May 2026: no moldy smell noticed. It's all fresh and clean",
+"page": "Safi",
+"at": [
+-9.242902,
+32.29822
+],
+"near": [
+-9.2394,
+32.2985
+],
+"tel": "+212 5244-64527",
+"web": "https://www.riad-cheval-blanc.com/"
+},
+{
+"name": "Kasbah Ait Ben Damiette",
+"note": "13 20–55-m² rooms with AC, refrigerator and hair dryer.",
+"page": "Skoura",
+"at": null,
+"near": [
+-6.55755,
+31.06041
+],
+"mail": "aitbendamiette@gmail.com",
+"web": "https://kasbahaitbendamiette.resamanagement.ma"
+},
+{
+"name": "Dar Tamzdamte",
+"note": "Family-run guesthouse in an earthen house in the palm groves, with four ground-floor rooms, each with a private bathroom and air conditioning. Breakfast is included; home-cooked lunch and dinner are also served to non-guests. Free parking.",
+"page": "Skoura",
+"at": [
+-6.574905,
+31.04365
+],
+"near": [
+-6.55755,
+31.06041
+],
+"tel": "+212 700 28 98 87",
+"mail": "dartamzdamte@gmail.com",
+"web": "https://www.dartamzdamt.com"
+},
+{
+"name": "Taghazout surfhostel",
+"note": "A chilled out and relaxed environment for beginners and seasoned surfers.",
+"page": "Taghazout",
+"at": null,
+"near": [
+-9.70913,
+30.54472
+],
+"tel": "+212 676 069 495",
+"mail": "info@surfhostel.info",
+"web": "http://www.taghazoutsurfhostel.com/"
+},
+{
+"name": "BigBlue Surf Experience",
+"note": "Surf hostel and guesthouse in the village, plus a studio and a duplex apartment at Taghazout Bay, run by the same local operator since 2018.",
+"page": "Taghazout",
+"at": null,
+"near": [
+-9.70913,
+30.54472
+],
+"tel": "+212 700 140888",
+"web": "https://bigbluesurfexperience.com/"
+},
+{
+"name": "Tigmi Ocean Glory",
+"note": "Surf camp, offering spacious clean rooms, Moroccan food and nice scenery. Double, triple and dorm rooms with shared bathrooms and one private suite. The bedrooms are spread over 4 floors. Gym and numerous relaxing areas available to guests.",
+"page": "Taghazout",
+"at": [
+-9.67446,
+30.50846
+],
+"near": [
+-9.70913,
+30.54472
+],
+"tel": "+212 6 44 94 13 60",
+"mail": "tigmioceanglory@gmail.com",
+"web": "https://m.facebook.com/surfoceanglory/"
+},
+{
+"name": "HoneyPath Ocean Retreat",
+"note": "Surf house with 11 rooms, each with a private bathroom, an ocean-view rooftop and a Moroccan lounge. Surf lessons, meals and airport pickup are included in the week packages.",
+"page": "Taghazout",
+"at": [
+-9.67687,
+30.51412
+],
+"near": [
+-9.70913,
+30.54472
+],
+"tel": "+212 663 300 820",
+"mail": "hello@honeypathretreat.com",
+"web": "https://honeypathretreat.com/"
+},
+{
+"name": "Magellan Hotel",
+"note": "Quiet and very basic, hot showers, has a garage for your car or motorcycle, and costs 150 dihams/night w/20 dirham for parking. Front rooms 2nd floor have Bay of Tangiers view and cooling breeze.",
+"page": "Tangier",
+"at": [
+-5.80819,
+35.78086
+],
+"near": [
+-5.813,
+35.7843
+]
+},
+{
+"name": "Hotel Royal",
+"note": "Right up the hill from the port entrance, on the way up to the medina. Rooms with a shared bath start around 120 dirham but it was easily talked down. Clean, hot water, very nice atmosphere, also has Wi-Fi and satellite TV in the lobby.",
+"page": "Tangier",
+"at": [
+-5.80944,
+35.78256
+],
+"near": [
+-5.813,
+35.7843
+],
+"web": "http://hotel-royal-tanger.blogspot.com/"
+},
+{
+"name": "Pension Gibraltar",
+"note": "Basic hostel, if you want clean sheets bring your own.",
+"page": "Tangier",
+"at": [
+-5.81266,
+35.78187
+],
+"near": [
+-5.813,
+35.7843
+]
+},
+{
+"name": "Villa Muniria",
+"note": "Visited by American authors of the Beat generation of the late 1950s. Is still a hotel, but is reportedly a bit run-down. This is where William S. Burroghs wrote his book Naked Lunch.",
+"page": "Tangier",
+"at": [
+-5.8075,
+35.7807
+],
+"near": [
+-5.813,
+35.7843
+],
+"tel": "+212 39935337"
+},
+{
+"name": "Camping Miramonte",
+"note": "Reputedly the best campsite, also offers bungalow accommodation.",
+"page": "Tangier",
+"at": [
+-5.8319,
+35.7916
+],
+"near": [
+-5.813,
+35.7843
+],
+"web": "http://www.campingmiramonte.com/"
+},
+{
+"name": "Hotel Continental",
+"note": "This hotel, situated in the medina and within easy reach of the port, is very much in the 'former glory' category, with past guests including Degas, Churchill, Kerouac and friends.",
+"page": "Tangier",
+"at": [
+-5.8095,
+35.7874
+],
+"near": [
+-5.813,
+35.7843
+],
+"tel": "+212 5 39 93 10 24",
+"web": "http://www.hotel-tanger.com/lhotel-continental-tanger-034"
+},
+{
+"name": "Hotel Solazure",
+"note": "On the beachfront but caters mostly to package tourists. Poor service and not particularly clean or cheap. €50-60",
+"page": "Tangier",
+"at": [
+-5.79746,
+35.77652
+],
+"near": [
+-5.813,
+35.7843
+],
+"web": "https://fr-fr.facebook.com/HusaSolazurBusinessSpaHotelTangier"
+},
+{
+"name": "Dar Jameel",
+"note": "This new guesthouse/ boutique hotel is a stone's throw from the Hotel Continental and needs to be seen. A former restaurant and gallery, the house has been amazingly restored with typical Moroccan style.",
+"page": "Tangier",
+"at": [
+-5.81001,
+35.78724
+],
+"near": [
+-5.813,
+35.7843
+],
+"tel": "+212 61092780",
+"web": "http://magicmaroc.com/"
+},
+{
+"name": "Hotel Marco Polo",
+"note": "Clean, modern and decent sized rooms with air conditioning and satellite television. A double room will set you back around 600 dirham although this can be negotiated down to 450 dirham.",
+"page": "Tangier",
+"at": [
+-5.8063,
+35.7808
+],
+"near": [
+-5.813,
+35.7843
+]
+},
+{
+"name": "Hotel Ramada Encore Tanger",
+"note": "On beachfront — 4-star hotel. Modern and reasonably priced with sea facing rooms.",
+"page": "Tangier",
+"at": [
+-5.7792,
+35.7737
+],
+"near": [
+-5.813,
+35.7843
+],
+"web": "http://www.ramadaencoretanger.com/"
+},
+{
+"name": "Hotel Mövenpick",
+"note": "Expensive but modern luxury hotel with an adjoining Casino. 5-star hotel.",
+"page": "Tangier",
+"at": [
+-5.7635,
+35.7847
+],
+"near": [
+-5.813,
+35.7843
+],
+"web": "http://www.moevenpick-hotels.com/en/africa/morocco/tangier/hotel-tangier/overview/"
+},
+{
+"name": "Hotel El Minzah",
+"note": "Decor is traditional Moroccan arabesque. This is the most famous 5-star hotel in Tangier.",
+"page": "Tangier",
+"at": [
+-5.8122,
+35.78187
+],
+"near": [
+-5.813,
+35.7843
+],
+"web": "http://www.leroyal.com/morocco/"
+},
+{
+"name": "Hotel Omnia el Puerto",
+"note": "Not on the beachfront but is clean and comfortable 4-star hotel.",
+"page": "Tangier",
+"at": [
+-5.7998,
+35.7757
+],
+"near": [
+-5.813,
+35.7843
+],
+"web": "http://www.eloumniapuerto.com/EN/hotel.html"
+},
+{
+"name": "Hotel Intercontinental",
+"note": "Good service and clean. Not part of the Intercontinental chain.",
+"page": "Tangier",
+"at": [
+-5.81,
+35.7738
+],
+"near": [
+-5.813,
+35.7843
+]
+},
+{
+"name": "Hotel Le Mirage",
+"note": "This is a 5-star hotel on the Atlantic coast, with a kilometer of clean beach. It is a little far from Tangier and an ideal secluded spot. Popular with Royalty and the discreetly rich.",
+"page": "Tangier",
+"at": [
+-5.9388,
+35.759
+],
+"near": [
+-5.813,
+35.7843
+]
+},
+{
+"name": "Hotel Rif",
+"note": "Renovated 5-star hotel on the beachfront. Famous former guests include Winston Churchill and Jean Claude Van Damme.",
+"page": "Tangier",
+"at": [
+-5.8043,
+35.7799
+],
+"near": [
+-5.813,
+35.7843
+],
+"web": "http://www.atlasrifspatanger.online"
+},
+{
+"name": "Villa Josephine",
+"note": "Villa Josephine on the Old Mountain is an 11-room luxury residence with fine dining, bar and swimming pool. It is located away from the crowds downtown.",
+"page": "Tangier",
+"at": [
+-5.83451,
+35.79311
+],
+"near": [
+-5.813,
+35.7843
+],
+"web": "http://www.villajosephine-tanger.com/"
+},
+{
+"name": "Albarnous",
+"note": "Elegant riad in the Kasbah, equipped with a hammam.",
+"page": "Tangier",
+"at": [
+-5.81419,
+35.78871
+],
+"near": [
+-5.813,
+35.7843
+],
+"tel": "+212 539371919",
+"mail": "info@albarnoustanger.com",
+"web": "http://www.albarnoustanger.com"
+},
+{
+"name": "Hotel Roudani",
+"note": "The rooms are tiny, but most of them overlook the main square and the terrace is a lovely place to observe locals gathered at the square in the evening. Beware, that most rooms don't have wall sockets.",
+"page": "Taroudannt",
+"at": null,
+"near": [
+-8.877,
+30.4705
+]
+},
+{
+"name": "Palais Salaam",
+"note": "The old palace has 100-year-old gardens and 2 swimming pools. The rooms off the banana court have a stunning setting. This grand old lady got a little run down but is now gradually being done up by the new owners.",
+"page": "Taroudannt",
+"at": null,
+"near": [
+-8.877,
+30.4705
+]
+},
+{
+"name": "Dar Randigaba",
+"note": "A nice B&B just outside the city walls; fast WiFi and a very good breakfast are included. The owner speaks English very well and will arrange tours for you and cook for/with you upon request.",
+"page": "Taroudannt",
+"at": null,
+"near": [
+-8.877,
+30.4705
+],
+"tel": "+212-671838008",
+"mail": "stadkoussi@gmail.com",
+"web": "https://randigaba.com/"
+},
+{
+"name": "Hotel Friouato",
+"note": "Is between Taza-Bas and Taza-Haut, Quartier El-Messaoudia, next to the Boulevard Bel Hassan al Ouazzani, near the Boulevard de 3 Mars. Nice clean rooms with bathroom (hot shower) and TV, a little old-fashioned. In winter-time heated rooms.",
+"page": "Taza",
+"at": null,
+"near": [
+-4.0101,
+34.23016
+],
+"tel": "+212 3567-2593"
+},
+{
+"name": "Grand Hôtel Du Dauphiné",
+"note": "(**) Nice Art-déco hotel in the center of the Ville Nouvelle. Clean rooms (with bathrooms) at a low price. No heating in winter-time. Friendly and obliging service.",
+"page": "Taza",
+"at": null,
+"near": [
+-4.0101,
+34.23016
+],
+"tel": "+212 3567-3567"
+},
+{
+"name": "Hotel Guillaume Tell",
+"note": "The rooms are big and come with sinks, but don't expect too much for the price. The shared facilities are not always inviting.",
+"page": "Taza",
+"at": null,
+"near": [
+-4.0101,
+34.23016
+]
+},
+{
+"name": "Pension Iberia",
+"note": "Relatively cheap, clean rooms, sink in the room, shared toilet, shower 10 dirham (warm).",
+"page": "Tetouan",
+"at": [
+-5.374006,
+35.569771
+],
+"near": [
+-5.3728,
+35.5726
+],
+"tel": "+212 5399-63679",
+"web": "https://web.facebook.com/PensionIberia"
+},
+{
+"name": "Riad Dalia",
+"note": "Dates from the 19th-century and used to be the house of the Dutch consul during the days of the Spanish protectorate. The rooms range from cheap singles to expensive palatial suites, featuring antique furniture, elegant fabrics and a traditional decor.",
+"page": "Tetouan",
+"at": [
+-5.367426,
+35.571218
+],
+"near": [
+-5.3728,
+35.5726
+],
+"tel": "+212 539964318",
+"mail": "contactdalia@googlemail.com",
+"web": "http://riad-dalia-tetouan-ma.book.direct"
+},
+{
+"name": "Blanco Riad",
+"note": "Beautiful hotel in a restored riad with lovely touches, such as stained glass windows on room doors. Friendly staff, nice garden area with a resident turtle, and good restaurant. Free breakfast and Wi-Fi.",
+"page": "Tetouan",
+"at": [
+-5.370097,
+35.570342
+],
+"near": [
+-5.3728,
+35.5726
+],
+"tel": "+212 539704202",
+"web": "http://www.blancoriad.com/en/"
+},
+{
+"name": "Hotel la Palmeraie Oasis",
+"note": "Offers rooms with WC and shower.",
+"page": "Zagora",
+"at": null,
+"near": [
+-5.837,
+30.32791
+]
+},
+{
+"name": "La Fibule du Draa",
+"note": "A cozy, kasbah-style hotel just outside Zagora in the Amzrou date palm oasis. Rooms offered with breakfast or half-board, prices starting around 500 dirham per night. Relaxing garden with pool area; serves alcohol.",
+"page": "Zagora",
+"at": null,
+"near": [
+-5.837,
+30.32791
+],
+"tel": "+212 524 847318",
+"web": "https://casbah-la-fibule-du-draa-zagora.business.site"
+},
+{
+"name": "Riad Lamane",
+"note": "Riad Lamane is a spacious and lovely place at the edge of a palm grove. The staff is helpful and friendly. Dinner is served in the dining room and has many good choices.",
+"page": "Zagora",
+"at": null,
+"near": [
+-5.837,
+30.32791
+],
+"tel": "+212 524 848 388",
+"web": "http://www.riadlamane.com"
+},
+{
+"name": "Camping le Jardín de Zagora",
+"note": "It offers wooded pitches with palm trees, a traditional Moroccan restaurant, and clean bathrooms with hot water, located near the city center. The approximate rate is 80 to 100 dirhams per night.",
+"page": "Zagora",
+"at": [
+-5.832952,
+30.328699
+],
+"near": [
+-5.837,
+30.32791
+],
+"tel": "+212 5 2484 6971"
+}
+]

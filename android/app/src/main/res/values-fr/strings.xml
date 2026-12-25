@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="saved">L’image est dans votre galerie.</string>
+    <string name="no_app">Aucune appli de ce téléphone ne peut ouvrir ceci.</string>
+    <string name="close">Fermer</string>
+</resources>

@@ -1,0 +1,94 @@
+{
+ "tangier/Hassan II Mosque": {
+  "open": "Tours Saturday to Thursday at 09:00, 10:00, 11:00 and 14:00, Friday at 09:00, 10:00 and 14:00.",
+  "price": "130 dirhams.",
+  "from": "https://en.wikivoyage.org/wiki/Casablanca",
+  "date": "2026-12"
+ },
+ "tangier/Hercules Caves": {
+  "price": "About 80 dirhams for foreign adults.",
+  "from": "https://showcaves.com/english/ma/showcaves/Hercules.html",
+  "date": "2026-12"
+ },
+ "tangier/Mohammed VI Museum of Modern and Contemporary Art": {
+  "open": "10:00 to 18:00, closed on Tuesday.",
+  "price": "About 60 dirhams for foreign visitors.",
+  "from": "https://www.visitrabat.com/?p=2503",
+  "date": "2026-12"
+ },
+ "fes/Al-Attarine Madrasa": {
+  "open": "08:00 to 18:00.",
+  "price": "50 dirhams.",
+  "from": "https://en.wikivoyage.org/wiki/Fez",
+  "date": "2026-09"
+ },
+ "fes/Al Batha Museum Of Islamic Arts": {
+  "open": "09:00 to 17:00, closed on Tuesday.",
+  "price": "60 dirhams.",
+  "from": "https://en.wikivoyage.org/wiki/Fez",
+  "date": "2026-09"
+ },
+ "fes/Volubilis": {
+  "open": "08:30 until one hour before sunset.",
+  "price": "About 100 dirhams for foreign adults.",
+  "from": "https://cityvoyagerhub.com/en/local-culture/volubilis-roman-ruins-visit/",
+  "date": "2026-11"
+ },
+ "fes/Friouato cave": {
+  "price": "About 200 dirhams for a guide.",
+  "from": "https://en.wikivoyage.org/wiki/Taza",
+  "date": "2026-11"
+ },
+ "marrakech/Ben Youssef Madrasa": {
+  "open": "09:00 to 19:00, in Ramadan until 16:30. Closed on religious holidays.",
+  "price": "50 dirhams, children under 12 pay 10.",
+  "from": "https://en.wikivoyage.org/wiki/Marrakech",
+  "date": "2026-10"
+ },
+ "marrakech/Bahia Palace": {
+  "open": "09:00 to 17:00.",
+  "price": "100 dirhams, children from 7 to 13 pay 50.",
+  "from": "https://en.wikivoyage.org/wiki/Marrakech",
+  "date": "2026-08"
+ },
+ "marrakech/El Badi Palace": {
+  "open": "09:00 to 17:00.",
+  "price": "100 dirhams, children from 7 to 13 pay 50.",
+  "from": "https://en.wikivoyage.org/wiki/Marrakech",
+  "date": "2026-08"
+ },
+ "marrakech/Saadian Tombs": {
+  "open": "09:00 to 17:00.",
+  "price": "100 dirhams, children from 7 to 13 pay 50.",
+  "from": "https://en.wikivoyage.org/wiki/Marrakech",
+  "date": "2026-08"
+ },
+ "marrakech/Majorelle Garden": {
+  "open": "Hours change with the season. Tickets are sold online only.",
+  "price": "About 170 dirhams.",
+  "from": "https://www.jardinmajorelle.com/en/thegarden/",
+  "date": "2026-12"
+ },
+ "marrakech/Musée Yves Saint Laurent Marrakech": {
+  "open": "10:00 to 18:00, closed on Wednesday.",
+  "price": "About 120 dirhams.",
+  "from": "https://museeyslmarrakech.com/en",
+  "date": "2025-01"
+ },
+ "marrakech/Maison de la Photographie de Marrakech": {
+  "price": "80 dirhams.",
+  "from": "https://en.wikivoyage.org/wiki/Marrakech",
+  "date": "2026-02"
+ },
+ "marrakech/Aït Benhaddou": {
+  "open": "Always open, because people live here.",
+  "price": "No ticket. Some houses ask for a small payment.",
+  "from": "https://mohamedaily.blogspot.com/2026/06/is-ait-ben-haddou-free-to-enter.html",
+  "date": "2026-06"
+ },
+ "agadir/Agadir Oufella": {
+  "price": "The cable car costs about 130 dirhams there and back.",
+  "from": "https://www.komoot.com/highlight/8080632",
+  "date": "2025-10"
+ }
+}

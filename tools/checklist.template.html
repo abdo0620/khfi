@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>KHFI, liste à vérifier</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#F6E9DA;color:#0D243E;font:17px/1.5 system-ui,sans-serif}
+main{max-width:680px;margin:auto;padding:20px 16px 150px}
+h1{font:700 32px/1.15 Georgia,serif;margin:.5em 0 .2em}h2{font-size:21px;margin:0}
+.langs,.pick{display:flex;flex-wrap:wrap;gap:8px}
+button,select,input,textarea{font:inherit;color:inherit;border:1.5px solid #0D243E;border-radius:12px;background:#FBF6EE;min-height:48px;padding:8px 14px;max-width:100%}
+button{cursor:pointer}button[aria-pressed=true]{background:#0D243E;color:#FBF6EE}
+.pick{margin:12px 0}.pick button{flex:1 1 30%}
+.pick button[data-v=ok][aria-pressed=true]{background:#2F7559}.pick button[data-v=closed][aria-pressed=true]{background:#A83728}
+article{margin:14px 0;padding:18px 16px;border-radius:18px;background:#FBF6EE;border-inline-start:6px solid #C9BBA7}
+article[data-v=ok]{border-color:#2F7559}article[data-v=fix]{border-color:#E07A22}article[data-v=closed]{border-color:#A83728}
+article p{margin:.5em 0}small{opacity:.85}a{color:#005F74}
+label{display:block;margin:10px 0 0}label input,label textarea{display:block;width:100%;margin-top:4px;background:#fff}
+.top{display:grid;gap:10px;margin:14px 0}
+footer{position:fixed;inset:auto 0 0;padding:12px 16px;background:#0D243E;color:#FBF6EE}
+footer div{max-width:648px;margin:auto;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+footer span{flex:1 1 130px}footer button{background:#FBF6EE;color:#0D243E;border:0}
+#out{width:100%;height:220px}
+:focus-visible{outline:3px solid #E07A22;outline-offset:2px}
+</style>
+</head>
+<body>
+<main>
+<div class="langs"><button data-l="fr">Français</button><button data-l="ar">العربية</button><button data-l="en">English</button></div>
+<h1 data-t="title"></h1>
+<p data-t="how"></p>
+<div class="top"><label><span data-t="name"></span><input id="who" autocomplete="name" maxlength="60"></label><select id="region"></select></div>
+<div id="list"></div>
+<textarea id="out" hidden readonly></textarea>
+</main>
+<footer><div><span id="count" role="status"></span><button id="send"></button></div></footer>
+<script>
+const PLACES = /*PLACES*/[];
+const TEXT = {
+ fr: { title: 'KHFI : lieux à vérifier', how: 'Choisissez votre région. Pour chaque lieu que vous connaissez, dites si tout est juste. Passez les lieux que vous ne connaissez pas. À la fin, envoyez vos réponses.', name: 'Votre prénom', all: 'Toutes les régions', ok: 'Tout est juste', fix: 'À corriger', closed: 'Fermé', hours: 'Horaires', price: 'Prix (dirhams)', note: 'Ce qui est faux, ou un conseil', map: 'Voir sur Google Maps', count: '{n} sur {all} vérifiés', send: 'Envoyer mes réponses', copied: 'Copié. Collez le texte dans un message.', none: 'Vérifiez d’abord un lieu.', now: 'Dans l’application' },
+ ar: { title: 'KHFI: أماكن للمراجعة', how: 'اختر جهتك. لكل مكان تعرفه، قل هل المعلومات صحيحة. اترك الأماكن التي لا تعرفها. في النهاية، أرسل أجوبتك.', name: 'اسمك', all: 'كل الجهات', ok: 'كل شيء صحيح', fix: 'يحتاج تصحيحا', closed: 'مغلق', hours: 'أوقات العمل', price: 'الثمن (بالدرهم)', note: 'ما هو الخطأ، أو نصيحة', map: 'على خرائط Google', count: 'تمت مراجعة {n} من {all}', send: 'إرسال الأجوبة', copied: 'تم النسخ. الصق النص في رسالة.', none: 'راجع مكانا واحدا أولا.', now: 'في التطبيق' },
+ en: { title: 'KHFI: places to check', how: 'Choose your region. For each place you know, say whether everything is right. Skip the ones you do not know. At the end, send your answers.', name: 'Your first name', all: 'All regions', ok: 'All correct', fix: 'Needs fixing', closed: 'Closed', hours: 'Opening hours', price: 'Price (dirhams)', note: 'What is wrong, or a tip', map: 'See on Google Maps', count: '{n} of {all} checked', send: 'Send my answers', copied: 'Copied. Paste the text in a message.', none: 'Check a place first.', now: 'In the app' } };
+const $ = s => document.querySelector(s), el = (t, x, p = {}) => Object.assign(document.createElement(t), { textContent: x || '' }, p);
+let lang = 'fr', got = { who: '', a: {} };
+try { got = JSON.parse(localStorage.getItem('khfi-check')) || got; } catch {}
+const keep = () => { try { localStorage.setItem('khfi-check', JSON.stringify(got)); } catch {} count(); };
+const count = () => { $('#count').textContent = TEXT[lang].count.replace('{n}', Object.values(got.a).filter(x => x.v).length).replace('{all}', PLACES.length); };
+function draw() {
+  const t = TEXT[lang], at = $('#region').value;
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'ar' ? 'rtl' : 'ltr';
+  for (const e of document.querySelectorAll('[data-t]')) e.textContent = t[e.dataset.t];
+  for (const b of document.querySelectorAll('.langs button')) b.setAttribute('aria-pressed', b.dataset.l === lang);
+  $('#send').textContent = t.send;
+  $('#region').setAttribute('aria-label', t.all);
+  $('#region').replaceChildren(new Option(t.all, ''), ...[...new Set(PLACES.map(p => p.r))].map(r => new Option(PLACES.find(p => p.r === r).region, r)));
+  $('#region').value = at;
+  $('#list').replaceChildren(...PLACES.filter(p => !at || p.r === at).map(p => {
+    const a = el('article'), mine = got.a[p.key] ||= {}, pick = el('div', '', { className: 'pick' }), map = el('a', t.map, { href: `https://www.google.com/maps/search/?api=1&query=${p.at[1]},${p.at[0]}`, target: '_blank', rel: 'noopener' });
+    const say = lang === 'en' ? p.en : p.fr, was = lang === 'en' ? p.hen : p.hfr;
+    const paint = () => { a.dataset.v = mine.v || ''; for (const b of pick.children) b.setAttribute('aria-pressed', b.dataset.v === mine.v); };
+    for (const v of ['ok', 'fix', 'closed']) { const b = el('button', t[v]); b.dataset.v = v; b.onclick = () => { mine.v = mine.v === v ? '' : v; paint(); keep(); }; pick.append(b); }
+    a.append(el('h2', p.name), el('small', p.town || p.region));
+    for (const x of say) a.append(el('p', x, { dir: 'ltr' }));
+    if (was) a.append(el('p', `${t.now}: ${was}`, { dir: 'auto' }));
+    a.append(map, pick);
+    for (const k of ['hours', 'price', 'note']) { const l = el('label', t[k]), i = document.createElement(k === 'note' ? 'textarea' : 'input'); i.value = mine[k] || ''; i.maxLength = 400; i.oninput = () => { mine[k] = i.value; keep(); }; l.append(i); a.append(l); }
+    paint();
+    return a;
+  }));
+  count();
+}
+$('#who').value = got.who; $('#who').oninput = e => { got.who = e.target.value; keep(); };
+$('#region').onchange = draw;
+for (const b of document.querySelectorAll('.langs button')) b.onclick = () => { lang = b.dataset.l; draw(); };
+$('#send').onclick = async () => {
+  const done = Object.entries(got.a).filter(([, x]) => x.v || x.hours || x.price || x.note);
+  if (!done.length) return void ($('#count').textContent = TEXT[lang].none);
+  const text = 'KHFI-CHECK ' + JSON.stringify({ who: got.who, day: new Date().toLocaleDateString('en-CA'), a: Object.fromEntries(done) });
+  if (navigator.share) try { return await navigator.share({ text }); } catch (e) { if (e.name === 'AbortError') return; }
+  try { await navigator.clipboard.writeText(text); } catch { const o = $('#out'); o.hidden = false; o.value = text; o.focus(); o.select(); }
+  $('#count').textContent = TEXT[lang].copied;
+};
+draw();
+</script>
+</body>
+</html>
