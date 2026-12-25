@@ -3,7 +3,7 @@
 // approved/ and moderation/ are read by everybody and written by the team. A site of its own needs a server that offers
 // the same, see connect(). Without one, ideas stay on the phone and can be sent as a message.
 window.KhfiPeople = (() => {
-  const C = window.KhfiCity, P = window.KhfiPlan, { el, km } = C, { t: T, lang } = window.KhfiLang, $ = s => document.querySelector(s);
+  const C = window.KhfiCity, P = window.KhfiPlan, { el, km } = C, { t: T } = window.KhfiLang, $ = s => document.querySelector(s);
   const { page, button, placeRow } = P;
   const MOST = 10; // ideas per person
   const KINDS = { nature: 'Nature & beaches', history: 'History', craft: 'Crafts & souks', food: 'Food & drink', water: 'Water sports', ride: 'Rides & treks', tour: 'Guided tours', museum: 'Museums', hammam: 'Hammams', fun: 'Family & sport' };
@@ -107,7 +107,7 @@ window.KhfiPeople = (() => {
   }
 
   /* ---------- The page ---------- */
-  const here = () => C.region() || 'marrakech', date = d => new Date(d + 'T12:00').toLocaleDateString(lang, { day: 'numeric', month: 'long', year: 'numeric' });
+  const here = () => C.region() || 'marrakech', date = d => new Date(d + 'T12:00').toLocaleDateString(window.KhfiLang.lang, { day: 'numeric', month: 'long', year: 'numeric' });
   function open() {
     const id = here(), all = shown().sort((a, b) => (b.region === id) - (a.region === id)), n = waiting().length;
     const known = (window.KHFI_PLACES?.[id]?.places || []).filter(p => p.top && !p.checked && !p.warn && !mine.votes[`${id}/${p.name}`]).slice(0, 3);
@@ -182,7 +182,7 @@ window.KhfiPeople = (() => {
   }
   function law() {
     const p = el('p', 'fine');
-    for (const [name, file] of [['Terms', 'terms.html'], ['Privacy', 'privacy.html']]) { const a = el('a', '', name); a.href = `${file}#${lang}`; a.target = '_blank'; a.rel = 'noopener'; p.append(a, ' '); }
+    for (const [name, file] of [['Terms', 'terms.html'], ['Privacy', 'privacy.html']]) { const a = el('a', '', name); a.href = `${file}#${window.KhfiLang.lang}`; a.target = '_blank'; a.rel = 'noopener'; p.append(a, ' '); }
     return p;
   }
   async function form() {

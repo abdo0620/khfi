@@ -438,3 +438,5 @@ ol.steps b{display:block;font:600 18px/1.2 "El Messiri",system-ui,sans-serif}
 @media (max-height:830px) and (min-height:701px){.brand svg{width:min(46vw,21.4vh)}.slogan{margin-top:8px}.go{padding-bottom:8px}.law{margin-top:4px}.law a{padding-block:6px}}
 @media (max-height:700px) and (min-height:481px){.brand svg{width:18.4vh}.slogan{margin-top:6px}.go{padding-block:8px 6px}.hello ul{font-size:13.5px}.law{margin-top:3px;font-size:12.5px}.law a{padding:5px 5px}}
 @media (max-height:600px) and (min-height:481px){.folk{--u:min(100vw/390,82vh/844)}.brand{padding-top:72px}.brand svg{width:16.6vh}.tongues{margin-top:4px}}
+#start.early{animation:wait 1s ease-in-out infinite alternate}
+@keyframes wait{to{opacity:.65}}

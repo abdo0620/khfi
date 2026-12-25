@@ -4,7 +4,7 @@ window.KhfiLang = (() => {
   const NAMES = { en: 'English', fr: 'Français', es: 'Español' };
   let chosen = NAMES[location.hash.slice(1)] ? location.hash.slice(1) : null;
   try { chosen ||= localStorage.getItem('khfi-lang'); } catch { /* no storage here */ }
-  const lang = NAMES[chosen] ? chosen : (navigator.languages || [navigator.language || 'en']).map(l => l.slice(0, 2)).find(l => NAMES[l]) || 'en';
+  let lang = NAMES[chosen] ? chosen : (navigator.languages || [navigator.language || 'en']).map(l => l.slice(0, 2)).find(l => NAMES[l]) || 'en';
   document.documentElement.lang = lang;
   if (lang !== 'en') document.write(`<script src="js/lang/${lang}.js"><\/script>`);
   // t('{n} days', { n: 3 })
@@ -14,16 +14,32 @@ window.KhfiLang = (() => {
     return s;
   };
   const number = (n, digits = 0) => n.toLocaleString(lang, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  // The page's own words, put back into any language as often as needed: the English is kept beside them.
   function apply() {
     for (const e of document.querySelectorAll('[data-t]')) e.textContent = t(e.dataset.t);
-    for (const e of document.querySelectorAll('[aria-label]')) e.setAttribute('aria-label', t(e.getAttribute('aria-label')));
-    for (const e of document.querySelectorAll('[placeholder]')) e.placeholder = t(e.placeholder);
+    for (const [name, key] of [['aria-label', 'label'], ['placeholder', 'hint']]) for (const e of document.querySelectorAll(`[${name}]`)) {
+      if (!first && !e.dataset[key]) continue; // written later by the code, already in the right language
+      e.setAttribute(name, t(e.dataset[key] ||= e.getAttribute(name)));
+    }
+    first = false;
   }
-  function choose(l) {
-    let kept = false;
-    try { localStorage.setItem('khfi-lang', l); kept = localStorage.getItem('khfi-lang') === l; } catch { /* use the address instead */ }
-    history.replaceState(history.state, '', kept ? location.pathname + location.search : '#' + l);
-    location.reload();
+  // Changes the language on the spot, without loading the page again. The rest of the app listens for "khfi-lang".
+  let first = true;
+  const texts = { [lang]: null };
+  async function choose(l) {
+    if (lang !== 'en') texts[lang] ||= window.KHFI_TEXT;
+    if (l !== 'en' && !texts[l]) {
+      const ok = await new Promise(done => { const s = document.createElement('script'); s.src = `js/lang/${l}.js`; s.onload = () => done(true); s.onerror = () => { s.remove(); done(false); }; document.head.append(s); });
+      if (!ok) return; // no connection: everything stays as it is
+      texts[l] = window.KHFI_TEXT;
+    }
+    window.KHFI_TEXT = l === 'en' ? undefined : texts[l];
+    lang = l;
+    document.documentElement.lang = l;
+    try { localStorage.setItem('khfi-lang', l); } catch { /* chosen for this visit only */ }
+    apply();
+    for (const b of document.querySelectorAll('.tongues [lang]')) b.setAttribute('aria-pressed', b.lang === l);
+    dispatchEvent(new Event('khfi-lang'));
   }
   // The choice of language, on the start page and in My trip.
   function pick(box) {
@@ -38,5 +54,5 @@ window.KhfiLang = (() => {
   }
   const start = document.querySelector('.tongues');
   if (start) pick(start);
-  return { NAMES, pick, lang, t, number, apply, choose };
+  return { NAMES, pick, get lang() { return lang; }, t, number, apply, choose };
 })();

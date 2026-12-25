@@ -372,6 +372,8 @@ window.KhfiMe = (() => {
     page(title, () => { URL.revokeObjectURL(url); back(); }, can && button('Share', 'main', () => navigator.share({ files: [file], title: 'KHFI' }).catch(e => { if (e.name !== 'AbortError') say.textContent = T('Sharing did not work here. Save the picture instead.'); })), save, img, say);
   }
 
+  // The language changed while a region is open: write the region and My trip again.
+  addEventListener('khfi-lang', () => { if (C.region()) { C.again(); trip(); $('#plan').setAttribute('aria-label', T('My trip')); } });
   for (const [id, label, go] of [['near', 'Near me now', () => near()], ['plan', 'My trip', trip], ['pass', 'My Morocco passport', passport]]) $(`#${id}-open`).addEventListener('click', e => { P.sheet(e.currentTarget, label); go(); });
 
   // Only on a site of its own: inside a preview there is nothing to keep.

@@ -13,7 +13,7 @@
   ];
   window.KHFI_REGIONS = REGIONS;
   const T = window.KhfiLang.t;
-  for (const r of REGIONS) r.name = T(r.name);
+  for (const r of REGIONS) { r.en = r.name; r.name = T(r.en); }
   const PHOTO = id => `assets/images/${id}.jpg`;
 
   const $ = s => document.querySelector(s);
@@ -337,7 +337,16 @@
       await quiet(); photo(r); await r.loaded;
     }
   }, 2600);
-  for (const a of document.querySelectorAll('[data-law]')) a.hash = window.KhfiLang.lang;
+  const words = () => {
+    for (const a of document.querySelectorAll('[data-law]')) a.hash = window.KhfiLang.lang;
+    $('#when').textContent = T(new Date() < new Date(window.KHFI_CONTACT.final) ? 'This is an offline version. The final version comes next week.' : 'This is an offline version. The final version is coming soon.');
+  };
+  words();
+  addEventListener('khfi-lang', () => {
+    words();
+    for (const r of REGIONS) { r.name = T(r.en); r.label.textContent = r.name; r.el.setAttribute('aria-label', r.name); }
+    dispatchEvent(new Event('resize')); // the names have new widths
+  });
   // The scene behind the start page, and people in it. Left to right: name, place in percent, height on a phone.
   const view = $('.view'), draw = () => { if (!open) view.innerHTML = window.KhfiScene('marrakech', splash.clientWidth, splash.clientHeight); };
   draw();
@@ -362,5 +371,5 @@
   news.addEventListener('click', () => read(true));
   $('#hush').addEventListener('click', () => read(false));
   $('#start').addEventListener('click', enter);
-  $('#when').textContent = window.KhfiLang.t(new Date() < new Date(window.KHFI_CONTACT.final) ? 'This is an offline version. The final version comes next week.' : 'This is an offline version. The final version is coming soon.');
+  if (window.khfiEarly) enter(); // pressed while the app was still loading
 }

@@ -724,5 +724,5 @@ window.KhfiCity = (() => {
     here = { at, dot };
     if (now) arrange();
   }
-  return { region: () => now?.id, KNOWN, long, walk, stand, load, hills, script, el, icon, small, km, position, prices, credit, open, close, shut, reveal, isOpen: () => !!now };
+  return { region: () => now?.id, KNOWN, long, walk, stand, load, hills, script, el, icon, small, km, position, prices, credit, open, again: () => now && open(now.id, now.deep), close, shut, reveal, isOpen: () => !!now };
 })();
