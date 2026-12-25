@@ -3,10 +3,10 @@ TITLE
 KHFI: Discover Morocco
 
 SHORT DESCRIPTION
-Find hidden places in Morocco without hours of scrolling. Map, plans, advice.
+Secret places in Morocco, on one map. With trip plans and travel advice.
 
 FULL DESCRIPTION
-KHFI saves you the hours of scrolling it takes to find little-known places in Morocco. We already searched for them and put them on one map.
+Tired of scrolling social media for a beautiful, little-known place to visit? KHFI puts them on one map of Morocco.
 
 Press a region, from the North to the Sahara, and see what to do there: old medinas, beaches, crafts, food, treks and hidden gems.
 
@@ -39,10 +39,10 @@ TITLE
 KHFI : découvrir le Maroc
 
 SHORT DESCRIPTION
-Trouvez le Maroc caché sans défiler des heures. Carte, plans et conseils.
+Les lieux secrets du Maroc sur une carte. Plans de voyage et conseils.
 
 FULL DESCRIPTION
-KHFI vous évite des heures à défiler pour trouver les lieux peu connus du Maroc. Nous les avons déjà cherchés et réunis sur une seule carte.
+Marre de scroller les réseaux pour trouver un bel endroit peu connu ? KHFI les réunit sur une seule carte du Maroc.
 
 Appuyez sur une région, du Nord au Sahara, et voyez quoi y faire : médinas, plages, artisanat, cuisine, randonnées et lieux secrets.
 
@@ -75,10 +75,10 @@ TITLE
 KHFI: descubre Marruecos
 
 SHORT DESCRIPTION
-Encuentra el Marruecos oculto sin horas de scroll. Mapa, planes y consejos.
+Los lugares secretos de Marruecos en un mapa. Planes de viaje y consejos.
 
 FULL DESCRIPTION
-KHFI te ahorra las horas de scroll que cuesta encontrar lugares poco conocidos en Marruecos. Ya los hemos buscado y reunido en un solo mapa.
+¿Te cansa buscar en redes un lugar bonito y poco conocido? KHFI los reúne en un solo mapa de Marruecos.
 
 Pulsa una región, del Norte al Sáhara, y mira qué hacer: medinas, playas, artesanía, comida, rutas y lugares ocultos.
 

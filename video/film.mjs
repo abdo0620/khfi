@@ -73,7 +73,9 @@ await Promise.all(want.map(async name => {
   await page.route('https://**', r => r.abort());
   await page.addInitScript(clock);
   await page.addInitScript(s => { try { localStorage.setItem('khfi-me', JSON.stringify({ saved: [], stamps: s })); } catch { /* fine */ } }, name === 'passport' ? stamps : []);
-  await page.goto('http://localhost:8123/'); await page.waitForLoadState('networkidle');
+  await page.goto('http://localhost:8123/');
+  await page.addStyleTag({ content: '.promise{visibility:hidden}' }); // the opening of the video already says it
+  await page.waitForLoadState('networkidle');
   let n = 0; const taps = [], marks = {};
   const real = ms => new Promise(ok => setTimeout(ok, ms)), step = () => page.evaluate(dt => window.STEP(dt), 1000 / FPS);
   const shoot = async () => { const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 90 }); fs.writeFileSync(`${dir}${String(n++).padStart(4, '0')}.jpg`, Buffer.from(data, 'base64')); };

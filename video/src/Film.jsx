@@ -139,7 +139,7 @@ const Logo = () => {
   const go = ramp(f, end - 14, end + 14, 0, 1, Easing.in(Easing.cubic));
   return <AbsoluteFill style={{ alignItems: 'center', justifyContent: 'center', gap: 44, padding: 70, transform: `translateY(${-go * 110}%)` }}>
     <Arch start={at + 6} width={tall ? 380 : 270} />
-    <Words text="Find *hidden Morocco* without endless scrolling" start={at + 34} end={end + 60} size={tall ? 92 : 82} color={C.navy} align="center" />
+    <Words text="Discover the *secret side* of Morocco" start={at + 34} end={end + 60} size={tall ? 92 : 82} color={C.navy} align="center" />
   </AbsoluteFill>;
 };
 
@@ -159,8 +159,8 @@ const Hook = () => {
   const f = useCurrentFrame(), { W, tall } = useLook(), end = S.hook.len;
   if (f > end) return null;
   return <div style={{ position: 'absolute', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: 24, ...(tall ? { left: 70, right: 70, top: 120, height: 400 } : { left: W * .065, top: 0, bottom: 0, width: W * .5 }) }}>
-    <Words text="Hours of scrolling" start={10} end={end} size={tall ? 104 : 124} color={C.navy} align={tall ? 'center' : 'left'} />
-    <Words text="to find *one* hidden place?" start={44} end={end} size={tall ? 78 : 88} color={C.rust} align={tall ? 'center' : 'left'} />
+    <Words text="Tired of scrolling *social media*" start={10} end={end} size={tall ? 92 : 108} color={C.navy} align={tall ? 'center' : 'left'} />
+    <Words text="for a beautiful, *secret* place to visit?" start={40} end={end} size={tall ? 66 : 76} color={C.rust} align={tall ? 'center' : 'left'} />
   </div>;
 };
 
@@ -226,7 +226,7 @@ const End = () => {
     {FOLK.map(([name, x, k], i) => { const p = spring({ frame: f - at - 16 - i * 4, fps, config: { damping: 17, mass: .8 } }), w = tall ? W : 1240; return <Img key={name} src={staticFile('things/' + name)} style={{ position: 'absolute', height: size * k, left: (W - w) / 2 + w * x, bottom: tall ? 190 : 60, transformOrigin: '50% 100%', transform: `translateX(-50%) translateY(${(1 - p) * 420}px) rotate(${Math.sin(f / 24 + i * 1.7) * 1.2}deg)`, opacity: Math.min(1, p * 2) }} />; })}
     <div style={{ position: 'absolute', left: 60, right: 60, top: tall ? 190 : 50, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: tall ? 34 : 14 }}>
       <Arch start={at + 14} width={tall ? 340 : 196} />
-      <Words text="Find *hidden Morocco* without endless scrolling" start={at + 44} end={TOTAL + 90} size={tall ? 86 : 68} color={C.navy} align="center" />
+      <Words text="Discover the *secret side* of Morocco" start={at + 44} end={TOTAL + 90} size={tall ? 86 : 68} color={C.navy} align="center" />
       <Text start={at + 72} end={TOTAL + 90} size={tall ? 44 : 34} color={C.navy} align="center">Coming soon to Google Play</Text>
     </div>
     <div style={{ position: 'absolute', left: 50, right: 50, bottom: tall ? 60 : 16 }}><Text start={at + 72} end={TOTAL + 90} size={tall ? 22 : 18} color={C.ivory} align="center">Photo authors: github.com/abdo0620/khfi, file CREDITS.md. Map data: OpenStreetMap contributors, Overture Maps Foundation.</Text></div>
