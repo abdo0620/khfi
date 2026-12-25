@@ -331,10 +331,33 @@
     root.classList.add('ready');
     screen.inert = false;
     splash.inert = true;
+    setTimeout(() => { view.replaceChildren(); $('.folk').replaceChildren(); }, 900); // nothing hidden keeps moving
     REGIONS.forEach(r => { photo(r); cutouts(r); }); // warm the cache so hovers feel instant
   }
   for (const a of document.querySelectorAll('[data-law]')) a.hash = window.KhfiLang.lang;
-  $('.hello button').addEventListener('click', () => { $('.hello').classList.add('gone'); $('#start').focus({ focusVisible: false }); });
+  // The scene behind the start page, and people in it. Left to right: name, place in percent, height on a phone.
+  const view = $('.view'), draw = () => { if (!open) view.innerHTML = window.KhfiScene('marrakech', splash.clientWidth, splash.clientHeight); };
+  draw();
+  addEventListener('resize', draw);
+  $('.folk').append(...[['palm', 7, 168], ['palms', 88, 176], ['fig-amazigh', 20, 132], ['fig-djellaba', 39, 138], ['fig-kaftan', 57, 134], ['camel', 81, 116]].map(([name, at, tall], n) => {
+    const img = new Image();
+    img.alt = ''; img.className = n < 2 ? 'tree' : '';
+    img.onerror = () => img.remove();
+    img.src = `assets/things/${name}.${name.startsWith('fig-') ? 'svg' : 'png'}`;
+    Object.assign(img.style, { left: at + '%', height: `calc(${tall}*var(--u))`, animationDelay: `${.9 + n * .1}s,${-n * .7}s` });
+    return img;
+  }));
+  // The message waits in one line above the arch. It opens, and closes, only when somebody asks.
+  const hello = $('.hello'), news = $('#news');
+  const read = on => {
+    hello.classList.toggle('gone', !on);
+    hello.classList.toggle('shut', !on);
+    hello.classList.toggle('again', on);
+    news.setAttribute('aria-expanded', on);
+    (on ? $('#hush') : news).focus({ focusVisible: false });
+  };
+  news.addEventListener('click', () => read(true));
+  $('#hush').addEventListener('click', () => read(false));
   $('#start').addEventListener('click', enter);
   $('#when').textContent = window.KhfiLang.t(new Date() < new Date(window.KHFI_CONTACT.final) ? 'This is an offline version. The final version comes next week.' : 'This is an offline version. The final version is coming soon.');
 }

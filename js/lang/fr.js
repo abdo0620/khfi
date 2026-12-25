@@ -861,5 +861,6 @@ window.KHFI_TEXT = {
 "KHFI is still growing": "KHFI grandit encore",
 "A personal project, still in progress. It is not made to earn money.": "Un projet personnel, encore en cours. Il n’est pas fait pour gagner de l’argent.",
 "Donations are not open yet. Later they could help KHFI grow and make your experience better.": "Les dons ne sont pas encore ouverts. Plus tard, ils pourraient aider KHFI à grandir et améliorer votre expérience.",
-"Close the message": "Fermer le message"
+"Close the message": "Fermer le message",
+"Tap to read our message": "Touchez pour lire notre message"
 };

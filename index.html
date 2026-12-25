@@ -43,13 +43,9 @@
 </section>
 
 <section id="splash" aria-label="KHFI">
-  <div>
-  <aside class="hello" role="status">
-    <svg viewBox="-6 -4 212 288" aria-hidden="true"><use href="#arch-line"/><path d="M100 96l14 34 34-14-14 34 34 14-34 14 14 34-34-14-14 34-14-34-34 14 14-34-34-14 34-14-14-34 34 14z"/></svg>
-    <h2 data-t="KHFI is still growing">KHFI is still growing</h2>
-    <button type="button" aria-label="Close the message"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-6-6L6 6M6-6L-6 6"/></svg></button>
-    <ul><li data-t="A personal project, still in progress. It is not made to earn money.">A personal project, still in progress. It is not made to earn money.</li><li id="when">This is an offline version.</li><li data-t="Do add the places you love. Our team checks them, then adds them.">Do add the places you love. Our team checks them, then adds them.</li><li data-t="Donations are not open yet. Later they could help KHFI grow and make your experience better.">Donations are not open yet. Later they could help KHFI grow and make your experience better.</li></ul>
-  </aside>
+  <div class="view" aria-hidden="true"></div>
+  <div class="menu">
+  <div class="brand">
   <svg viewBox="0 0 200 280" aria-hidden="true">
     <use href="#arch-line" class="draw"/>
     <use href="#arch-line" class="band"/>
@@ -59,9 +55,20 @@
     <path class="rule" d="M66 206h26M108 206h26M100 200l6 6-6 6-6-6z"/>
   </svg>
   <p class="slogan" data-t="Discover the hidden side of Morocco">Discover the hidden side of Morocco</p>
+  </div>
+  <div class="folk" aria-hidden="true"></div>
+  <div class="go">
   <button id="start" type="button" data-t="Start">Start</button>
   <p class="law"><span data-t="By starting you accept the terms.">By starting you accept the terms.</span><br><a href="terms.html" data-law target="_blank" rel="noopener" data-t="Terms">Terms</a> <a href="privacy.html" data-law target="_blank" rel="noopener" data-t="Privacy">Privacy</a> <a href="CREDITS.md" target="_blank" rel="noopener" data-t="Photo and map credits">Photo and map credits</a></p>
   </div>
+  </div>
+  <button id="news" type="button" aria-expanded="false"><svg viewBox="-6 -4 212 288" aria-hidden="true"><use href="#arch-line"/><path d="M100 96l14 34 34-14-14 34 34 14-34 14 14 34-34-14-14 34-14-34-34 14 14-34-34-14 34-14-14-34 34 14z"/></svg><span><b data-t="KHFI is still growing">KHFI is still growing</b><small data-t="Tap to read our message">Tap to read our message</small></span></button>
+  <aside class="hello gone">
+    <svg viewBox="-6 -4 212 288" aria-hidden="true"><use href="#arch-line"/><path d="M100 96l14 34 34-14-14 34 34 14-34 14 14 34-34-14-14 34-14-34-34 14 14-34-34-14 34-14-14-34 34 14z"/></svg>
+    <h2 data-t="KHFI is still growing">KHFI is still growing</h2>
+    <button type="button" id="hush" aria-label="Close the message"><svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="M-6-6L6 6M6-6L-6 6"/></svg></button>
+    <ul><li data-t="A personal project, still in progress. It is not made to earn money.">A personal project, still in progress. It is not made to earn money.</li><li id="when">This is an offline version.</li><li data-t="Do add the places you love. Our team checks them, then adds them.">Do add the places you love. Our team checks them, then adds them.</li><li data-t="Donations are not open yet. Later they could help KHFI grow and make your experience better.">Donations are not open yet. Later they could help KHFI grow and make your experience better.</li></ul>
+  </aside>
 </section>
 
 <!-- Shared motifs -->
