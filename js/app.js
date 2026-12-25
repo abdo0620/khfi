@@ -204,7 +204,7 @@
     selected = r;
     for (const x of REGIONS) x.el.setAttribute('aria-pressed', x === r);
     show();
-    setTimeout(() => { if (selected === r) KhfiCity.load(r.id).catch(() => {}); }, 1100); // after the objects have landed
+    setTimeout(() => { if (selected === r) KhfiCity.load(r.id).then(() => KhfiCity.hills(r.id)).catch(() => {}); }, 1100); // after the objects have landed
     // Let the objects land first; if they already have, go straight in.
     clearTimeout(going);
     going = setTimeout(visit, seen ? 0 : Math.max(0, LAND - (performance.now() - since)), r);
@@ -215,6 +215,7 @@
   let since = 0, going = 0;
   async function visit(r) {
     try { await KhfiCity.load(r.id); } catch { return; } // no street map: stay here, still selected
+    await Promise.race([KhfiCity.hills(r.id), new Promise(ok => setTimeout(ok, 500))]);
     if (selected !== r || KhfiCity.isOpen()) return;
     hovered = null;
     show();
@@ -222,7 +223,8 @@
     screen.style.transformOrigin = `${spot.x + spot.width / 2 - o.x}px ${spot.y + spot.height / 2 - o.y}px`;
     KhfiCity.open(r.id, r.deep);
     try { history.pushState({ city: r.id }, ''); } catch { /* sandboxed: the arrow still works */ }
-    parade(null);
+    since = performance.now();
+    setTimeout(() => { if (KhfiCity.isOpen()) parade(null); }, 420); // they fade out with the map, then rest
     screen.inert = true;
     $('#back').focus({ preventScroll: true, focusVisible: false });
   }
@@ -328,12 +330,21 @@
   function enter() {
     if (open) return;
     open = true;
+    since = performance.now();
     root.classList.add('ready');
     screen.inert = false;
     splash.inert = true;
     setTimeout(() => { view.replaceChildren(); $('.folk').replaceChildren(); }, 900); // nothing hidden keeps moving
-    REGIONS.forEach(r => { photo(r); cutouts(r); }); // warm the cache so hovers feel instant
   }
+  // Fetch the regions' pictures one region at a time, in quiet moments, so nothing waits for them later and no movement stutters.
+  const quiet = () => new Promise(ok => (window.requestIdleCallback || (f => setTimeout(f, 60)))(() => ok(), { timeout: 1500 }));
+  setTimeout(async () => {
+    for (const r of REGIONS) {
+      while (performance.now() - since < 1600) await new Promise(ok => setTimeout(ok, 300)); // a region or a city is just opening
+      await quiet(); cutouts(r);
+      await quiet(); photo(r); await r.loaded;
+    }
+  }, 2600);
   for (const a of document.querySelectorAll('[data-law]')) a.hash = window.KhfiLang.lang;
   // The scene behind the start page, and people in it. Left to right: name, place in percent, height on a phone.
   const view = $('.view'), draw = () => { if (!open) view.innerHTML = window.KhfiScene('marrakech', splash.clientWidth, splash.clientHeight); };

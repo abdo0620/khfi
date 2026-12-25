@@ -80,3 +80,12 @@ The app part starts once these are in Settings > Secrets and variables > Actions
 Never put any of these in a file here: this repository is public.
 
 The code, texts and drawings belong to KHFI. Photos and map data keep their own licences, see `CREDITS.md`.
+
+## Support KHFI and donations
+
+*My trip > Support KHFI* says how people can help. About once a week, at a random moment, a small notification leads to it.
+It never appears while somebody reads a card, searches or plans. Donations stay closed while `donate` in `js/contact.js` is
+empty. Before filling it in, check that you may collect donations: Moroccan law 18-18 covers online appeals too, and Google
+Play has its own rules for donation links.
+
+After adding a photo to `assets/places`, run `python3 tools/small_photos.py` and then `python3 tools/build_offline.py`.

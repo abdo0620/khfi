@@ -170,7 +170,7 @@ window.KhfiPlan = (() => {
   const slots = n => ({ 1: ['Morning'], 2: ['Morning', 'Afternoon'], 3: ['Morning', 'Midday', 'Afternoon'] })[n] || ['Morning', 'Midday', 'Afternoon', 'Evening', 'Evening'];
   function placeRow(p, when, why) {
     const b = button('', `row ${p.kind === 'gem' ? 'gem' : ''}`, () => { const { region, name, at } = p; shut(); C.go(region, name, at); }), t = el('span');
-    if (p.photo) { const i = new Image(); i.alt = ''; i.loading = 'lazy'; i.src = `assets/places/${p.photo}.jpg`; i.onerror = () => i.replaceWith(icon(p.kind)); b.append(i); } else b.append(icon(p.kind));
+    if (p.photo) { b.append(C.small(p)); } else b.append(icon(p.kind));
     if (when) t.append(el('em', '', when));
     t.append(el('b', '', p.name), el('small', '', why || p.activity || ''));
     b.append(t);

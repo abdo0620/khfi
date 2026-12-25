@@ -51,7 +51,7 @@ window.KhfiCity = (() => {
     const { path, fill, line } = layer(m, 1, x, y);
     c.globalAlpha = .8; fill('land', deep); c.globalAlpha = 1; // the landscape behind shows only faintly through the land
     fill('land', IVORY(.13));
-    if (m.relief?.complete && m.relief.naturalWidth) c.drawImage(m.relief, 0, 0, m.w, m.h);
+    if (m.relief) c.drawImage(m.relief, 0, 0, m.w, m.h);
     fill('sand', IVORY(.1));
     fill('green', IVORY(.07));
     if (closer < 5) fill('green', tile);
@@ -537,6 +537,31 @@ window.KhfiCity = (() => {
     if (was) { const q = room(), s = now.view.s; look({ s, x: (q.l + q.r) / 2 - was.x * s, y: (q.t + q.b) / 2 - was.y * s }, true); }
   }
 
+  // A small copy of a place's photo; the big one if there is no copy yet, and its mark if there is neither.
+  function small(p) {
+    const i = new Image();
+    i.alt = ''; i.loading = 'lazy'; i.decoding = 'async';
+    i.onerror = () => { i.onerror = () => i.replaceWith(icon(p.kind)); i.src = `assets/places/${p.photo}.jpg`; };
+    i.src = `assets/small/${p.photo}.webp`;
+    return i;
+  }
+
+  // The hills are a big picture. It is unpacked in the background before the region opens; only the last two are kept.
+  const unpacked = [], reliefs = {};
+  function hills(id) {
+    return reliefs[id] ??= (async () => {
+      const src = `assets/relief/${id}.webp`, m = window.KHFI_STREETS[id];
+      try { m.relief = await createImageBitmap(await (await fetch(src)).blob()); }
+      catch { // a closed-off preview may refuse fetch
+        const i = new Image(); i.src = src;
+        try { await i.decode(); m.relief = await createImageBitmap(i); } catch { delete reliefs[id]; return; }
+      }
+      unpacked.push(id);
+      if (unpacked.length > 2) { const old = unpacked.shift(), o = window.KHFI_STREETS[old]; if (old !== now?.id) { o.relief.close(); o.relief = null; delete reliefs[old]; } else unpacked.push(old); }
+      if (now?.id === id) setTimeout(() => now?.id === id && draw(), city.classList.contains('arriving') ? 900 : 0); // not while the map is still moving
+    })();
+  }
+
   // Call after load(id) has finished.
   function open(id, deep) {
     const m = window.KHFI_STREETS[id], d = window.KHFI_PLACES[id];
@@ -545,11 +570,7 @@ window.KhfiCity = (() => {
     $('#city-hint').textContent = KNOWN[id].split(', ').map(s => T(s)).join(', ');
     fingers.clear();
     now = { id, m, deep, centres: d.towns, shown: [], updated: d.updated, only: 'best', open: null, asked: false, drawn: null };
-    if (!m.relief) {
-      m.relief = new Image();
-      m.relief.onload = () => now?.m === m && draw(); // hills appear when they have arrived
-      m.relief.src = `assets/relief/${id}.webp`;
-    }
+    hills(id); // drawn when they are ready, if they are not yet
     now.places = [...d.places.filter(p => !window.KhfiPeople.gone(id, p)), ...window.KhfiPeople.places(id), ...(window.KHFI_HOTELS?.[id] || []).map(h => ({ ...h, kind: 'stay' }))].map(p => ({ ...p, x: (p.at[0] - m.x0) * m.kx, y: (m.y1 - p.at[1]) * m.ky }));
     now.places.sort((a, b) => !!b.top - !!a.top);
     // The fifteen to start with: the best known with a photo, and a few hidden gems.
@@ -631,7 +652,7 @@ window.KhfiCity = (() => {
       const li = el('li'), b = el('button', p.kind === 'gem' ? 'gem' : ''), t = el('span');
       b.type = 'button';
       t.append(el('b', '', p.name), el('small', '', [p.town && T(p.town), T(p.activity)].filter(Boolean).join('. ')));
-      if (p.photo) { const i = new Image(); i.alt = ''; i.loading = 'lazy'; i.src = `assets/places/${p.photo}.jpg`; i.onerror = () => i.replaceWith(icon(p.kind)); b.append(i); }
+      if (p.photo) { b.append(small(p)); }
       else b.append(icon(p.kind));
       b.append(t);
       b.addEventListener('click', () => { seek(false); window.KhfiCity.go(region, p.name, p.at); });
@@ -657,5 +678,5 @@ window.KhfiCity = (() => {
     here = { at, dot };
     if (now) arrange();
   }
-  return { region: () => now?.id, KNOWN, long, walk, stand, load, script, el, icon, km, position, prices, credit, open, close, shut, reveal, isOpen: () => !!now };
+  return { region: () => now?.id, KNOWN, long, walk, stand, load, hills, script, el, icon, small, km, position, prices, credit, open, close, shut, reveal, isOpen: () => !!now };
 })();

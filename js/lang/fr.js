@@ -862,5 +862,14 @@ window.KHFI_TEXT = {
 "A personal project, still in progress. It is not made to earn money.": "Un projet personnel, encore en cours. Il n’est pas fait pour gagner de l’argent.",
 "Donations are not open yet. Later they could help KHFI grow and make your experience better.": "Les dons ne sont pas encore ouverts. Plus tard, ils pourraient aider KHFI à grandir et améliorer votre expérience.",
 "Close the message": "Fermer le message",
-"Tap to read our message": "Touchez pour lire notre message"
+"Tap to read our message": "Touchez pour lire notre message",
+"Support KHFI": "Soutenir KHFI",
+"See how you can help": "Voir comment aider",
+"Help KHFI grow": "Aidez KHFI à grandir",
+"Donate": "Faire un don",
+"Donations": "Dons",
+"KHFI is a personal project. It is free and it is not made to earn money.": "KHFI est un projet personnel. Il est gratuit et n’est pas fait pour gagner de l’argent.",
+"Help today, without money": "Aidez dès aujourd’hui, sans argent",
+"Add a place you love, or tell us when something is wrong. Both make KHFI better for the next traveller.": "Ajoutez un lieu que vous aimez, ou signalez une erreur. Les deux rendent KHFI meilleur pour le prochain voyageur.",
+"A donation helps KHFI grow and makes your experience better. It is your choice, and everything stays free.": "Un don aide KHFI à grandir et améliore votre expérience. C’est votre choix, et tout reste gratuit."
 };

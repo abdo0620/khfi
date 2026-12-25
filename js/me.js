@@ -96,11 +96,8 @@ window.KhfiMe = (() => {
     const gems = window.KHFI_PLACES[id].places.filter(p => p.kind === 'gem' && p.photo && !p.warn), gem = gems.length ? gems[today() % gems.length] : null;
     const row = $('#best');
     row.replaceChildren(...[...(gem ? [gem] : []), ...best.filter(p => p.photo && !(gem && same(p, gem)))].map(p => {
-      const li = el('li', p === gem ? 'pic today' : 'pic'), b = el('button', 'open'), t = el('span'), img = new Image();
+      const li = el('li', p === gem ? 'pic today' : 'pic'), b = el('button', 'open'), t = el('span'), img = C.small(p);
       b.type = 'button';
-      img.alt = ''; img.loading = 'lazy'; img.decoding = 'async';
-      img.onerror = () => img.replaceWith(icon(p.kind));
-      img.src = `assets/places/${p.photo}.jpg`;
       if (p === gem) t.append(el('em', '', 'Today’s hidden gem'));
       t.append(el('b', '', p.name));
       b.append(img, t);
@@ -164,7 +161,7 @@ window.KhfiMe = (() => {
     body.push(el('h4', '', 'Saved places'));
     if (me.saved.length) for (const p of me.saved) { const r = el('div', 'kept'); r.append(placeRow({ ...p }), heart(p, p.region)); body.push(r); }
     else body.push(el('p', 'empty', 'Press the heart on any place to keep it here. Your plan will use the places you saved.'));
-    page('My trip', null, ...body, el('h4', '', 'Language'), languages(), offline(), ...yours());
+    page('My trip', null, ...body, el('h4', '', 'Language'), languages(), offline(), el('h4', '', 'Support KHFI'), button('See how you can help', 'line', () => support(trip)), ...yours());
   }
   const route = days => days.map(d => T(d.town)).filter((t, i, all) => t !== all[i - 1]);
   function languages() {
@@ -291,6 +288,35 @@ window.KhfiMe = (() => {
       n ? el('h4', '', 'Your stamps') : null, n ? book : null, n ? button('Share my passport', 'main', () => share('passport', passport)) : null);
     if (n) $('#plan .type').append(el('b', '', rank(n)), `. ${things(n)}, ${lands(c)}.`);
   }
+
+  /* ---------- Support KHFI ----------
+     A page, and about once a week a small notification that leads to it. Money can only be given once KHFI_CONTACT.donate
+     holds a link. Leave it empty until donations are allowed: see README. */
+  const give = /^https:\/\//.test(window.KHFI_CONTACT.donate || '') ? window.KHFI_CONTACT.donate : '';
+  function support(back) {
+    const a = give && el('a', 'main', 'Donate');
+    if (a) { a.href = give; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
+    page('Support KHFI', back, el('p', '', 'KHFI is a personal project. It is free and it is not made to earn money.'),
+      el('h4', '', 'Help today, without money'), el('p', '', 'Add a place you love, or tell us when something is wrong. Both make KHFI better for the next traveller.'),
+      button('Add an activity', 'main', () => $('#ideas-open').click()),
+      el('h4', '', 'Donations'), el('p', '', give ? 'A donation helps KHFI grow and makes your experience better. It is your choice, and everything stays free.' : 'Donations are not open yet. Later they could help KHFI grow and make your experience better.'), a || null);
+  }
+  const note = $('#note'), WEEK = 7 * 864e5;
+  let last = 0, hiding = 0;
+  try { last = +localStorage.getItem('khfi-note') || 0; } catch { /* no storage here */ }
+  const hide = () => { clearTimeout(hiding); note.classList.remove('on'); note.inert = true; };
+  function remind() {
+    const busy = !C.region() || document.hidden || /planning|seeking|reading|arriving/.test($('#city').className);
+    if (busy) return setTimeout(remind, 5000); // never on top of something somebody is reading
+    try { localStorage.setItem('khfi-note', Date.now()); } catch { /* once for each visit then */ }
+    note.inert = false;
+    note.classList.add('on');
+    hiding = setTimeout(hide, 12000);
+  }
+  // A random moment, one to three minutes after opening KHFI, and then a week of quiet.
+  if (Date.now() - last > WEEK) setTimeout(remind, 6e4 + Math.random() * 12e4);
+  $('#note-open').addEventListener('click', () => { hide(); P.sheet($('#plan-open'), 'Support KHFI'); support(null); });
+  $('#note-shut').addEventListener('click', hide);
 
   /* ---------- A picture to share, 1080 x 1920, drawn on the phone ---------- */
   async function picture(what) {
