@@ -1,4 +1,4 @@
-package com.khfi.morocco;
+package com.hiddenmorocco.app;
 
 import android.Manifest;
 import android.annotation.SuppressLint;
@@ -43,7 +43,7 @@ import java.io.OutputStream;
 import java.util.Collections;
 import java.util.Locale;
 
-/** KHFI: the web version, kept inside the app. Only the list of newly checked places comes from the internet; links open in other apps. */
+/** Hidden Morocco: the web version, kept inside the app. Only the list of newly checked places comes from the internet; links open in other apps. */
 public class MainActivity extends Activity {
     // A name Google reserves for pages that live inside an app. It never leaves the phone.
     private static final String HOME = "appassets.androidplatform.net";
@@ -99,14 +99,14 @@ public class MainActivity extends Activity {
         s.setSupportMultipleWindows(false);
         view.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest request) {
-                if (LIVE.equals(request.getUrl().toString())) return null; // the one thing KHFI may download
+                if (LIVE.equals(request.getUrl().toString())) return null; // the one thing Hidden Morocco may download
                 return HOME.equals(request.getUrl().getHost()) ? file(request.getUrl().getPath()) : nothing();
             }
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest request) {
                 Uri uri = request.getUrl();
                 if (!HOME.equals(uri.getHost())) { outside(uri); return true; }
                 if (v != web) return false;
-                read(uri); // terms, privacy and credits, on top of KHFI
+                read(uri); // terms, privacy and credits, on top of Hidden Morocco
                 return true;
             }
             @Override public boolean onRenderProcessGone(WebView v, RenderProcessGoneDetail detail) {
@@ -221,7 +221,7 @@ public class MainActivity extends Activity {
     @Override protected void onResume() { super.onResume(); if (web != null) web.onResume(); }
     @Override protected void onDestroy() { frame.removeAllViews(); if (web != null) web.destroy(); super.onDestroy(); }
 
-    /** What js/native.js may ask for. Only KHFI's own page can reach it. */
+    /** What js/native.js may ask for. Only Hidden Morocco's own page can reach it. */
     private class Bridge {
         @JavascriptInterface public void shareText(String text) {
             runOnUiThread(() -> open(Intent.createChooser(new Intent(Intent.ACTION_SEND).setType("text/plain").putExtra(Intent.EXTRA_TEXT, text), null)));
@@ -238,7 +238,7 @@ public class MainActivity extends Activity {
             ContentValues v = new ContentValues();
             v.put(MediaStore.MediaColumns.DISPLAY_NAME, name);
             v.put(MediaStore.MediaColumns.MIME_TYPE, "image/png");
-            v.put(MediaStore.MediaColumns.RELATIVE_PATH, "Pictures/KHFI");
+            v.put(MediaStore.MediaColumns.RELATIVE_PATH, "Pictures/Hidden Morocco");
             Uri uri = getContentResolver().insert(MediaStore.Images.Media.EXTERNAL_CONTENT_URI, v);
             if (uri == null) return;
             try (OutputStream out = getContentResolver().openOutputStream(uri)) { out.write(Base64.decode(png, Base64.DEFAULT)); }
@@ -246,7 +246,7 @@ public class MainActivity extends Activity {
             runOnUiThread(() -> Toast.makeText(MainActivity.this, R.string.saved, Toast.LENGTH_LONG).show());
         }
         @JavascriptInterface public void copy(String text) {
-            runOnUiThread(() -> getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("KHFI", text)));
+            runOnUiThread(() -> getSystemService(ClipboardManager.class).setPrimaryClip(ClipData.newPlainText("Hidden Morocco", text)));
         }
         @JavascriptInterface public void bars(String color) {
             runOnUiThread(() -> {

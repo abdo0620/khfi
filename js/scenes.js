@@ -16,8 +16,9 @@ window.KhfiScene = (() => {
   const f = n => n.toFixed(1), box = (x, y, w, h, c) => `<path fill="${c}" d="M${f(x)} ${f(y)}h${f(w)}v${f(h)}h${f(-w)}z"/>`;
   const chance = seed => () => { seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 
-  return (id, W, H) => {
-    const L = LOOK[id], g = H * GROUND, u = Math.min(H / 800, 1.4), r = chance(id.length * 7 + id.charCodeAt(0));
+  // key, seed and turn: a city's own version of a region's landscape, with other hills and another colour of sky.
+  return (id, W, H, key = id, seed = 0, turn = c => c) => {
+    const L = LOOK[id], g = H * GROUND, u = Math.min(H / 800, 1.4), r = chance(id.length * 7 + id.charCodeAt(0) + seed * 101);
     // Mountains: each peak has a lit side and a side in shadow, and snow where the region has it.
     const peaks = (base, tall, wide, color, snow) => {
       let out = '';
@@ -88,10 +89,10 @@ window.KhfiScene = (() => {
       dakhla: () => sun(W * .82, g - 140 * u, 38) + dune(W * .16, g - 50 * u, 260 * u, 46 * u, L.far, L.near) + dune(W * .7, g - 50 * u, 300 * u, 84 * u, '#F3DDBC', '#D9A97E') + sea(g - 52 * u, g + 36 * u) + earth(g, 24),
     };
     return `<svg viewBox="0 0 ${f(W)} ${f(H)}" preserveAspectRatio="xMidYMax slice"><defs>
-      <linearGradient id="${id}-sky" x2="0" y2="1"><stop stop-color="${L.sky[0]}"/><stop offset=".62" stop-color="${L.sky[1]}"/><stop offset="1" stop-color="${L.sky[2]}"/></linearGradient>
-      <linearGradient id="${id}-earth" x2="0" y2="1"><stop stop-color="${L.earth[0]}"/><stop offset="1" stop-color="${L.earth[1]}"/></linearGradient>
-      ${L.sea ? `<linearGradient id="${id}-sea" x2="0" y2="1"><stop stop-color="${L.sea[0]}"/><stop offset="1" stop-color="${L.sea[1]}"/></linearGradient>` : ''}</defs>
-      <path fill="url(#${id}-sky)" d="M0 0H${f(W)}V${f(g + 30 * u)}H0z"/>${birds(W * .36, g - 150 * u)}${S[id]().replaceAll('#s-', `#${id}-`)}
+      <linearGradient id="${key}-sky" x2="0" y2="1"><stop stop-color="${turn(L.sky[0])}"/><stop offset=".62" stop-color="${turn(L.sky[1])}"/><stop offset="1" stop-color="${L.sky[2]}"/></linearGradient>
+      <linearGradient id="${key}-earth" x2="0" y2="1"><stop stop-color="${L.earth[0]}"/><stop offset="1" stop-color="${L.earth[1]}"/></linearGradient>
+      ${L.sea ? `<linearGradient id="${key}-sea" x2="0" y2="1"><stop stop-color="${L.sea[0]}"/><stop offset="1" stop-color="${L.sea[1]}"/></linearGradient>` : ''}</defs>
+      <path fill="url(#${key}-sky)" d="M0 0H${f(W)}V${f(g + 30 * u)}H0z"/>${birds(W * .36, g - 150 * u)}${S[id]().replaceAll('#s-', `#${key}-`)}
       <path fill="url(#zellige-light)" opacity=".5" d="M0 ${f(H * .86)}H${f(W)}V${f(H)}H0z"/></svg>`;
   };
 })();

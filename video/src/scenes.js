@@ -11,7 +11,7 @@ export const SCENES = [
   { id: 'hook', len: 108, bg: DAY },
   { id: 'logo', len: 90, bg: DAY },
   { id: 'map', len: 90, clip: 'journey', from: 64, side: 1, bg: DAY, title: 'All of Morocco on *one map*', text: 'Eight regions, from the North to the Sahara.' },
-  { id: 'regions', len: 162, clip: 'journey', from: 154, side: -1, bg: tint('#8A4A12', '#E09A4C'), title: 'Press a region. It *comes alive*.', text: 'Each one has its own landscape, people and crafts.' },
+  { id: 'regions', len: 162, clip: 'journey', from: 154, side: -1, bg: tint('#8A4A12', '#E09A4C'), title: 'Choose a region, then *a city*', text: 'Each one has its own landscape, people and crafts.' },
   { id: 'gems', len: 126, clip: 'journey', from: 316, side: 1, bg: tint('#10284A', '#2F77AE'), title: '76 *hidden gems*, marked in gold', text: 'And more than 1,200 places and hotels to choose from.' },
   { id: 'place', len: 126, clip: 'journey', from: 448, side: -1, bg: tint('#10284A', '#2F77AE'), title: 'Know it *before you go*', text: 'What to do, a video, the history and the way there.' },
   { id: 'search', len: 162, clip: 'search', from: 0, side: 1, bg: DAY, title: 'Search in *your own words*', text: 'Try “quiet beach”, “buy a carpet” or “romantic sunset”.' },

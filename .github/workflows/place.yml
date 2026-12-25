@@ -1,4 +1,4 @@
-# For the KHFI team, also on a phone: Actions > Add or hide a place > Run workflow.
+# For the Hidden Morocco team, also on a phone: Actions > Add or hide a place > Run workflow.
 # It appears in the app and on the website within minutes, without a new version.
 name: Add or hide a place
 on:
@@ -6,7 +6,7 @@ on:
     inputs:
       do: { description: What to do, type: choice, options: [add, hide, show again] }
       region: { description: Region, type: choice, options: [North, Rif, Saiss, Atlas, Coast, Tafilalt, Souss, Sahara] }
-      name: { description: 'Name of the place (to hide: exactly as in KHFI)', required: true }
+      name: { description: 'Name of the place (to hide: exactly as in Hidden Morocco)', required: true }
       kind: { description: Kind, type: choice, options: [nature, history, craft, food, water, ride, tour, museum, hammam, fun] }
       town: { description: Town }
       text: { description: What to do there, in English (300 letters at most) }

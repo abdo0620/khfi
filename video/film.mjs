@@ -1,4 +1,4 @@
-// Films the real KHFI app for the video. The page's clock is stepped by hand, one video frame at a time, so every movement is smooth.
+// Films the real Hidden Morocco app for the video. The page's clock is stepped by hand, one video frame at a time, so every movement is smooth.
 // node film.mjs [en|fr|es] [clip ...]   needs the app at http://localhost:8123 and writes public/clips/<language>/<clip>/0000.jpg and public/clips/<language>.json
 import { createRequire } from 'module';
 import fs from 'fs';
@@ -36,14 +36,14 @@ const stamps = [['marrakech', 'Jemaa el-Fna', 'history'], ['marrakech', 'Bahia P
 
 const enter = async c => { await c.skip(2.6); await c.tap('#start'); await c.skip(1.6); };
 const region = n => ['.region .hit', null, n];
-const city = async (c, n) => { await enter(c); await c.tap(...region(n)); await c.skip(5); };
+const city = async (c, n) => { await enter(c); await c.tap(...region(n)); await c.skip(3); await c.tap('#whole'); await c.skip(2); };
 const CLIPS = {
   // Start page, map, three regions, a city, its hidden gems and one place
   journey: async c => {
     await c.skip(.05); await c.roll(3.1); await c.tap('#start'); await c.roll(2);
-    c.mark('region'); await c.tap(...region(7)); await c.roll(1.75);
-    await c.tap(...region(3)); await c.roll(1.75);
-    await c.tap(...region(4)); await c.roll(1.95); c.mark('city'); await c.roll(2.4);
+    c.mark('region'); await c.tap(...region(7)); await c.roll(1.2);
+    await c.tap(...region(4)); await c.roll(2.5); c.mark('cities');
+    await c.tap('#cities button', null, 1); await c.roll(1.5); await c.tap('#whole'); await c.roll(.3); c.mark('city'); await c.roll(2.4);
     c.mark('gems'); await c.tap('#kinds [data-kind=gem]'); await c.roll(2);
     c.mark('place'); await c.tap('.pin[aria-label*=Oualidia]', null, 0); await c.roll(1.6); await c.scroll('#card', 430, 1.5); await c.roll(1.3);
   },

@@ -1,4 +1,4 @@
-// Ideas from visitors and locals. They go to the KHFI team only; the team checks each one and puts it on the map or not.
+// Ideas from visitors and locals. They go to the Hidden Morocco team only; the team checks each one and puts it on the map or not.
 // In the claude.ai preview this uses the page's own database. Its rules: people/<id> is read by that person and the team,
 // approved/ and moderation/ are read by everybody and written by the team. A site of its own needs a server that offers
 // the same, see connect(). Without one, ideas stay on the phone and can be sent as a message.
@@ -11,7 +11,7 @@ window.KhfiPeople = (() => {
   const REGIONS = () => window.KHFI_REGIONS, region = id => REGIONS().find(r => r.id === id);
   // What the team does before a place goes on the map. The team ticks the same steps in review().
   const STEPS = [
-    ['We read it', 'A person in the KHFI team reads every idea.'],
+    ['We read it', 'A person in the Hidden Morocco team reads every idea.'],
     ['We look for it', 'We compare it with maps and public information.'],
     ['We call the place', 'If it has a public phone number, we call and ask if everything is right.'],
     ['We check that it is safe and legal', 'No danger, no private homes, and a business must agree to be shown.'],
@@ -50,7 +50,7 @@ window.KhfiPeople = (() => {
     if (!id) return;
     team = await user.canEdit().catch(() => false);
     let first = true;
-    const own = d => { // this visitor may have used KHFI on another device: keep both
+    const own = d => { // this visitor may have used Hidden Morocco on another device: keep both
       const before = clean(d);
       mine = { ...mine, votes: { ...before.votes, ...mine.votes }, reported: { ...before.reported, ...mine.reported }, ideas: [...mine.ideas, ...before.ideas.filter(i => !mine.ideas.some(j => j.id === i.id))].slice(0, MOST) };
       cloud = { save: doc => db.doc('people/' + id).set(doc), approve: i => db.doc('approved/' + i.id).set(i), takeBack: i => db.doc('approved/' + i).delete(), refuse: ids => db.doc('moderation/refused').set({ ids }) };
@@ -61,7 +61,7 @@ window.KhfiPeople = (() => {
   }
   connect().catch(() => {});
 
-  // Outside the preview: what the team added or hid since this version, from KHFI's website. Only data, never code.
+  // Outside the preview: what the team added or hid since this version, from Hidden Morocco's website. Only data, never code.
   // The last list is kept, so that it also works without internet.
   function live(d) {
     approved = {}; hidden = {};
@@ -101,7 +101,7 @@ window.KhfiPeople = (() => {
   function check(p, id) {
     const box = el('section', 'know'), say = el('p', 'fine');
     say.setAttribute('role', 'status');
-    const paint = v => { say.textContent = v ? [T(cloud ? 'Thank you. The KHFI team will look at it.' : 'Thank you. It is kept on this phone.'), v === 'no' && T('Press “Report a mistake” below to say what.')].filter(Boolean).join(' ') : ''; };
+    const paint = v => { say.textContent = v ? [T(cloud ? 'Thank you. The Hidden Morocco team will look at it.' : 'Thank you. It is kept on this phone.'), v === 'no' && T('Press “Report a mistake” below to say what.')].filter(Boolean).join(' ') : ''; };
     box.append(el('h4', '', 'Do you know this place?'), vote(`${id}/${p.name}`, paint), say);
     return box;
   }
@@ -111,7 +111,7 @@ window.KhfiPeople = (() => {
   function open() {
     const id = here(), all = shown().sort((a, b) => (b.region === id) - (a.region === id)), n = waiting().length;
     const known = (window.KHFI_PLACES?.[id]?.places || []).filter(p => p.top && !p.checked && !p.warn && !mine.votes[`${id}/${p.name}`]).slice(0, 3);
-    page('Ideas from people', null, el('p', '', 'Do you know a good place? Add it. The KHFI team checks every idea before it goes on the map.'),
+    page('Ideas from people', null, el('p', '', 'Do you know a good place? Add it. The Hidden Morocco team checks every idea before it goes on the map.'),
       button('Add an activity', 'main', form), button('How we check a place', 'line', steps),
       team ? button(T('Review ideas ({n})', { n }), 'line', review) : null,
       ...(mine.ideas.length ? [el('h4', '', 'Your ideas'), cloud ? null : el('p', 'fine', 'This version works offline: your ideas stay on this phone until you send them.'), ...mine.ideas.map(own)] : []),
@@ -131,13 +131,13 @@ window.KhfiPeople = (() => {
     return box;
   }
   function own(i) {
-    const yes = approved[i.id], box = card(i, el('p', yes ? 'sure' : 'unsure', yes ? 'Checked. It is on the map.' : refused[i.id] ? 'The team did not add this one. Thank you all the same.' : cloud ? 'Waiting for the KHFI team' : 'Not sent yet'));
-    if (!cloud) box.links.append(button('Send it to KHFI', '', () => send(i, box)));
+    const yes = approved[i.id], box = card(i, el('p', yes ? 'sure' : 'unsure', yes ? 'Checked. It is on the map.' : refused[i.id] ? 'The team did not add this one. Thank you all the same.' : cloud ? 'Waiting for the Hidden Morocco team' : 'Not sent yet'));
+    if (!cloud) box.links.append(button('Send it to Hidden Morocco', '', () => send(i, box)));
     box.links.append(button('Delete', '', () => { mine.ideas = mine.ideas.filter(x => x.id !== i.id); save(); open(); }));
     return box;
   }
   function added(i) {
-    const box = card(i, el('p', 'sure', T('Checked by the KHFI team, {date}', { date: date(i.checked) })));
+    const box = card(i, el('p', 'sure', T('Checked by the Hidden Morocco team, {date}', { date: date(i.checked) })));
     box.links.append(button('Report', '', () => { mine.reported[i.id] = true; save(); open(); }));
     return box;
   }
@@ -169,7 +169,7 @@ window.KhfiPeople = (() => {
   }
 
   async function send(i, box) {
-    const to = window.KHFI_CONTACT || {}, words = ['KHFI idea', `${i.name}, ${i.town} (${i.region}, ${i.kind})`, `https://www.google.com/maps/search/?api=1&query=${i.at[1]},${i.at[0]}`, i.text, i.tel && 'Phone: ' + i.tel].filter(Boolean).join('\n');
+    const to = window.KHFI_CONTACT || {}, words = ['Hidden Morocco idea', `${i.name}, ${i.town} (${i.region}, ${i.kind})`, `https://www.google.com/maps/search/?api=1&query=${i.at[1]},${i.at[0]}`, i.text, i.tel && 'Phone: ' + i.tel].filter(Boolean).join('\n');
     const say = box.querySelector('.fine') || box.appendChild(el('p', 'fine')); say.setAttribute('role', 'status');
     if (to.whatsapp) return void window.open(`https://wa.me/${to.whatsapp}?text=${encodeURIComponent(words)}`, '_blank', 'noopener');
     if (navigator.share) try { return await navigator.share({ text: words }); } catch (e) { if (e.name === 'AbortError') return; }
@@ -195,7 +195,7 @@ window.KhfiPeople = (() => {
     const input = (tag, max) => Object.assign(document.createElement(tag), { maxLength: max });
     const select = pairs => { const s = document.createElement('select'); for (const [v, text] of pairs) s.append(new Option(T(text), v)); return s; };
     const name = input('input', 60), text = input('textarea', 300), tel = input('input', 20), agree = Object.assign(document.createElement('input'), { type: 'checkbox' }), consent = el('label', 'field tick'), kind = select(Object.entries(KINDS)), land = select(REGIONS().map(r => [r.id, r.name])), town = select([]), say = el('p', 'note'), role = el('div', 'vote');
-    text.rows = 4; tel.type = 'tel'; tel.autocomplete = 'off'; consent.append(agree, el('span', '', 'I follow the rules, the words are mine, and I agree that the KHFI team keeps and checks what I send, and may show it in KHFI.')); land.value = here(); say.hidden = true; say.setAttribute('role', 'alert');
+    text.rows = 4; tel.type = 'tel'; tel.autocomplete = 'off'; consent.append(agree, el('span', '', 'I follow the rules, the words are mine, and I agree that the Hidden Morocco team keeps and checks what I send, and may show it in Hidden Morocco.')); land.value = here(); say.hidden = true; say.setAttribute('role', 'alert');
     let spot = null, local = mine.local;
     const centres = () => window.KHFI_PLACES?.[land.value]?.towns || {}, at = t => { const c = centres()[t]; return Array.isArray(c) ? c : c?.at; };
     const towns = () => town.replaceChildren(...Object.keys(centres()).sort((a, b) => T(a).localeCompare(T(b))).map(t => new Option(T(t), t)));
@@ -220,7 +220,7 @@ window.KhfiPeople = (() => {
       add.disabled = true;
       const sent = await save();
       open();
-      $('#plan .page').prepend(Object.assign(el('p', 'note', sent ? 'Thank you! The KHFI team will check your idea, then add it to the map.' : 'Thank you! Your idea is kept on this phone. Press “Send it to KHFI” so that our team can check it.'), { role: 'status' }));
+      $('#plan .page').prepend(Object.assign(el('p', 'note', sent ? 'Thank you! The Hidden Morocco team will check your idea, then add it to the map.' : 'Thank you! Your idea is kept on this phone. Press “Send it to Hidden Morocco” so that our team can check it.'), { role: 'status' }));
     });
     page('Add an activity', open, field('What is it called?', name), field('What can people do there?', text), field('Kind', kind), field('Region', land), field('Town', town), stand, field('Public phone number of the place, if it has one', tel), role, consent, say, add, button('Rules for ideas', 'line', rules), law());
   }

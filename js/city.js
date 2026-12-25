@@ -180,7 +180,7 @@ window.KhfiCity = (() => {
     city.classList.toggle('near', hide);
     now.low = $('#tools').getBoundingClientRect().top;
   }
-  const fits = p => now.only === 'best' ? p.best : now.only ? p.kind === now.only : p.kind !== 'stay'; // hotels show when asked for
+  const fits = p => (!now.town || p.inn) && (now.only === 'best' ? p.best : now.only ? p.kind === now.only : p.kind !== 'stay'); // hotels show when asked for
 
   let redraw = 0, flight = 0, arrival = 0;
   function look(v, settled) {
@@ -412,6 +412,18 @@ window.KhfiCity = (() => {
     a.append(words);
     return a;
   }
+  // Their own pages first. For the other networks: a search for the place, clearly said to be one.
+  function social(p) {
+    const box = el('div', 'social'), q = encodeURIComponent(`${p.name}${p.town && !p.name.includes(p.town) ? ' ' + p.town : ''} Maroc`);
+    const NETS = [['Facebook', p.page, `https://www.facebook.com/search/top?q=${q}`], ['Instagram', p.insta, `https://www.instagram.com/explore/search/keyword/?q=${q}`], ['TikTok', p.tiktok, `https://www.tiktok.com/search?q=${q}`], ['YouTube', p.tube, `https://www.youtube.com/results?search_query=${q}`]];
+    for (const [name, own, look] of NETS.sort((a, b) => !!b[1] - !!a[1])) {
+      const a = el('a', own ? 'own' : '');
+      a.href = own || look; a.target = '_blank'; a.rel = 'noopener noreferrer';
+      a.append(el('b', '', name), el('small', '', own ? 'Their page' : 'Search posts'));
+      box.append(a);
+    }
+    return box;
+  }
   function show(p, near = 0) {
     const body = [], face = el('div', 'face'), text = el('div', 'text');
     face.append(icon(p.kind));
@@ -421,7 +433,7 @@ window.KhfiCity = (() => {
     if (p.kind === 'gem') face.classList.add('gem');
     text.append(el('span', 'kind', p.kind === 'gem' ? 'Hidden gem' : stay ? T(p.type[0].toUpperCase() + p.type.slice(1)) : KINDS[p.kind]), el('h3', '', p.name));
     text.append(window.KhfiMe.actions(p, now.id));
-    if (!stay) text.append(p.idea ? el('p', 'sure', T('Checked by the KHFI team, {date}', { date: month(p.checked) })) : p.checked ? el('p', 'sure', T('Checked by a local, {date}', { date: month(p.checked) })) : el('p', 'unsure', 'Not checked by a local yet'));
+    if (!stay) text.append(p.idea ? el('p', 'sure', T('Checked by the Hidden Morocco team, {date}', { date: month(p.checked) })) : p.checked ? el('p', 'sure', T('Checked by a local, {date}', { date: month(p.checked) })) : el('p', 'unsure', 'Not checked by a local yet'));
     if (!stay && !p.idea) text.append(window.KhfiPeople.check(p, now.id));
     if (p.warn) { part('Warning', p.warn); text.lastChild.classList.add('warn'); }
     if (!stay) part('What to do', p.activity);
@@ -454,9 +466,8 @@ window.KhfiCity = (() => {
     if (p.tel2) line('Phone 2', p.tel2, 'tel:' + p.tel2.replace(/[^+\d]/g, ''));
     if (p.mail) line('Email', p.mail, 'mailto:' + p.mail);
     if (p.web) line('Website', new URL(p.web).hostname.replace(/^www\./, ''), p.web);
-    if (p.page) line('Facebook', 'Open their page', p.page);
-    if (p.insta) line('Instagram', 'Open their page', p.insta);
     if (reach.childElementCount) part('Contact', reach);
+    part('Social media', social(p));
     const links = el('nav');
     const link = (label, href) => { const a = el('a', '', label); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; links.append(a); };
     const spot = p.company || stay ? encodeURIComponent([p.name, p.town, 'Morocco'].filter(Boolean).join(', ')) : `${p.at[1]},${p.at[0]}`;
@@ -465,7 +476,6 @@ window.KhfiCity = (() => {
     link('Directions', `https://www.google.com/maps/dir/?api=1&destination=${p.at[1]},${p.at[0]}`);
     // Travellers' own videos and pictures of the place, one tap away.
     const look = encodeURIComponent(`${p.name}${p.town && !p.name.includes(p.town) ? ' ' + p.town : ''} Morocco`);
-    link(p.video ? 'More videos' : 'Videos', `https://www.youtube.com/results?search_query=${look}`);
     link('Photos', `https://www.google.com/search?udm=2&q=${look}`);
     if (p.seen && !(p.video && /youtube/.test(p.seen))) link(/youtube/.test(p.seen) ? 'Seen on YouTube' : 'Read about it', p.seen);
     text.append(links, window.KhfiMe.report(p, now.id, now.updated));
@@ -575,9 +585,10 @@ window.KhfiCity = (() => {
     now.top = r.t; now.low = r.b;
     // Close enough to tell neighbours apart: 1.5 pixels per metre.
     now.closest = 1500 * 110.8 / now.m.ky;
-    const m = now.m, home = fit(now.corners = [{ x: m.w * .03, y: m.h * .02 }, { x: m.w * .97, y: m.h * .98 }], r);
+    const m = now.m, whole = [{ x: m.w * .03, y: m.h * .02 }, { x: m.w * .97, y: m.h * .98 }], home = fit(whole, r), start = now.town ? fit(now.corners = now.places.filter(p => p.best), r, 55 * 110.8 / m.ky) : home;
+    if (!now.town) now.corners = whole;
     now.least = home.s * .85;
-    now.home = clamp(home);
+    now.home = clamp(start);
     now.open = was;
     look(now.home, true);
     if (was) { const q = room(), s = now.view.s; look({ s, x: (q.l + q.r) / 2 - was.x * s, y: (q.t + q.b) / 2 - was.y * s }, true); }
@@ -609,26 +620,32 @@ window.KhfiCity = (() => {
   }
 
   // Call after load(id) has finished.
-  function open(id, deep) {
+  // town: one city of the region, or nothing for all of it.
+  function open(id, deep, town = null) {
     const m = window.KHFI_STREETS[id], d = window.KHFI_PLACES[id];
     city.style.setProperty('--deep', deep);
-    $('#city-name').textContent = T(d.name);
-    $('#city-hint').textContent = KNOWN[id].split(', ').map(s => T(s)).join(', ');
+    const place = window.KHFI_CITIES[id].find(c => c.town === town);
+    $('#city-name').textContent = T(place ? place.name : d.name);
+    $('#city-hint').textContent = place ? T(d.name) : KNOWN[id].split(', ').map(s => T(s)).join(', ');
     fingers.clear();
-    now = { id, m, deep, centres: d.towns, shown: [], updated: d.updated, only: 'best', open: null, asked: false, drawn: null };
+    now = { id, m, deep, town: place ? town : null, city: place, scope: place ? 'city' : 'region', centres: d.towns, shown: [], updated: d.updated, only: 'best', open: null, asked: false, drawn: null };
     hills(id); // drawn when they are ready, if they are not yet
     now.places = [...d.places.filter(p => !window.KhfiPeople.gone(id, p)), ...window.KhfiPeople.places(id), ...(window.KHFI_HOTELS?.[id] || []).map(h => ({ ...h, kind: 'stay' }))].map(p => ({ ...p, x: (p.at[0] - m.x0) * m.kx, y: (m.y1 - p.at[1]) * m.ky }));
     now.places.sort((a, b) => !!b.top - !!a.top);
     // The fifteen to start with: the best known with a photo, and a few hidden gems.
-    const top = now.places.filter(p => p.top && !p.warn).sort((a, b) => !!b.photo - !!a.photo), gems = top.filter(p => p.kind === 'gem');
+    if (now.town) for (const p of now.places) p.inn = window.KhfiCityOf(id, p) === town;
+    const inside = now.places.filter(p => !now.town || p.inn);
+    const top = inside.filter(p => p.top && !p.warn).sort((a, b) => !!b.photo - !!a.photo), gems = top.filter(p => p.kind === 'gem');
     const best = [...top.filter(p => p.kind !== 'gem').slice(0, 15 - Math.min(5, gems.length)), ...gems].slice(0, 15);
+    if (now.town && best.length < 8) best.push(...inside.filter(p => p.kind !== 'stay' && !p.warn && !best.includes(p)).sort((a, b) => !!b.photo - !!a.photo).slice(0, 8 - best.length)); // a small town shows what it has
+    if (!best.length) best.push(...inside.filter(p => p.kind !== 'stay')); // even a place with a warning is better than an empty town
     for (const p of best) p.best = true;
     now.towns = window.KHFI_TOWNS.map(([a, b, c, e], n) => ({ n, x: (a - m.x0) * m.kx, y: (m.y1 - e) * m.ky, w: (c - a) * m.kx, h: (e - b) * m.ky, map: window.KHFI_STREETS[n] })).filter(t => t.x < m.w && t.x + t.w > 0 && t.y < m.h && t.y + t.h > 0);
     for (const t of now.towns) if (t.map) t.k = m.ky / t.map.ky;
     pins.replaceChildren();
-    window.KhfiMe.strip(id, best);
+    window.KhfiMe.strip(id, best, now.town);
     kinds.replaceChildren(...['best', null, ...Object.keys(KINDS).slice(1)].flatMap(k => {
-      const n = now.places.filter(p => k === 'best' ? p.best : k ? p.kind === k : p.kind !== 'stay').length;
+      const n = inside.filter(p => k === 'best' ? p.best : k ? p.kind === k : p.kind !== 'stay').length;
       if (!n) return [];
       const b = el('button');
       b.type = 'button';
@@ -665,21 +682,35 @@ window.KhfiCity = (() => {
   function reveal(name, at) {
     const p = now?.places.find(q => q.name === name && q.at[0] === at[0] && q.at[1] === at[1]);
     if (!p) return;
+    if (now.town && !p.inn) { open(now.id, now.deep); return reveal(name, at); } // outside this city: show the whole region
     if (!fits(p)) filter(p.kind === 'stay' ? 'stay' : null);
     show(p, 45 * 110.8 / now.m.ky); // 45 pixels per km: the town and what is around it
   }
 
   /* ---------- Search ---------- */
   const search = $('#search'), ask = $('#ask'), found = $('#found');
-  const IDEAS = ['A quiet beach to swim', 'Hidden waterfalls', 'Fun for kids near Marrakech', 'Buy a carpet', 'Hiking in the mountains', 'Romantic sunset'];
+  const IDEAS = ['A quiet beach to swim', 'Hidden waterfalls', 'Fun for kids', 'Buy a carpet', 'Hiking in the mountains', 'Romantic sunset'];
   let typing = 0;
+  // Search first where the visitor is looking: the city, its region, or all of Morocco.
+  const scopes = $('#scopes');
+  function scoping() {
+    const all = [now.city && ['city', T(now.city.name)], ['region', T(window.KHFI_PLACES[now.id].name)], ['all', T('All of Morocco')]].filter(Boolean);
+    scopes.replaceChildren(...all.map(([k, name]) => {
+      const b = el('button'); b.type = 'button'; b.textContent = name; b.dataset.scope = k;
+      b.setAttribute('aria-pressed', k === now.scope);
+      b.addEventListener('click', () => { now.scope = k; scoping(); answer(); });
+      return b;
+    }));
+    ask.placeholder = T('Search in {place}', { place: all.find(([k]) => k === now.scope)[1] });
+  }
+  const within = scope => scope === 'all' ? null : ({ p, region }) => region === now.id && (scope === 'region' || window.KhfiCityOf(region, p) === now.town);
   const seeking = () => city.classList.contains('seeking');
   function seek(on) {
     if (on === seeking()) return;
     city.classList.toggle('seeking', on);
     search.inert = !on;
     for (const e of [pins, $('#tools'), $('#back'), $('#find')]) e.inert = on;
-    if (on) { if (now.asked) shut(); ask.focus(); answer(); window.KhfiSearch.load(script).then(answer, answer); }
+    if (on) { if (now.asked) shut(); now.scope = now.town ? 'city' : 'region'; scoping(); ask.focus(); answer(); window.KhfiSearch.load(script).then(answer, answer); }
     else { ask.blur(); if (now) $('#find').focus({ preventScroll: true, focusVisible: false }); }
   }
   async function answer() {
@@ -691,7 +722,16 @@ window.KhfiCity = (() => {
     }
     try { await window.KhfiSearch.load(script); } catch { return found.replaceChildren(el('p', '', 'The search could not load. Check your connection and try again.')); }
     if (ask.value.trim() !== text) return;
-    const hits = window.KhfiSearch.find(IDEAS.find(i => T(i) === text) || text); // the ideas are searched in the language of the lists
+    if (!now) return;
+    const words = IDEAS.find(i => T(i) === text) || text; // the ideas are searched in the language of the lists
+    let hits = window.KhfiSearch.find(words, 40, within(now.scope)), say = hits.where ? T('Around {place}', { place: T(hits.where) }) : '';
+    // Nothing here: look a little further, and say so.
+    if (!hits.length && now.scope !== 'all') {
+      const wide = now.scope === 'city' ? ['region', 'all'] : ['all'], chip = scopes.querySelector('[aria-pressed=true]').textContent;
+      for (const s of wide) if (!hits.length) hits = window.KhfiSearch.find(words, 40, within(s));
+      if (hits.length) say = T('Nothing found in {place}. Here is the nearest we know.', { place: chip });
+      if (hits.length) { const c = now.city?.at || now.places[0].at; hits.sort((a, b) => km(a.p.at, c) - km(b.p.at, c)); hits.length = Math.min(hits.length, 12); }
+    }
     if (!hits.length) return found.replaceChildren(el('p', '', 'Nothing found. Try other words, such as "beach", "museum" or a town.'));
     const ul = el('ul');
     for (const { p, region } of hits) {
@@ -705,7 +745,7 @@ window.KhfiCity = (() => {
       li.append(b);
       ul.append(li);
     }
-    found.replaceChildren(ul);
+    found.replaceChildren(...(say ? [el('p', 'where', say)] : []), ul);
     found.scrollTop = 0;
   }
   $('#find').addEventListener('click', () => seek(true));
@@ -724,5 +764,5 @@ window.KhfiCity = (() => {
     here = { at, dot };
     if (now) arrange();
   }
-  return { region: () => now?.id, KNOWN, long, walk, stand, load, hills, script, el, icon, small, km, position, prices, credit, open, again: () => now && open(now.id, now.deep), close, shut, reveal, isOpen: () => !!now };
+  return { region: () => now?.id, KNOWN, long, walk, stand, load, hills, script, el, icon, small, km, position, prices, credit, open, again: () => now && open(now.id, now.deep, now.town), close, shut, reveal, isOpen: () => !!now };
 })();

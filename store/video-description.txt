@@ -1,7 +1,7 @@
 ===== EN =====
-KHFI: discover the secret side of Morocco
+Hidden Morocco: discover the secret side of Morocco
 
-KHFI shows all of Morocco on one map: hidden gems, things to do, hotels, trip plans and travel advice. It is a free personal project, in English, French and Spanish.
+Hidden Morocco shows all of Morocco on one map: hidden gems, things to do, hotels, trip plans and travel advice. It is a free personal project, in English, French and Spanish.
 
 PHOTOS IN THIS VIDEO (from Wikimedia Commons, cropped)
 - Jemaa el fna: Holger Uwe Schmitt, CC BY-SA 4.0
@@ -23,13 +23,13 @@ PHOTOS IN THIS VIDEO (from Wikimedia Commons, cropped)
 - Cala iris and torres beach: Abdou3622, CC BY-SA 4.0
 Objects and all links to the photos and licences: https://github.com/abdo0620/khfi/blob/main/CREDITS.md
 Map data: OpenStreetMap contributors, Overture Maps Foundation.
-Music: made for KHFI.
+Music: made for Hidden Morocco.
 
 
 ===== FR =====
-KHFI : découvrez le Maroc secret
+Hidden Morocco : découvrez le Maroc secret
 
-KHFI montre tout le Maroc sur une carte : lieux secrets, activités, hôtels, plans de voyage et conseils. C'est un projet personnel, en français, anglais et espagnol.
+Hidden Morocco montre tout le Maroc sur une carte : lieux secrets, activités, hôtels, plans de voyage et conseils. C'est un projet personnel, en français, anglais et espagnol.
 
 PHOTOS DE LA VIDÉO (Wikimedia Commons, recadrées)
 - Jemaa el fna: Holger Uwe Schmitt, CC BY-SA 4.0
@@ -51,13 +51,13 @@ PHOTOS DE LA VIDÉO (Wikimedia Commons, recadrées)
 - Cala iris and torres beach: Abdou3622, CC BY-SA 4.0
 Objets, liens vers les photos et licences : https://github.com/abdo0620/khfi/blob/main/CREDITS.md
 Données de la carte : contributeurs OpenStreetMap, Overture Maps Foundation.
-Musique : faite pour KHFI.
+Musique : faite pour Hidden Morocco.
 
 
 ===== ES =====
-KHFI: descubre el Marruecos secreto
+Hidden Morocco: descubre el Marruecos secreto
 
-KHFI muestra todo Marruecos en un mapa: joyas ocultas, qué hacer, hoteles, planes de viaje y consejos. Es un proyecto personal, en español, inglés y francés.
+Hidden Morocco muestra todo Marruecos en un mapa: joyas ocultas, qué hacer, hoteles, planes de viaje y consejos. Es un proyecto personal, en español, inglés y francés.
 
 FOTOS DEL VÍDEO (Wikimedia Commons, recortadas)
 - Jemaa el fna: Holger Uwe Schmitt, CC BY-SA 4.0
@@ -79,4 +79,4 @@ FOTOS DEL VÍDEO (Wikimedia Commons, recortadas)
 - Cala iris and torres beach: Abdou3622, CC BY-SA 4.0
 Objetos, enlaces a las fotos y licencias: https://github.com/abdo0620/khfi/blob/main/CREDITS.md
 Datos del mapa: colaboradores de OpenStreetMap, Overture Maps Foundation.
-Música: hecha para KHFI.
+Música: hecha para Hidden Morocco.

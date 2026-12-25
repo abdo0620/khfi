@@ -1,6 +1,6 @@
 {
-  "name": "KHFI, discover Morocco",
-  "short_name": "KHFI",
+  "name": "Hidden Morocco",
+  "short_name": "Hidden Morocco",
   "description": "Things to do, hidden gems, trip plans and travel advice for all of Morocco.",
   "id": "./", "start_url": "./", "scope": "./",
   "display": "standalone",

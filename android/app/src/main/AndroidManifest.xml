@@ -30,7 +30,7 @@
         </activity>
         <provider
             android:name=".PictureProvider"
-            android:authorities="com.khfi.morocco.pictures"
+            android:authorities="com.hiddenmorocco.app.pictures"
             android:exported="false"
             android:grantUriPermissions="true" />
     </application>

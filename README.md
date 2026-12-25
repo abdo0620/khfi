@@ -1,4 +1,4 @@
-# KHFI
+# Hidden Morocco
 
 Static app, no build step. Serve the folder and open it:
 
@@ -8,9 +8,10 @@ Static app, no build step. Serve the folder and open it:
 - `css/style.css`: palette tokens, layout, motion (including reduced motion)
 - `js/app.js`: regions (names, colours, label positions), selection, photos, layout
 - `js/city.js`: the region screen (map of every town, stars, type buttons, detail card)
+- `js/cities.js`: the cities of each region, with their photo, landscape and objects; also which city a place belongs to
 - `js/me.js`: saved places, My trip, the Morocco passport, Near me, the row of photos with today's hidden gem, and the pictures to share. All kept on the phone (`localStorage`: `khfi-me`, `khfi-plan`, `khfi-you`, `khfi-lang`)
 - `js/i18n.js`: languages; `js/lang/fr.js` and `js/lang/es.js`: English text on the left, translation on the right. A missing text shows in English. Have a native speaker read them before launch
-- `sw.js`: opens KHFI without internet; `offline.json`: the files behind the "Keep KHFI on this phone" button. Run `python3 tools/build_offline.py` after adding or renaming files. When a picture changes, give it a new name
+- `sw.js`: opens Hidden Morocco without internet; `offline.json`: the files behind the "Keep Hidden Morocco on this phone" button. Run `python3 tools/build_offline.py` after adding or renaming files. When a picture changes, give it a new name
 - `manifest.webmanifest`, `assets/icons/`: name and icon when installed on a phone
 - `js/search.js`: search by meaning over all places, on the phone itself; `js/words.js`: its word meanings (`tools/build_words.py`), with French, Spanish, Arabic and Darija words from `data/words.json`
 - `js/places/<region>.js`: everything to do in each region, with phone, email, website and Facebook page where known, written by `tools/update_places.py`; do not edit by hand
@@ -36,7 +37,7 @@ loses many places. On GitHub, `.github/workflows/update-places.yml` runs it ever
 
 ## Scenes, ideas and challenges
 - `js/scenes.js` draws the landscape behind the map, one per region. Where each cutout stands is written in `things` in `js/app.js`: name, position from left to right, row, height.
-- `js/people.js`: ideas and "It is right / It is wrong" go to the KHFI team only. In the claude.ai preview they are kept in the page's database; whoever may edit the page sees **Ideas > Review ideas**, ticks the four steps and puts the place on the map or refuses it. A site of its own needs a small server with accounts: replace `connect()`. Until then ideas stay on the phone and are sent as a message.
+- `js/people.js`: ideas and "It is right / It is wrong" go to the Hidden Morocco team only. In the claude.ai preview they are kept in the page's database; whoever may edit the page sees **Ideas > Review ideas**, ticks the four steps and puts the place on the map or refuses it. A site of its own needs a small server with accounts: replace `connect()`. Until then ideas stay on the phone and are sent as a message.
 - `js/contact.js` holds what only the owner can fill in: public email, WhatsApp, publisher, CNDP number, and the day of the final version for the start page.
 - `terms.html` and `privacy.html`: change the date at the top when you change them.
 - `tools/build_figures.py` draws the people (`assets/things/fig-*.svg`). They are drawn so that no real person is shown.
@@ -51,7 +52,7 @@ loses many places. On GitHub, `.github/workflows/update-places.yml` runs it ever
 ## Hotels, advice and trip plans
 - `js/hotels/`: places to sleep, written by `tools/update_hotels.py` from Overture Maps in the same monthly job. No prices or guest scores are stored, because open data has none; the cards link to booking sites. `data/hotel_notes.json` holds traveller notes, written by `tools/read_wikivoyage.py`.
 - `js/advice.js`: travel advice, written by hand from official sources in December 2026. Review it every few months.
-- `js/planner.js`: the questions, the standard plan (made on the phone) and the Premium plan. The AI plan is switched off (`const AI = false`) and shown as coming soon. When switched on, it uses Claude through `claude.use('sample')`, which exists only while KHFI runs as a claude.ai artifact. On your own website, send those two prompts to your own server, which holds the API key, and add a payment provider before charging for Premium.
+- `js/planner.js`: the questions, the standard plan (made on the phone) and the Premium plan. The AI plan is switched off (`const AI = false`) and shown as coming soon. When switched on, it uses Claude through `claude.use('sample')`, which exists only while Hidden Morocco runs as a claude.ai artifact. On your own website, send those two prompts to your own server, which holds the API key, and add a payment provider before charging for Premium.
 - Places inland in Western Sahara, near minefields, are left out by `mined()` in `tools/update_places.py`.
 
 ## Android app (Google Play)
@@ -60,7 +61,7 @@ loses many places. On GitHub, `.github/workflows/update-places.yml` runs it ever
 
 - Build: `cd android && gradle bundleRelease` (JDK 17 or newer, Gradle 8.13+, Android SDK 36). The file for Google Play is `app/build/outputs/bundle/release/app-release.aab`.
 - Signing: put `keystore.properties` (file, password, alias) in `android/`. Never put it or the `.jks` file in the repository.
-- The app id `com.khfi.morocco` can never change once it is on Google Play.
+- The app id `com.hiddenmorocco.app` can never change once it is on Google Play.
 - `store/` holds the pictures, texts and answers for Play Console.
 
 ## Automatic updates
@@ -76,16 +77,16 @@ The app part starts once these are in Settings > Secrets and variables > Actions
 |---|---|---|
 | Secret | `UPLOAD_KEY` | `khfi-upload.jks` as base64 text |
 | Secret | `UPLOAD_KEY_PASSWORD` | the password from `keystore.properties` |
-| Secret | `PLAY_ACCOUNT` | the JSON key of a Google Cloud service account, invited in Play Console > Users and permissions with the right to release KHFI |
+| Secret | `PLAY_ACCOUNT` | the JSON key of a Google Cloud service account, invited in Play Console > Users and permissions with the right to release Hidden Morocco |
 | Variable | `PLAY_READY` | `yes`, after the first version was uploaded by hand to the closed test |
 
 Never put any of these in a file here: this repository is public.
 
-The code, texts and drawings belong to KHFI. Photos and map data keep their own licences, see `CREDITS.md`.
+The code, texts and drawings belong to Hidden Morocco. Photos and map data keep their own licences, see `CREDITS.md`.
 
-## Support KHFI and donations
+## Support Hidden Morocco and donations
 
-*My trip > Support KHFI* says how people can help. About once a week, at a random moment, a small notification leads to it.
+*My trip > Support Hidden Morocco* says how people can help. About once a week, at a random moment, a small notification leads to it.
 It never appears while somebody reads a card, searches or plans. Donations stay closed while `donate` in `js/contact.js` is
 empty. Before filling it in, check that you may collect donations: Moroccan law 18-18 covers online appeals too, and Google
 Play has its own rules for donation links.

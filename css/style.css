@@ -74,6 +74,40 @@ body.lit h1{color:var(--ivory)}
 @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.2) translate(2%,-2%)}}
 .label.active{transition:none;fill:var(--ivory)!important;stroke:var(--navy);stroke-opacity:.75;stroke-width:.28em;stroke-linejoin:round;paint-order:stroke}
 
+/* The cities of a region: its shape grows out of the map of Morocco, with a star for every city */
+#land{position:absolute;overflow:visible;transform-origin:0 0;visibility:hidden}
+.near #land{visibility:visible}
+#map{transform-origin:0 0}
+.near #map{opacity:0;visibility:hidden}
+#land path{stroke-linejoin:round;vector-effect:non-scaling-stroke}
+#land .base{fill:var(--accent)}#land .own{fill:var(--accent);transition:fill .45s ease-in-out}
+#land .tiles{fill:url(#zellige-land)}
+#land .edge{fill:none;stroke:var(--ivory);stroke-width:3}
+#cities{position:absolute;inset:0;z-index:6;pointer-events:none;visibility:hidden}
+.near #cities{visibility:visible}
+#cities button{position:absolute;width:44px;height:44px;margin:-22px;padding:0;border:0;background:none;color:var(--ivory);cursor:pointer;pointer-events:auto}
+.near #cities button{animation:pop .5s cubic-bezier(.2,1.5,.4,1) var(--wait) backwards}
+#cities svg{display:block;width:100%;height:100%;padding:5px;transition:scale .3s var(--ease)}
+#cities use{fill:var(--ivory);stroke:var(--navy);stroke-width:1.2}#cities circle{fill:var(--rust)}
+#cities button:hover svg{scale:1.15}
+#cities [aria-pressed=true] svg{scale:1.4}#cities [aria-pressed=true] use{fill:#F2A03D}#cities [aria-pressed=true] circle{fill:var(--navy)}
+#cities span{position:absolute;left:50%;top:41px;transform:translateX(-50%);white-space:nowrap;font:600 16px/22px "El Messiri",system-ui,sans-serif;text-shadow:0 0 3px var(--navy),0 0 4px var(--navy),0 0 7px var(--navy),0 1px 2px var(--navy)}
+#cities [data-side=above] span{top:auto;bottom:41px}
+#cities [data-side=right] span,#cities [data-side=left] span{top:11px;left:43px;transform:none}
+#cities [data-side=left] span{left:auto;right:43px}
+#whole{position:absolute;z-index:6;left:50%;top:10px;transform:translateX(-50%);min-height:44px;padding:6px 20px 3px;border:1.5px solid var(--ivory);border-radius:14px;background:rgb(13 36 62/.5);color:var(--ivory);font:600 16px/1.1 "El Messiri",system-ui,sans-serif;cursor:pointer;white-space:nowrap}
+#whole:hover{background:var(--navy)}
+#whole:focus-visible,#cities button:focus-visible{outline:3px solid var(--amber);outline-offset:2px;border-radius:14px}
+#scopes{display:flex;gap:8px;flex:none;padding:14px 2px 4px;overflow-x:auto;scrollbar-width:none}
+#scopes button{flex:none;min-height:44px;padding:5px 16px 2px;border:1.5px solid var(--navy);border-radius:12px;background:none;color:var(--navy);font:600 15px/1.1 "El Messiri",system-ui,sans-serif;cursor:pointer}
+#scopes [aria-pressed=true]{background:var(--navy);color:var(--ivory)}
+#found .where{margin:4px 0 8px;font-size:15px}
+.social{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:6px}
+#card .social a{display:block;min-height:52px;padding:8px 14px 5px;border:1.5px solid var(--navy);border-radius:14px;color:var(--navy);text-decoration:none}
+#card .social .own{background:var(--navy);color:var(--ivory)}
+.social b,.social small{display:block;line-height:1.25}
+#card .social a:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+
 /* Cutouts, packed around the map. They pop in together and keep floating; motion lives in app.js */
 #things{position:absolute;inset:0;pointer-events:none;isolation:isolate}
 /* Only the objects on show take up memory for smooth movement; the others are not drawn at all */
@@ -132,7 +166,7 @@ body.lit h1{color:var(--ivory)}
 .sel svg:not(.star8){stroke:var(--ivory)}
 #tools{position:absolute;inset:auto 0 0;padding:20px 0 28px;background:linear-gradient(transparent,var(--deep) 40%);pointer-events:none}
 #tools>*{pointer-events:auto}
-#city-hint{margin:0;font-size:15px;line-height:1.25;text-wrap:balance}
+#city-hint{margin:4px 0 0;font-size:15px;line-height:1.25;text-wrap:balance}
 #best{display:flex;gap:10px;margin:0 0 10px;padding:4px max(14px,calc(50% - 560px));list-style:none;overflow-x:auto;scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding:14px;touch-action:pan-x;transition:opacity .25s ease}
 #best::-webkit-scrollbar{display:none}
 .near #best{display:none}
@@ -340,7 +374,7 @@ body.lit h1{color:var(--ivory)}
   .reading #tools,#city.reading>small{right:calc(min(380px,46vw) + 24px)}
 }
 
-/* About once a week: how to help KHFI */
+/* About once a week: how to help Hidden Morocco */
 #note{position:absolute;z-index:8;top:max(10px,env(safe-area-inset-top));left:0;right:0;margin:auto;width:min(100% - 24px,380px);display:flex;align-items:center;padding:4px 4px 4px 16px;border-radius:22px;background:var(--ivory);color:var(--navy);box-shadow:0 10px 28px rgb(0 0 0/.34);visibility:hidden;opacity:0;transform:translateY(-130%);transition:transform .4s cubic-bezier(.4,0,1,1),opacity .3s ease .1s,visibility 0s .4s}
 #note.on{visibility:visible;opacity:1;transform:none;transition:transform .6s cubic-bezier(.2,1.12,.35,1),opacity .2s ease}
 #note>svg{flex:none;width:28px;fill:var(--rust)}
@@ -398,7 +432,7 @@ body.lit h1{color:var(--ivory)}
 .draw.inner{fill:var(--ivory);stroke:var(--ivory);stroke-width:2;transform:scale(.8);transform-origin:100px 150px}
 .star{fill:none;stroke:var(--rust);stroke-width:1.5;stroke-linejoin:round;transform-origin:100px 90px;animation:star 1.3s var(--ease) .5s both}
 .star circle{fill:var(--amber);stroke:none}
-#splash text{font:700 46px "Aref Ruqaa",Georgia,serif;letter-spacing:3px;text-anchor:middle;fill:var(--navy);animation:rise .9s var(--ease) .8s both}
+#splash text{font:700 31px "Aref Ruqaa",Georgia,serif;letter-spacing:.5px;text-anchor:middle;fill:var(--navy);animation:rise .9s var(--ease) .8s both}
 .rule{fill:none;stroke:var(--navy);stroke-width:1;animation:rise .9s var(--ease) 1s both}
 @keyframes draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes fill{from{fill-opacity:0}to{fill-opacity:1}}

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>KHFI, liste à vérifier</title>
+<title>Hidden Morocco, liste à vérifier</title>
 <style>
 *{box-sizing:border-box}
 body{margin:0;background:#F6E9DA;color:#0D243E;font:17px/1.5 system-ui,sans-serif}
@@ -39,9 +39,9 @@ footer span{flex:1 1 130px}footer button{background:#FBF6EE;color:#0D243E;border
 <script>
 const PLACES = /*PLACES*/[];
 const TEXT = {
- fr: { title: 'KHFI : lieux à vérifier', how: 'Choisissez votre région. Pour chaque lieu que vous connaissez, dites si tout est juste. Passez les lieux que vous ne connaissez pas. À la fin, envoyez vos réponses.', name: 'Votre prénom', all: 'Toutes les régions', ok: 'Tout est juste', fix: 'À corriger', closed: 'Fermé', hours: 'Horaires', price: 'Prix (dirhams)', note: 'Ce qui est faux, ou un conseil', map: 'Voir sur Google Maps', count: '{n} sur {all} vérifiés', send: 'Envoyer mes réponses', copied: 'Copié. Collez le texte dans un message.', none: 'Vérifiez d’abord un lieu.', now: 'Dans l’application' },
- ar: { title: 'KHFI: أماكن للمراجعة', how: 'اختر جهتك. لكل مكان تعرفه، قل هل المعلومات صحيحة. اترك الأماكن التي لا تعرفها. في النهاية، أرسل أجوبتك.', name: 'اسمك', all: 'كل الجهات', ok: 'كل شيء صحيح', fix: 'يحتاج تصحيحا', closed: 'مغلق', hours: 'أوقات العمل', price: 'الثمن (بالدرهم)', note: 'ما هو الخطأ، أو نصيحة', map: 'على خرائط Google', count: 'تمت مراجعة {n} من {all}', send: 'إرسال الأجوبة', copied: 'تم النسخ. الصق النص في رسالة.', none: 'راجع مكانا واحدا أولا.', now: 'في التطبيق' },
- en: { title: 'KHFI: places to check', how: 'Choose your region. For each place you know, say whether everything is right. Skip the ones you do not know. At the end, send your answers.', name: 'Your first name', all: 'All regions', ok: 'All correct', fix: 'Needs fixing', closed: 'Closed', hours: 'Opening hours', price: 'Price (dirhams)', note: 'What is wrong, or a tip', map: 'See on Google Maps', count: '{n} of {all} checked', send: 'Send my answers', copied: 'Copied. Paste the text in a message.', none: 'Check a place first.', now: 'In the app' } };
+ fr: { title: 'Hidden Morocco : lieux à vérifier', how: 'Choisissez votre région. Pour chaque lieu que vous connaissez, dites si tout est juste. Passez les lieux que vous ne connaissez pas. À la fin, envoyez vos réponses.', name: 'Votre prénom', all: 'Toutes les régions', ok: 'Tout est juste', fix: 'À corriger', closed: 'Fermé', hours: 'Horaires', price: 'Prix (dirhams)', note: 'Ce qui est faux, ou un conseil', map: 'Voir sur Google Maps', count: '{n} sur {all} vérifiés', send: 'Envoyer mes réponses', copied: 'Copié. Collez le texte dans un message.', none: 'Vérifiez d’abord un lieu.', now: 'Dans l’application' },
+ ar: { title: 'Hidden Morocco: أماكن للمراجعة', how: 'اختر جهتك. لكل مكان تعرفه، قل هل المعلومات صحيحة. اترك الأماكن التي لا تعرفها. في النهاية، أرسل أجوبتك.', name: 'اسمك', all: 'كل الجهات', ok: 'كل شيء صحيح', fix: 'يحتاج تصحيحا', closed: 'مغلق', hours: 'أوقات العمل', price: 'الثمن (بالدرهم)', note: 'ما هو الخطأ، أو نصيحة', map: 'على خرائط Google', count: 'تمت مراجعة {n} من {all}', send: 'إرسال الأجوبة', copied: 'تم النسخ. الصق النص في رسالة.', none: 'راجع مكانا واحدا أولا.', now: 'في التطبيق' },
+ en: { title: 'Hidden Morocco: places to check', how: 'Choose your region. For each place you know, say whether everything is right. Skip the ones you do not know. At the end, send your answers.', name: 'Your first name', all: 'All regions', ok: 'All correct', fix: 'Needs fixing', closed: 'Closed', hours: 'Opening hours', price: 'Price (dirhams)', note: 'What is wrong, or a tip', map: 'See on Google Maps', count: '{n} of {all} checked', send: 'Send my answers', copied: 'Copied. Paste the text in a message.', none: 'Check a place first.', now: 'In the app' } };
 const $ = s => document.querySelector(s), el = (t, x, p = {}) => Object.assign(document.createElement(t), { textContent: x || '' }, p);
 let lang = 'fr', got = { who: '', a: {} };
 try { got = JSON.parse(localStorage.getItem('khfi-check')) || got; } catch {}
@@ -77,7 +77,7 @@ for (const b of document.querySelectorAll('.langs button')) b.onclick = () => { 
 $('#send').onclick = async () => {
   const done = Object.entries(got.a).filter(([, x]) => x.v || x.hours || x.price || x.note);
   if (!done.length) return void ($('#count').textContent = TEXT[lang].none);
-  const text = 'KHFI-CHECK ' + JSON.stringify({ who: got.who, day: new Date().toLocaleDateString('en-CA'), a: Object.fromEntries(done) });
+  const text = 'Hidden Morocco-CHECK ' + JSON.stringify({ who: got.who, day: new Date().toLocaleDateString('en-CA'), a: Object.fromEntries(done) });
   if (navigator.share) try { return await navigator.share({ text }); } catch (e) { if (e.name === 'AbortError') return; }
   try { await navigator.clipboard.writeText(text); } catch { const o = $('#out'); o.hidden = false; o.value = text; o.focus(); o.select(); }
   $('#count').textContent = TEXT[lang].copied;

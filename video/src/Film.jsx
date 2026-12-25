@@ -132,7 +132,8 @@ const Arch = ({ start, width }) => {
     <path d={ARCH} fill={C.teal} fillOpacity={fill} stroke={C.navy} strokeWidth="2" pathLength="1" strokeDasharray="1" strokeDashoffset={1 - line} /><path d={ARCH} fill="url(#band)" opacity={fill} />
     <path d={ARCH} fill={C.ivory} opacity={fill} transform="translate(100 150) scale(.8) translate(-100 -150)" />
     <g transform={`translate(100 102) rotate(${ramp(f, 12, 46, -90, 0)}) scale(${ramp(f, 12, 44, 0, 2.8)})`}><path d={STAR} fill="none" stroke={C.rust} strokeWidth=".55" /><circle r="2.1" fill={C.amber} /></g>
-    <text x="100" y={184 + ramp(f, 22, 44, 14, 0, out)} opacity={ramp(f, 22, 40, 0, 1, Easing.linear)} textAnchor="middle" fill={C.navy} style={{ font: `700 46px ${SERIF}`, letterSpacing: 3 }}>KHFI</text>
+    <text x="100" y={163 + ramp(f, 22, 44, 14, 0, out)} opacity={ramp(f, 22, 40, 0, 1, Easing.linear)} textAnchor="middle" fill={C.navy} style={{ font: `700 31px ${SERIF}`, letterSpacing: .5 }}>Hidden</text>
+    <text x="100" y={193 + ramp(f, 22, 44, 14, 0, out)} opacity={ramp(f, 22, 40, 0, 1, Easing.linear)} textAnchor="middle" fill={C.navy} style={{ font: `700 31px ${SERIF}`, letterSpacing: .5 }}>Morocco</text>
     <path d="M66 206h26M108 206h26M100 200l6 6-6 6-6-6z" fill="none" stroke={C.navy} opacity={ramp(f, 30, 46, 0, 1, Easing.linear)} />
   </svg>;
 };
@@ -247,12 +248,12 @@ export const Film = ({ lang = 'en' }) => {
 
 /* ---------- Pictures for the Google Play page ---------- */
 export const SHOTS = [ // clip, filmed frame (negative: counted from the end), title, colours, objects at the left and right
-  ['journey', 312, 'Discover the *secret side* of Morocco', '#10284A', '#2F77AE', ['palm', 430], ['camel', 330]],
+  ['journey', 212, 'Discover the *secret side* of Morocco', '#10284A', '#2F77AE', ['palm', 430], ['camel', 330]],
+  ['journey', 302, 'Choose a region, then *a city*', '#8A4A12', '#E09A4C', ['fig-djellaba', 420], ['palms', 430]],
   ['journey', 445, '76 *hidden gems*, marked in gold', '#6E1C13', '#CB4F38', ['lantern', 420], ['clay-tagine', 270]],
   ['journey', 500, 'Know it *before you go*', '#004B60', '#0E9DB6', ['blue-boat', 210], ['gull', 230]],
   ['plan', -1, 'A *trip plan* for every day', '#8A4A12', '#E09A4C', ['fig-amazigh', 420], ['teapot', 260]],
   ['search', -60, 'Search in *your own words*', '#10284A', '#2F77AE', ['surfboard', 440], ['flamingo', 330]],
-  ['near', 70, 'What you can *walk to*, near you', '#6E1C13', '#CB4F38', ['darbuka', 270], ['fig-djellaba', 420]],
   ['advice', 5, '*Travel advice* for Morocco', '#004B60', '#0E9DB6', ['fig-kaftan', 420], ['oranges', 170]],
   ['passport', 5, 'Your Morocco *passport*', '#8A4A12', '#E09A4C', ['fes-jar', 300], ['palms', 430]],
 ];

@@ -1,14 +1,14 @@
 ===== EN =====   pictures: folder en
 TITLE
-KHFI: Morocco Travel Guide
+Hidden Morocco: Travel Guide
 
 SHORT DESCRIPTION
 Hidden gems, offline map, things to do, hotels and trip plans for all Morocco.
 
 FULL DESCRIPTION
-Tired of scrolling social media for a beautiful, little-known place to visit? KHFI is a Morocco travel guide that puts them on one map.
+Tired of scrolling social media for a beautiful, little-known place to visit? Hidden Morocco is a Morocco travel guide that puts them on one map.
 
-Press a region, from the North to the Sahara, and see what to do there: medinas and souks, beaches, waterfalls, crafts, food, hammams, treks and hidden gems.
+Choose a region, then a city, and see what to do there: medinas and souks, beaches, waterfalls, crafts, food, hammams, treks and hidden gems.
 
 WHAT YOU GET
 - An offline map of Morocco in eight regions
@@ -16,7 +16,7 @@ WHAT YOU GET
 - 76 hidden gems marked in gold, and a new one each day
 - A trip plan for every day, made after seven short questions
 - Hotels and riads by distance to the main sights
-- Search in your own words, such as "quiet beach"
+- Search in a city, a region or all of Morocco, in your own words, such as "quiet beach"
 - Near me: what you can walk to
 - A Morocco passport with stamps and challenges
 - Travel advice on safety, money, health and customs
@@ -33,39 +33,39 @@ No account and no adverts. Your saved places and your location stay on your phon
 KNOW A GOOD PLACE?
 Suggest it in the app and send it to us. Our team checks each idea before it is added.
 
-KHFI is in English, French and Spanish. It is an independent guide, not an official or government app. Details can change, so check them before you go. Map data: OpenStreetMap contributors and Overture Maps Foundation.
+Hidden Morocco is in English, French and Spanish. It is an independent guide, not an official or government app. Details can change, so check them before you go. Map data: OpenStreetMap contributors and Overture Maps Foundation.
 
 ALT TEXT OF THE PICTURES
-feature.jpg: The KHFI arch in a desert landscape with people in Moroccan dress, palms and a camel
-phone-1.jpg: The map of Morocco in KHFI, with the coast lit up and a boat, a rider and an argan tree
-phone-2.jpg: Map of the Atlantic coast with hidden gems as gold stars
-phone-3.jpg: Page of the Oualidia lagoon with a photo of a green fishing boat
-phone-4.jpg: A trip plan with places and a hotel for each day
-phone-5.jpg: Search results for "quiet beach"
-phone-6.jpg: A list of places within a ten-minute walk in Marrakech
+feature.jpg: The Hidden Morocco arch in a desert landscape with people in Moroccan dress, palms and a camel
+phone-1.jpg: The map of Morocco in Hidden Morocco, with the coast lit up and a boat, a rider and an argan tree
+phone-2.jpg: The Coast region with its cities as stars, Oualidia chosen
+phone-3.jpg: Map of the Atlantic coast with hidden gems as gold stars
+phone-4.jpg: Page of the Oualidia lagoon with a photo of a green fishing boat
+phone-5.jpg: A trip plan with places and a hotel for each day
+phone-6.jpg: Search results for "quiet beach"
 phone-7.jpg: Travel advice with the emergency numbers
 phone-8.jpg: A Morocco passport with coloured regions and stamps
 
 
 ===== FR =====   pictures: folder fr
 TITLE
-KHFI : Guide de voyage Maroc
+Hidden Morocco : guide Maroc
 
 SHORT DESCRIPTION
 Lieux secrets, carte hors ligne, activités, hôtels et plans de voyage au Maroc.
 
 FULL DESCRIPTION
-Marre de scroller les réseaux pour trouver un bel endroit peu connu ? KHFI est un guide de voyage qui les réunit sur une seule carte du Maroc.
+Marre de scroller les réseaux pour trouver un bel endroit peu connu ? Hidden Morocco est un guide de voyage qui les réunit sur une seule carte du Maroc.
 
-Touchez une région, du Nord au Sahara, et voyez quoi y faire : médinas et souks, plages, cascades, artisanat, cuisine, hammams, randonnées et lieux secrets.
+Choisissez une région, puis une ville, et voyez quoi y faire : médinas et souks, plages, cascades, artisanat, cuisine, hammams, randonnées et lieux secrets.
 
-DANS KHFI
+DANS Hidden Morocco
 - Une carte du Maroc hors ligne, en huit régions
 - Plus de 1 200 lieux et hôtels, avec l'itinéraire dans votre appli de cartes
 - 76 lieux secrets marqués en doré, et un nouveau chaque jour
 - Un plan de voyage jour par jour, après sept questions courtes
 - Des hôtels et des riads selon la distance aux sites
-- Une recherche avec vos mots, comme « plage calme »
+- Une recherche par ville, par région ou dans tout le Maroc, avec vos mots, comme « plage calme »
 - Près de moi : ce qui se fait à pied
 - Un passeport du Maroc avec tampons et défis
 - Des conseils de voyage : sécurité, argent, santé, usages
@@ -82,39 +82,39 @@ Ni compte, ni publicité. Vos lieux gardés et votre position restent sur votre 
 VOUS CONNAISSEZ UN BON ENDROIT ?
 Proposez-le dans l'appli et envoyez-le-nous. Notre équipe vérifie chaque idée avant de l'ajouter.
 
-KHFI existe en français, en anglais et en espagnol. C'est un guide indépendant, pas une appli officielle ou gouvernementale. Les informations peuvent changer : vérifiez avant de partir. Données : contributeurs OpenStreetMap et Overture Maps Foundation.
+Hidden Morocco existe en français, en anglais et en espagnol. C'est un guide indépendant, pas une appli officielle ou gouvernementale. Les informations peuvent changer : vérifiez avant de partir. Données : contributeurs OpenStreetMap et Overture Maps Foundation.
 
 ALT TEXT OF THE PICTURES
-feature.jpg: L'arche KHFI dans un paysage de désert, avec des personnes en tenue marocaine, des palmiers et un dromadaire
-phone-1.jpg: La carte du Maroc dans KHFI, la côte illuminée, avec un bateau, un cavalier et un arganier
-phone-2.jpg: Carte de la côte atlantique avec les lieux secrets en étoiles dorées
-phone-3.jpg: Page de la lagune de Oualidia avec la photo d'une barque verte
-phone-4.jpg: Un plan de voyage avec des lieux et un hôtel pour chaque jour
-phone-5.jpg: Résultats de la recherche « plage calme »
-phone-6.jpg: Une liste de lieux à moins de dix minutes à pied à Marrakech
+feature.jpg: L'arche Hidden Morocco dans un paysage de désert, avec des personnes en tenue marocaine, des palmiers et un dromadaire
+phone-1.jpg: La carte du Maroc dans Hidden Morocco, la côte illuminée, avec un bateau, un cavalier et un arganier
+phone-2.jpg: La région Côte avec ses villes en étoiles, Oualidia choisie
+phone-3.jpg: Carte de la côte atlantique avec les lieux secrets en étoiles dorées
+phone-4.jpg: Page de la lagune de Oualidia avec la photo d'une barque verte
+phone-5.jpg: Un plan de voyage avec des lieux et un hôtel pour chaque jour
+phone-6.jpg: Résultats de la recherche « plage calme »
 phone-7.jpg: Des conseils de voyage avec les numéros d'urgence
 phone-8.jpg: Un passeport du Maroc avec des régions colorées et des tampons
 
 
 ===== ES =====   pictures: folder es
 TITLE
-KHFI: Guía de Marruecos
+Hidden Morocco: guía Marruecos
 
 SHORT DESCRIPTION
 Joyas ocultas, mapa sin conexión, qué hacer, hoteles y planes en Marruecos.
 
 FULL DESCRIPTION
-¿Te cansa buscar en redes un lugar bonito y poco conocido? KHFI es una guía de viaje que los reúne en un solo mapa de Marruecos.
+¿Te cansa buscar en redes un lugar bonito y poco conocido? Hidden Morocco es una guía de viaje que los reúne en un solo mapa de Marruecos.
 
-Toca una región, del Norte al Sáhara, y mira qué hacer: medinas y zocos, playas, cascadas, artesanía, comida, hammams, rutas y joyas ocultas.
+Elige una región, luego una ciudad, y mira qué hacer: medinas y zocos, playas, cascadas, artesanía, comida, hammams, rutas y joyas ocultas.
 
-EN KHFI
+EN Hidden Morocco
 - Un mapa de Marruecos sin conexión, en ocho regiones
 - Más de 1.200 lugares y hoteles, con la ruta en tu app de mapas
 - 76 joyas ocultas marcadas en dorado, y una nueva cada día
 - Un plan de viaje para cada día, tras siete preguntas cortas
 - Hoteles y riads según la distancia a los sitios principales
-- Búsqueda con tus palabras, como «playa tranquila»
+- Búsqueda por ciudad, por región o en todo Marruecos, con tus palabras, como «playa tranquila»
 - Cerca: lo que hay a pie
 - Un pasaporte de Marruecos con sellos y retos
 - Consejos de viaje: seguridad, dinero, salud y costumbres
@@ -131,16 +131,16 @@ Sin cuenta ni anuncios. Tus lugares guardados y tu ubicación se quedan en tu te
 ¿CONOCES UN BUEN LUGAR?
 Proponlo en la app y envíanoslo. Nuestro equipo comprueba cada idea antes de añadirla.
 
-KHFI está en español, inglés y francés. Es una guía independiente, no una app oficial ni del gobierno. Los datos pueden cambiar: compruébalos antes de ir. Datos: colaboradores de OpenStreetMap y Overture Maps Foundation.
+Hidden Morocco está en español, inglés y francés. Es una guía independiente, no una app oficial ni del gobierno. Los datos pueden cambiar: compruébalos antes de ir. Datos: colaboradores de OpenStreetMap y Overture Maps Foundation.
 
 ALT TEXT OF THE PICTURES
-feature.jpg: El arco de KHFI en un paisaje de desierto, con personas vestidas al estilo marroquí, palmeras y un dromedario
-phone-1.jpg: El mapa de Marruecos en KHFI, con la costa iluminada, un barco, un jinete y un argán
-phone-2.jpg: Mapa de la costa atlántica con las joyas ocultas como estrellas doradas
-phone-3.jpg: Página de la laguna de Oualidia con la foto de una barca verde
-phone-4.jpg: Un plan de viaje con lugares y un hotel para cada día
-phone-5.jpg: Resultados de la búsqueda «playa tranquila»
-phone-6.jpg: Una lista de lugares a menos de diez minutos a pie en Marrakech
+feature.jpg: El arco de Hidden Morocco en un paisaje de desierto, con personas vestidas al estilo marroquí, palmeras y un dromedario
+phone-1.jpg: El mapa de Marruecos en Hidden Morocco, con la costa iluminada, un barco, un jinete y un argán
+phone-2.jpg: La región Costa con sus ciudades como estrellas, Oualidia elegida
+phone-3.jpg: Mapa de la costa atlántica con las joyas ocultas como estrellas doradas
+phone-4.jpg: Página de la laguna de Oualidia con la foto de una barca verde
+phone-5.jpg: Un plan de viaje con lugares y un hotel para cada día
+phone-6.jpg: Resultados de la búsqueda «playa tranquila»
 phone-7.jpg: Consejos de viaje con los números de emergencia
 phone-8.jpg: Un pasaporte de Marruecos con regiones de colores y sellos
 

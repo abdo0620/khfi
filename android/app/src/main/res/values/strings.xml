@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name" translatable="false">KHFI</string>
+    <string name="app_name" translatable="false">Hidden Morocco</string>
     <string name="saved">The picture is in your gallery.</string>
     <string name="no_app">No app on this phone can open this.</string>
     <string name="close">Close</string>

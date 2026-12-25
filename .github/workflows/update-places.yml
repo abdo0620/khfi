@@ -1,4 +1,4 @@
-# Once a month: the newest open map data, on a branch of its own. An issue asks the team to look before it goes into KHFI.
+# Once a month: the newest open map data, on a branch of its own. An issue asks the team to look before it goes into Hidden Morocco.
 name: New map data
 on:
   schedule:

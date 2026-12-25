@@ -74,10 +74,27 @@
     }, () => { r.loaded = null; return false; });
   }
 
+  /* ---------- Cities: each has its own colour, photo, landscape and objects, like a region ---------- */
+  const turnHue = (hex, by) => { // the same colour a little further round the colour wheel
+    const [r, g, b] = [1, 3, 5].map(i => parseInt(hex.slice(i, i + 2), 16) / 255), top = Math.max(r, g, b), d = top - Math.min(r, g, b), l = top - d / 2, s = d ? d / (1 - Math.abs(2 * l - 1)) : 0;
+    const h = (d ? top === r ? (g - b) / d + 6 : top === g ? (b - r) / d + 2 : (r - g) / d + 4 : 0) * 60 + by, a = s * Math.min(l, 1 - l);
+    return '#' + [0, 8, 4].map(n => { const k = (n + (h + 360) / 30) % 12; return Math.round(255 * (l - a * Math.max(-1, Math.min(k - 3, 9 - k, 1)))).toString(16).padStart(2, '0'); }).join('');
+  };
+  const TALL = {};
+  for (const r of REGIONS) for (const t of r.things.split('|')) { const [name, , , tall] = t.split(' '); TALL[name] ??= tall; }
+  const SPOTS = { sky: [.17, .12], back: [.13, .87, .55], mid: [.63, .19, .42, .86], front: [.32, .73, .52] };
+  for (const r of REGIONS) r.cities = window.KHFI_CITIES[r.id].map((c, n) => {
+    const like = REGIONS.find(x => x.id === (c.scene || r.id)), hue = [0, 16, -14, 26, -24, 8, -8][n], [fly, ...rows] = c.things.split('/').map(x => x.split(' '));
+    const put = (names, row) => names.map((name, i) => `${name} ${(row !== 'front' && n % 2 ? 1 - SPOTS[row][i] : SPOTS[row][i]).toFixed(2)} ${row} ${TALL[name] || 110}`);
+    return { id: `${r.id}-${n}`, en: c.name, name: T(c.name), town: c.town, at: c.at, region: r, seed: n, hue, scene: like.id, color: turnHue(like.color, hue), deep: turnHue(like.deep, hue),
+      src: c.photo && `assets/places/${c.photo}.jpg`, things: [`${fly[0]} .17 sky 120`, `${fly[1]} .12 air 78`, ...put(rows[0], 'back'), ...put(rows[1], 'mid'), ...put(rows[2], 'front')].join('|') };
+  });
+  const ALL = [...REGIONS, ...REGIONS.flatMap(r => r.cities)];
+
   /* ---------- Cutouts ----------
      things: name, where it stands from left (0) to right (1), its row, its height on a phone. Rows from far to near:
      sky and air fly, back (trees and buildings), mid (people), front (small things), edge (busts cut off by the screen's edge). */
-  for (const r of REGIONS) r.things = r.things.split('|').map(t => { const [name, at, row, tall] = t.split(' '); return { name, at: +at, row, tall: +tall }; });
+  for (const r of ALL) r.things = r.things.split('|').map(t => { const [name, at, row, tall] = t.split(' '); return { name, at: +at, row, tall: +tall }; });
   const DEPTH = { sky: 0, air: 0, back: 1, mid: 2, front: 4, edge: 3 };
   function cutouts(r) {
     r.pngs ??= r.things.map((t, spot) => {
@@ -86,6 +103,7 @@
       img.alt = '';
       img.decoding = 'sync'; // painted together with its movement, never a moment later
       img.side = t.at < .5 ? -1 : 1;
+      if (r.region) img.rest = () => { if (current === r || img.classList.contains('on')) return; img.shade?.remove(); img.remove(); r.pngs = r.pngs?.filter(x => x !== img); if (!r.pngs?.length) r.pngs = null; }; // a city's objects leave the page again
       img.spot = spot; img.row = t.row;
       img.style.zIndex = DEPTH[t.row];
       if (t.row !== 'sky' && t.row !== 'air' && t.row !== 'edge') { // a shadow where it touches the ground
@@ -110,7 +128,7 @@
 
   // Stands every object on its row. One that would reach a region's name gets smaller, from its feet up.
   function arrange(r) {
-    const { W, H, u, rows, x: across, sky } = floor;
+    const { W, H, u, rows, x: across, sky } = floor, clear = [...(r.region ? [] : names), ...plan(r.region || r).taken];
     r.boxes = r.things.map(t => {
       const fly = t.row === 'sky' || t.row === 'air', ratio = ASPECT[t.name];
       let b;
@@ -119,7 +137,7 @@
         const spot = fly ? sky[t.row] : { x: across(t.at), y: rows[t.row] };
         const x = Math.max(m, Math.min(W - m - w, spot.x - w / 2)), y = fly ? Math.max(12, spot.y - h / 2) : spot.y - h;
         b = { x, y, w, h };
-        if (names.every(n => x + w + m < n.x || x - m > n.x + n.w || y + h + (fly ? 12 : 3) < n.y || y - lift > n.y + n.h)) break;
+        if (clear.every(n => x + w + m < n.x || x - m > n.x + n.w || y + h + (fly ? 12 : 3) < n.y || y - lift > n.y + n.h)) break;
       }
       return b;
     });
@@ -168,13 +186,13 @@
     img.classList.add('going'); // the slow swings go on, so nothing jumps
     const out = img.animate([{ transform: from }, { transform: away(img.side) }], { duration: 380, fill: 'forwards', easing: 'cubic-bezier(.5,0,.85,.6)' });
     img.moves = [...all, out];
-    out.finished.then(() => { img.classList.remove('going'); img.moves.forEach(a => a.cancel()); img.moves = []; }, () => {});
+    out.finished.then(() => { img.classList.remove('going'); img.moves.forEach(a => a.cancel()); img.moves = []; img.rest?.(); }, () => {});
   }
 
   // All of a region's objects pop in together and stay until another region is chosen.
   async function parade(r) {
     const turn = ++paraded;
-    for (const x of REGIONS) if (x !== r) x.pngs?.forEach(flyOut);
+    for (const x of ALL) if (x !== r) x.pngs?.forEach(flyOut);
     if (!r) return;
     const pngs = cutouts(r);
     // Unpack the pictures before they move, not while they do. A slow phone waits a quarter of a second at most.
@@ -197,31 +215,151 @@
 
   /* ---------- State ---------- */
   let hovered = null, selected = null, current = null;
+  let step = null, city = null; // the region whose cities are on the screen, and the city chosen there
   const ambient = $('.ambient'), themeColor = $('meta[name=theme-color]');
 
   function select(r) {
-    const seen = current === r && performance.now() - since > LAND;
+    const seen = current === r && performance.now() - since > ZOOM;
     selected = r;
     for (const x of REGIONS) x.el.setAttribute('aria-pressed', x === r);
     show();
     setTimeout(() => { if (selected === r) KhfiCity.load(r.id).then(() => KhfiCity.hills(r.id)).catch(() => {}); }, 1100); // after the objects have landed
     // Let the objects land first; if they already have, go straight in.
     clearTimeout(going);
-    going = setTimeout(visit, seen ? 0 : Math.max(0, LAND - (performance.now() - since)), r);
+    going = setTimeout(near, seen ? 0 : Math.max(0, ZOOM - (performance.now() - since)), r);
   }
 
+  /* ---------- The cities of a region: its shape grows out of the map ---------- */
+  const land = $('#land'), spots = $('#cities'), whole = $('#whole'), heading = $('h1');
+  const ZOOM = 1500; // how long a region's objects get before its cities show
+  const pen = document.createElement('canvas').getContext('2d');
+  const said = () => { heading.textContent = T(step ? 'Choose a city' : 'Select your destination'); $('#home').setAttribute('aria-label', T(step ? 'Back to the map of Morocco' : 'Back to the start page')); if (step) whole.textContent = T('All of the {place}', { place: step.name }); };
+  // Where the region's shape and its cities stand on this screen, and which spots the objects must leave free.
+  function plan(r) {
+    if (r.plan) return r.plan;
+    const { W, H, tall, box: b0 } = floor, b = r.box ??= r.el.querySelector('.base').getBBox();
+    const side = tall ? 30 : 60, top = tall ? 64 : 70, room = tall ? { x: side, y: top, w: W - 2 * side, h: H * .5 - top } : { x: W * .26, y: top, w: W * .48, h: H - top - 40 };
+    const z = Math.min(room.w / b.width, room.h / b.height), x = room.x + (room.w - b.width * z) / 2, y = room.y + (room.h - b.height * z) / 2;
+    pen.font = '600 16px "El Messiri",system-ui,sans-serif';
+    for (const c of r.cities) { const [cx, cy] = px(c.at); c.x = x + (cx - b.x) * z; c.y = y + (cy - b.y) * z; }
+    // Neighbours too close for a finger move apart a little.
+    for (let turn = 0; turn < 60; turn++) for (const c of r.cities) for (const o of r.cities) {
+      const dx = o.x - c.x, dy = o.y - c.y, d = Math.hypot(dx, dy) || 1, push = (54 - d) / 2;
+      if (o === c || push <= 0) continue;
+      c.x -= dx / d * push; c.y -= dy / d * push; o.x += dx / d * push; o.y += dy / d * push;
+      for (const q of [c, o]) { q.x = Math.max(24, Math.min(W - 24, q.x)); q.y = Math.max(top + 10, q.y); }
+    }
+    const taken = r.cities.map(c => ({ x: c.x - 19, y: c.y - 19, w: 38, h: 38 }));
+    const free = q => q.x > 4 && q.x + q.w < W - 4 && q.y > top - 6 && taken.every(t => q.x + q.w < t.x || q.x > t.x + t.w || q.y + q.h < t.y || q.y > t.y + t.h);
+    for (const c of r.cities) {
+      const w = pen.measureText(c.name).width + 8, q = { below: { x: c.x - w / 2, y: c.y + 20 }, right: { x: c.x + 20, y: c.y - 11 }, left: { x: c.x - 20 - w, y: c.y - 11 }, above: { x: c.x - w / 2, y: c.y - 42 } };
+      const covers = k => { const a = q[k]; return taken.reduce((s, t) => s + Math.max(0, Math.min(a.x + w, t.x + t.w) - Math.max(a.x, t.x)) * Math.max(0, Math.min(a.y + 22, t.y + t.h) - Math.max(a.y, t.y)), 0) + (a.x < 4 || a.x + w > W - 4 || a.y < top - 6 ? 9999 : 0); };
+      c.side = Object.keys(q).find(k => free(Object.assign(q[k], { w, h: 22 }))) || Object.keys(q).sort((m, n) => covers(m) - covers(n))[0];
+      taken.push(q[c.side]);
+    }
+    return r.plan = { x, y, z, w: b.width * z, h: b.height * z, taken, small: `translate(${b0.x + b.x * b0.s - x}px,${b0.y + b.y * b0.s - y}px) scale(${b0.s / z})`, large: `translate(${x - b0.x - b.x * z}px,${y - b0.y - b.y * z}px) scale(${z / b0.s})` };
+  }
+  function place(r) {
+    const p = plan(r), b = r.box;
+    land.setAttribute('viewBox', `${b.x} ${b.y} ${b.width} ${b.height}`);
+    Object.assign(land.style, { left: p.x + 'px', top: p.y + 'px', width: p.w + 'px', height: p.h + 'px' });
+    for (const c of r.cities) if (c.pin) { c.pin.style.left = c.x + 'px'; c.pin.style.top = c.y + 'px'; c.pin.dataset.side = c.side; }
+  }
+  function build(r) {
+    land.replaceChildren();
+    const d = M.regions[r.id];
+    for (const c of ['base', 'own']) el('path', { d, class: c }, land);
+    el('path', { d }, el('clipPath', { id: 'clip-land' }, land));
+    el('g', { class: 'views', 'clip-path': 'url(#clip-land)' }, land);
+    for (const c of ['tiles', 'edge']) el('path', { d, class: c }, land);
+    spots.replaceChildren(...r.cities.map((c, n) => {
+      const b = c.pin = document.createElement('button'), name = document.createElement('span');
+      b.type = 'button';
+      b.style.setProperty('--wait', 420 + n * 60 + 'ms');
+      b.innerHTML = '<svg viewBox="-13 -13 26 26" aria-hidden="true"><use href="#k-star"/><circle r="3.4"/></svg>';
+      name.textContent = c.name;
+      b.append(name);
+      b.setAttribute('aria-pressed', c === city);
+      b.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = c; show(); } });
+      b.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovered = null; show(); } });
+      b.addEventListener('click', () => choose(c));
+      return b;
+    }));
+    place(r);
+  }
+  // The photo of what is chosen, inside the region's shape. The old one stays until the new one covers it.
+  function picture(c) {
+    const views = land.querySelector('.views'), src = c.src || PHOTO((c.region || c).id), old = [...views.children];
+    if (old.at(-1)?.getAttribute('href') === src) return;
+    const img = new Image();
+    img.src = src;
+    img.decode().then(() => {
+      if (step !== (c.region || c) || current !== c) return;
+      const b = step.box, i = el('image', { href: src, x: b.x, y: b.y, width: b.width, height: b.height, preserveAspectRatio: 'xMidYMid slice' }, views);
+      i.animate([{ opacity: 0 }, { opacity: 1 }], { duration: calm.matches ? 0 : 450, easing: 'ease-in-out' }).finished.then(() => old.forEach(o => o.remove()), () => {});
+    }, () => {}); // no photo: the colour and pattern stay
+  }
+  const grow = (node, frames, opacity) => {
+    if (calm.matches) return;
+    node.getAnimations().forEach(a => a.cancel());
+    const o = { duration: 760, easing: 'cubic-bezier(.45,.05,.2,1)', fill: 'backwards' };
+    node.animate(frames.map(transform => ({ transform })), o);
+    node.animate(opacity, { ...o, easing: 'linear' });
+  };
+  function near(r, quick) {
+    if (selected !== r || step || KhfiCity.isOpen()) return;
+    hovered = null;
+    step = r; city = null;
+    build(r);
+    show();
+    picture(r);
+    stage.classList.add('near');
+    whole.hidden = false;
+    said();
+    if (!quick) {
+      const p = plan(r);
+      grow(land, [p.small, 'none'], [{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 1 }]);
+      grow(map, ['none', p.large], [{ opacity: 1, visibility: 'visible' }, { opacity: 0, offset: .55 }, { opacity: 0, visibility: 'visible' }]);
+    }
+    since = performance.now();
+    try { if (history.state?.region !== r.id) history.pushState({ map: true, region: r.id }, ''); } catch { /* sandboxed: the arrow still works */ }
+    spots.firstElementChild.focus({ preventScroll: true, focusVisible: false });
+  }
+  function far() {
+    if (!step || KhfiCity.isOpen()) return;
+    clearTimeout(going);
+    const r = step, p = plan(r);
+    step = city = hovered = null;
+    stage.classList.remove('near');
+    whole.hidden = true;
+    said();
+    grow(land, ['none', p.small], [{ opacity: 1, visibility: 'visible' }, { opacity: 1, offset: .6 }, { opacity: 0, visibility: 'visible' }]);
+    grow(map, [p.large, 'none'], [{ opacity: 0 }, { opacity: 1, offset: .5 }, { opacity: 1 }]);
+    show();
+    r.el.focus({ preventScroll: true, focusVisible: false });
+  }
+  function choose(c) { // c: a city, or null for the whole region
+    const seen = c ? current === c && performance.now() - since > LAND : true;
+    city = c;
+    for (const x of step.cities) x.pin.setAttribute('aria-pressed', x === c);
+    show();
+    clearTimeout(going);
+    going = setTimeout(visit, seen ? 0 : Math.max(0, LAND - (performance.now() - since)), step, c);
+  }
+  whole.addEventListener('click', () => { hovered = null; choose(null); });
+
   /* ---------- Into the city and back ---------- */
-  const LAND = 1900; // how long a region's objects get before its city opens
+  const LAND = 1900; // how long a city's objects get before its map opens
   let since = 0, going = 0;
-  async function visit(r) {
+  async function visit(r, c = null) {
     try { await KhfiCity.load(r.id); } catch { return; } // no street map: stay here, still selected
     await Promise.race([KhfiCity.hills(r.id), new Promise(ok => setTimeout(ok, 500))]);
-    if (selected !== r || KhfiCity.isOpen()) return;
+    if (selected !== r || step !== r || city !== c || KhfiCity.isOpen()) return;
     hovered = null;
     show();
-    const spot = r.label.getBoundingClientRect(), o = screen.getBoundingClientRect();
+    const spot = (c ? c.pin : land).getBoundingClientRect(), o = screen.getBoundingClientRect();
     screen.style.transformOrigin = `${spot.x + spot.width / 2 - o.x}px ${spot.y + spot.height / 2 - o.y}px`;
-    KhfiCity.open(r.id, r.deep);
+    KhfiCity.open(r.id, (c || r).deep, c?.town);
     try { history.pushState({ city: r.id }, ''); } catch { /* sandboxed: the arrow still works */ }
     since = performance.now();
     setTimeout(() => { if (KhfiCity.isOpen()) parade(null); }, 420); // they fade out with the map, then rest
@@ -230,12 +368,12 @@
   }
   function leave() {
     if (!KhfiCity.isOpen()) return;
-    const r = selected;
+    const r = city || selected;
     KhfiCity.close();
     screen.inert = false;
     since = performance.now();
     parade(r);
-    r?.el.focus({ preventScroll: true, focusVisible: false });
+    (city?.pin || spots.firstElementChild)?.focus({ preventScroll: true, focusVisible: false });
   }
   // The search may lead to a place in another region.
   KhfiCity.go = async (id, name, at) => {
@@ -243,8 +381,12 @@
     if (selected !== r) {
       try { await KhfiCity.load(id); } catch { return; }
       if (!KhfiCity.isOpen()) return;
-      selected = r;
+      selected = step = r; city = null;
+      build(r);
       show();
+      picture(r);
+      said();
+      for (const x of REGIONS) x.el.setAttribute('aria-pressed', x === r);
       parade(null);
       KhfiCity.open(r.id, r.deep);
       try { history.replaceState({ city: r.id }, ''); } catch { /* sandboxed */ }
@@ -264,18 +406,21 @@
     const own = stepping;
     clearTimeout(stepping); stepping = 0;
     if (KhfiCity.isOpen()) leave();
+    else if (step) { if (!history.state?.region) far(); }
+    else if (history.state?.region && selected) near(selected);
     else if (own) { if (open && !history.state?.map) history.pushState({ map: true }, ''); } // Start was pressed again meanwhile
     else if (history.state?.map) enter();
     else home();
   });
-  addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!KhfiCity.isOpen()) { if (open) goHome(); } else if (!KhfiCity.shut()) back(); });
+  addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!KhfiCity.isOpen()) { if (open) up(); } else if (!KhfiCity.shut()) back(); });
 
+  const view1 = r => window.KhfiScene(r.scene || r.id, innerWidth, innerHeight, r.id, r.seed, c => r.hue ? turnHue(c, r.hue) : c);
   function show() {
-    const r = hovered || selected;
+    const r = hovered || city || selected;
     if (r === current) return;
     current = r;
     since = performance.now();
-    for (const x of REGIONS) for (const n of [x.el, x.label]) n.classList.toggle('active', x === r);
+    for (const x of REGIONS) for (const n of [x.el, x.label]) n.classList.toggle('active', x === (r?.region || r));
     parade(r);
     document.body.classList.toggle('lit', !!r);
     map.classList.toggle('lit', !!r);
@@ -290,12 +435,14 @@
     }
     const now = document.createElement('i');
     now.style.background = r.deep;
-    now.innerHTML = window.KhfiScene(r.id, innerWidth, innerHeight);
+    now.innerHTML = view1(r);
     ambient.append(now);
     themeColor.content = r.deep;
     now.animate([{ opacity: 0 }, { opacity: 1 }], { duration: calm.matches ? 0 : 450, easing: 'ease-in-out' }).finished.then(() => olds.forEach(o => o.remove()), () => {});
     stage.style.setProperty('--accent', r.color);
 
+    if (step) picture(r);
+    if (r.region) return;
     photo(r);
     r.loaded.then(ok => {
       if (current !== r) return;
@@ -316,14 +463,16 @@
 
     // Phone: the scene fills the width below the map. Wide screens: it stands to the left and right of the map.
     const u = tall ? Math.min(w / 390, h / 750) : Math.min(h / 560, w / 1000), low = x + mw * .06, high = x + mw * .56;
-    floor = { W: w, H: h, u,
+    floor = { W: w, H: h, u, tall, box: { x, y, s },
       rows: tall ? { back: h - 172 * u, mid: h - 78 * u, front: h - 14, edge: h + 8 } : { back: h - 128 * u, mid: h - 56 * u, front: h - 12, edge: h + 8 },
       x: f => tall ? f * w : f < .31 ? 14 + (f - .05) / .24 * (low - 60) : high + (f - .31) / .69 * (w - high),
       sky: tall ? { sky: { x: w * .2, y: y + .1 * mh }, air: { x: w * .13, y: y + .53 * mh } } : { sky: { x: x * .45, y: h * .2 }, air: { x: x + mw + (w - x - mw) * .5, y: h * .16 } } };
     const o = stage.getBoundingClientRect(), q = w / o.width; // q undoes the entrance zoom
     names = REGIONS.map(r => r.label.getBoundingClientRect()).map(n => ({ x: (n.x - o.x) * q, y: (n.y - o.y) * q, w: n.width * q, h: n.height * q }));
-    for (const r of REGIONS) { r.boxes = null; size(r); }
-    if (current) $('.ambient i:last-of-type').innerHTML = window.KhfiScene(current.id, innerWidth, innerHeight);
+    for (const r of REGIONS) r.plan = null;
+    for (const r of ALL) { r.boxes = null; size(r); }
+    if (step) place(step);
+    if (current) $('.ambient i:last-of-type').innerHTML = view1(current);
   }
   const resize = new ResizeObserver(layout);
   resize.observe(stage);
@@ -354,7 +503,8 @@
   function home() {
     if (!open || KhfiCity.isOpen()) return;
     clearTimeout(going);
-    selected = hovered = null;
+    if (step) { stage.classList.remove('near'); whole.hidden = true; step = null; said(); }
+    city = selected = hovered = null;
     for (const x of REGIONS) x.el.setAttribute('aria-pressed', false);
     show();
     screen.style.transformOrigin = '';
@@ -366,7 +516,10 @@
     home(); // at once: the browser's own step back only follows
     if (history.state?.map) stepBack();
   }
-  $('#home').addEventListener('click', e => { e.stopPropagation(); goHome(); });
+  // One level up: from the cities to the map of Morocco, from there to the start page.
+  const up = () => { if (!step) goHome(); else { const own = history.state?.region; far(); if (own) stepBack(); } };
+  $('#home').addEventListener('click', e => { e.stopPropagation(); up(); });
+  said();
   // Fetch the regions' pictures one region at a time, in quiet moments, so nothing waits for them later and no movement stutters.
   const quiet = () => new Promise(ok => (window.requestIdleCallback || (f => setTimeout(f, 60)))(() => ok(), { timeout: 1500 }));
   setTimeout(async () => {
@@ -383,6 +536,8 @@
   words();
   addEventListener('khfi-lang', () => {
     words();
+    said();
+    for (const r of REGIONS) for (const c of r.cities) { c.name = T(c.en); if (c.pin) c.pin.lastChild.textContent = c.name; }
     for (const r of REGIONS) { r.name = T(r.en); r.label.textContent = r.name; r.el.setAttribute('aria-label', r.name); }
     dispatchEvent(new Event('resize')); // the names have new widths
   });

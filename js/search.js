@@ -59,12 +59,12 @@ window.KhfiSearch = (() => {
     docs = []; towns = new Map(); seen = new Map();
     for (const r of REGIONS) {
       const d = window.KHFI_PLACES[r];
-      for (const [name, t] of Object.entries(d.towns)) towns.set(plain(name), { name, at: Array.isArray(t) ? t : t.at });
+      for (const [name, t] of Object.entries(d.towns)) towns.set(plain(name), { name, said: name, at: Array.isArray(t) ? t : t.at });
       for (const p of d.places) {
         const names = split(p.name), body = split(`${p.activity} ${p.history || ''}`).filter(w => !STOP.has(w));
         const english = [...new Set([...names.filter(w => !STOP.has(w)).flatMap(w => W.other.get(w) || (W.at.has(w) && w.length > 3 ? [w] : [])), ...body.flatMap(means), ...KIND[p.kind].split(' ')].map(id))];
         for (const w of english) seen.set(w, (seen.get(w) || 0) + 1);
-        docs.push({ p, region: r, names, english: new Set(english) });
+        docs.push({ p, region: r, names, english: new Set(english), told: /^(fun|food|hammam)$/.test(p.kind) ? new Set([...body.flatMap(means), ...KIND[p.kind].split(' ')].map(id)) : null });
       }
     }
     // Take out what all places have in common, so that differences count.
@@ -73,7 +73,8 @@ window.KhfiSearch = (() => {
     for (const d of docs) d.v = unit(d.v.map((x, i) => x - mean[i]));
   }, e => { ready = null; throw e; });
 
-  function find(text, most = 40) {
+  // inside: only places it accepts, unless the question itself names a town.
+  function find(text, most = 40, inside = null) {
     let words = split(text), where = null;
     // A town in the question narrows the search to its surroundings; the longest name that fits wins.
     for (let n = Math.min(4, words.length); n && !where; n--) for (let i = 0; i + n <= words.length && !where; i++) {
@@ -88,8 +89,8 @@ window.KhfiSearch = (() => {
     const out = [];
     for (const d of docs) {
       let s = 0, name = 0, word = 0;
-      for (const w of ask) if (d.names.some(n => n === w || w.length > 3 && (n.startsWith(w) || close(w, n)))) name++;
-      for (const w of english) if (d.english.has(w)) word += Math.min(1, weight(w) / 40);
+      for (const w of ask) if (d.names.some(n => n === w || w.length > 3 && (n.startsWith(w) || close(w, n)))) name += d.told && means(w).length && !means(w).some(e => d.told.has(id(e))) ? .3 : 1; // "Beach" in the name of a golf club does not make it a beach
+      for (const w of english) if (d.english.has(w)) word += Math.min(1, weight(w) / 40) * (!d.told || d.told.has(w) ? 1 : .3);
       if (ask.length) {
         const sense = english.length ? dot(q, d.v) : 0;
         s = sense + 1.1 * name / ask.length + (english.length ? 1.1 * word / Math.sqrt(english.length) : 0);
@@ -108,7 +109,9 @@ window.KhfiSearch = (() => {
     }
     out.sort((a, b) => b.s - a.s);
     const least = out.length ? Math.min(out[0].s * .42, .62) : 0;
-    return out.filter(o => o.s >= least).slice(0, most);
+    const hits = out.filter(o => o.s >= least && (!inside || where || inside(o))).slice(0, most); // as good as the best in all of Morocco, so a town without a beach says so
+    hits.where = where?.said;
+    return hits;
   }
   return { load, find };
 })();
