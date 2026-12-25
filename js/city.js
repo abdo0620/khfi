@@ -360,17 +360,62 @@ window.KhfiCity = (() => {
   };
 
   const month = d => new Date(d.slice(0, 7) + '-15T12:00').toLocaleDateString(window.KhfiLang.lang, { month: 'long', year: 'numeric' });
+  // All the photos of a place in one strip to swipe. Each keeps its author's name; the next one loads just before it is needed.
+  function gallery(p, face, text) {
+    let all = [[p.photo, p.by], ...(p.more || [])], at = 0;
+    const reel = el('div', 'reel'), dots = el('div', 'dots'), by = el('small', 'by'), arrows = [];
+    const write = () => {
+      by.textContent = all[at]?.[1] ? T('Photo: {by}', { by: all[at][1] }) : '';
+      dots.replaceChildren(...(all.length > 1 ? all.map((_, i) => el('i', i === at ? 'on' : '')) : []));
+      reel.setAttribute('aria-label', T('Photo {n} of {m}', { n: at + 1, m: all.length }));
+      arrows.forEach((b, i) => { b.hidden = i ? at >= all.length - 1 : !at; });
+    };
+    const load = () => [...reel.children].forEach((img, i) => { if (Math.abs(i - at) < 2 && !img.src) img.src = `assets/places/${img.dataset.slug}.jpg`; });
+    for (const one of all) {
+      const img = new Image();
+      img.dataset.slug = one[0];
+      img.alt = p.name;
+      img.decoding = 'async';
+      img.onload = () => img.classList.add('in');
+      img.onerror = () => { img.remove(); all = all.filter(q => q !== one); at = Math.min(at, Math.max(0, all.length - 1)); write(); load(); if (!all.length) { by.remove(); reel.remove(); } }; // the pattern and icon stay
+      reel.append(img);
+    }
+    const go = d => reel.scrollTo({ left: (at + d) * reel.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+    reel.addEventListener('scroll', () => {
+      const i = Math.round(reel.scrollLeft / (reel.clientWidth || 1));
+      if (i !== at && all[i]) { at = i; write(); load(); }
+    }, { passive: true });
+    face.append(reel, dots);
+    if (all.length > 1) {
+      reel.tabIndex = 0;
+      reel.setAttribute('role', 'group');
+      for (const [d, name, path] of [[-1, 'Previous photo', 'M4-8L-4 0 4 8'], [1, 'Next photo', 'M-4-8L4 0-4 8']]) {
+        const b = el('button', d < 0 ? 'turn back' : 'turn');
+        b.type = 'button';
+        b.setAttribute('aria-label', T(name));
+        b.innerHTML = `<svg viewBox="-12 -12 24 24" aria-hidden="true"><path d="${path}"/></svg>`;
+        b.addEventListener('click', () => go(d));
+        arrows.push(b); face.append(b);
+      }
+    }
+    write(); load();
+    text.credit = by;
+  }
+  // For little-known places: one video we checked, opened on YouTube.
+  function film([id, title, author]) {
+    const a = el('a', 'film'), words = el('span');
+    a.href = `https://www.youtube.com/watch?v=${id}`; a.target = '_blank'; a.rel = 'noopener noreferrer';
+    a.innerHTML = '<svg viewBox="-20 -20 40 40" aria-hidden="true"><path d="M0-19l5.6 5.6h7.8v7.8L19 0l-5.6 5.6v7.8H5.6L0 19l-5.6-5.6h-7.8V5.6L-19 0l5.6-5.6v-7.8h7.8z"/><path class="play" d="M-4.5-7.5L8 0-4.5 7.5z"/></svg>';
+    const name = el('span', 'name'); name.textContent = title; name.dir = 'auto';
+    const from = el('small'); from.textContent = T('By {author}. Opens YouTube.', { author });
+    words.append(el('b', '', 'Watch a video'), name, from);
+    a.append(words);
+    return a;
+  }
   function show(p, near = 0) {
     const body = [], face = el('div', 'face'), text = el('div', 'text');
     face.append(icon(p.kind));
-    if (p.photo) {
-      const img = new Image();
-      img.alt = p.name;
-      img.onload = () => img.classList.add('in');
-      img.onerror = () => { img.remove(); text.querySelector('.by')?.remove(); }; // the pattern and icon stay
-      img.src = `assets/places/${p.photo}.jpg`;
-      face.append(img);
-    }
+    if (p.photo) gallery(p, face, text);
     const stay = p.kind === 'stay';
     const part = (title, ...what) => { const s = el('section'); s.append(el('h4', '', title), ...what.map(w => typeof w === 'string' ? el('p', '', w) : w)); text.append(s); };
     if (p.kind === 'gem') face.classList.add('gem');
@@ -380,6 +425,7 @@ window.KhfiCity = (() => {
     if (!stay && !p.idea) text.append(window.KhfiPeople.check(p, now.id));
     if (p.warn) { part('Warning', p.warn); text.lastChild.classList.add('warn'); }
     if (!stay) part('What to do', p.activity);
+    if (p.video) text.append(film(p.video));
     if (p.hours) {
       const { open, price, from, date } = p.hours, s = el('small', '', T('Seen in {date}. Ask before you go.', { date: month(date) }) + ' '), a = el('a', '', 'Source');
       if (from) { a.href = from; a.target = '_blank'; a.rel = 'noopener noreferrer'; s.append(a); }
@@ -419,11 +465,11 @@ window.KhfiCity = (() => {
     link('Directions', `https://www.google.com/maps/dir/?api=1&destination=${p.at[1]},${p.at[0]}`);
     // Travellers' own videos and pictures of the place, one tap away.
     const look = encodeURIComponent(`${p.name}${p.town && !p.name.includes(p.town) ? ' ' + p.town : ''} Morocco`);
-    link('Videos', `https://www.youtube.com/results?search_query=${look}`);
+    link(p.video ? 'More videos' : 'Videos', `https://www.youtube.com/results?search_query=${look}`);
     link('Photos', `https://www.google.com/search?udm=2&q=${look}`);
-    if (p.seen) link(/youtube/.test(p.seen) ? 'Seen on YouTube' : 'Read about it', p.seen);
+    if (p.seen && !(p.video && /youtube/.test(p.seen))) link(/youtube/.test(p.seen) ? 'Seen on YouTube' : 'Read about it', p.seen);
     text.append(links, window.KhfiMe.report(p, now.id, now.updated));
-    if (p.photo && p.by) text.append(el('small', 'by', T('Photo: {by}', { by: p.by })));
+    if (text.credit) text.append(text.credit);
     if (!p.top && !p.idea) text.append(el('small', '', T('From open map data, {date}. Check details before you go.', { date: now.updated })));
     body.push(face, text);
     lift(p.name, body, p);

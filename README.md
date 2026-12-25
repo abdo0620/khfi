@@ -16,6 +16,8 @@ Static app, no build step. Serve the folder and open it:
 - `js/places/<region>.js`: everything to do in each region, with phone, email, website and Facebook page where known, written by `tools/update_places.py`; do not edit by hand
 - `data/highlights.json`: the main sights and hidden gems, written by hand (what to do, history, photo, `seen`: a video or page that shows it); `data/hidden.txt`: names to leave out
 - `data/photos.json`: photos for other places (`region/name`)
+- `data/more_photos.json`: extra photos to swipe on a place that already has one (`region/name`: list of `[file name, "Author, licence"]`); credit each in `CREDITS.md`
+- `data/videos.json`: one YouTube video for a little-known place (`region/name`: `[video id, title, channel]`). Watch it first: it must show that place
 - `assets/places/<name>.jpg`: photos of places
 - `assets/relief/<region>.webp`: hill shading (`tools/build_regions.py`)
 - `js/regions/<region>.js`: region maps (`tools/build_regions.py`); `js/towns/<n>.js`: street maps of 111 towns, loaded on zooming in (`tools/build_towns.py`)

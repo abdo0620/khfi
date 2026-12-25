@@ -265,7 +265,7 @@ def build(release):
         add((g.x, g.y), item)
 
     photos = json.loads(f.read_text()) if (f := ROOT / 'data/photos.json').exists() else {}
-    hours, checked = (json.loads((ROOT / f'data/{f}.json').read_text()) for f in ('hours', 'checked'))
+    hours, checked, more, videos = (json.loads((ROOT / f'data/{f}.json').read_text()) for f in ('hours', 'checked', 'more_photos', 'videos'))
     closed = set((ROOT / 'data/closed.txt').read_text().splitlines())   # marked closed by local helpers
     top = [h for reg in REGIONS.values() for h in reg['highlights']]
     mine = {k: [h for h in top if region(*h['at']) == k] for k in REGIONS}   # by position, whatever list it was written in
@@ -302,6 +302,8 @@ def build(release):
             key = f"{k}/{p['name']}"
             if key in hours: p['hours'] = hours[key]
             if key in checked: p['checked'] = checked[key]
+            if key in more and p.get('photo'): p['more'] = more[key]   # extra photos to swipe
+            if key in videos: p['video'] = videos[key]   # a video about a little-known place
         first, keep = ([p for p in l if f"{k}/{p['name']}" not in closed] for l in (first, keep))
         used = {p.get('town') for p in first + keep}
         centres = {n: [round(x, 5), round(y, 5)] for v in towns.values() for n, x, y, _ in v if n in used and region(x, y) == k}

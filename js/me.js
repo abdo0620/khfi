@@ -165,9 +165,7 @@ window.KhfiMe = (() => {
   }
   const route = days => days.map(d => T(d.town)).filter((t, i, all) => t !== all[i - 1]);
   function languages() {
-    const { NAMES, lang, choose } = window.KhfiLang, box = el('div', 'options small');
-    for (const [k, name] of Object.entries(NAMES)) { const b = button(name, '', () => k !== lang && choose(k)); b.lang = k; b.setAttribute('aria-pressed', k === lang); box.append(b); }
-    return box;
+    return window.KhfiLang.pick(el('div', 'options small'));
   }
   // What is kept, the way to delete it, and the small print.
   function yours() {

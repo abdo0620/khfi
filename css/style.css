@@ -157,7 +157,22 @@ body.lit h1{color:var(--ivory)}
 .face svg{position:relative;width:84px;height:84px;padding:12px;border-radius:50%;background:var(--deep);fill:none;stroke:var(--ivory);stroke-width:1.1;stroke-linecap:round;stroke-linejoin:round}
 .face.gem{background:#C96A12}
 .face.gem svg{background:#C96A12}
-.face img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .5s ease}
+.face img{flex:0 0 100%;width:100%;height:100%;object-fit:cover;opacity:0;scroll-snap-align:start;scroll-snap-stop:always;transition:opacity .5s ease}
+.reel{position:absolute;inset:0;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;overscroll-behavior-x:contain;touch-action:pan-x pan-y;scrollbar-width:none}
+.reel::-webkit-scrollbar{display:none}
+.reel:focus-visible{outline:3px solid var(--amber)!important;outline-offset:-3px}
+.dots{position:absolute;left:0;right:0;bottom:10px;margin:auto;width:fit-content;display:flex;gap:8px;padding:6px 10px;border-radius:12px;background:rgb(13 36 62/.6);pointer-events:none}
+.dots:empty{display:none}
+.dots i{width:8px;height:8px;background:var(--ivory);opacity:.5;transform:rotate(45deg);transition:opacity .25s,transform .25s}
+.dots .on{opacity:1;background:#F6B25E;transform:rotate(45deg) scale(1.25)}
+.turn{display:none;position:absolute;top:calc(50% - 22px);right:10px;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:rgb(13 36 62/.7);cursor:pointer}
+.turn.back{right:auto;left:10px}
+.face .turn svg{width:44px;height:44px;padding:10px;background:none;stroke-width:2.4}
+@media (hover:hover) and (pointer:fine){.turn:not([hidden]){display:block}}
+#card .film{display:flex;align-items:center;gap:14px;margin:16px 0 4px;padding:12px 14px;border-radius:16px;background:var(--navy);color:var(--ivory);text-decoration:none}
+.film svg{flex:none;width:48px;height:48px;fill:var(--rust)}.film .play{fill:var(--ivory)}
+.film span{display:block;min-width:0;overflow-wrap:anywhere}.film b{font:700 19px/1.2 "Aref Ruqaa",Georgia,serif}.film .name{font-size:14.5px;line-height:1.35}
+#card .film:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
 .face img.in{opacity:1}
 .text{padding:16px 22px 22px}
 .kind{font-weight:600;font-size:14px;color:var(--deep)}
@@ -329,7 +344,7 @@ body.lit h1{color:var(--ivory)}
 .view::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--parchment) 50%,transparent 70%)}
 .menu{position:relative;overflow-x:clip;display:grid;grid-template-rows:1fr auto auto;justify-items:center;min-height:100%;text-align:center}
 .brand{align-self:center;padding:78px 20px 8px}
-.brand svg{display:block;margin:auto;width:min(56vw,28vh,250px);overflow:visible;filter:drop-shadow(0 10px 18px rgb(13 36 62/.18));transition:transform 1s var(--ease)}
+.brand svg{display:block;margin:auto;width:min(50vw,22vh,250px);overflow:visible;filter:drop-shadow(0 10px 18px rgb(13 36 62/.18));transition:transform 1s var(--ease)}
 .slogan{margin:clamp(8px,2vh,20px) auto 0;max-width:340px;font:700 clamp(23px,min(7vw,4vh),34px)/1.15 "Aref Ruqaa",Georgia,serif;text-wrap:balance;animation:rise .8s var(--ease) 1s both}
 .folk{--u:min(100vw/390,100vh/844);position:relative;width:min(100%,760px);height:calc(176*var(--u))}
 .folk img{position:absolute;bottom:0;transform-origin:50% 100%;translate:-50% 0;animation:stand .9s cubic-bezier(.2,1.14,.36,1) both,sway 2.6s cubic-bezier(.37,0,.63,1) infinite alternate}
@@ -339,6 +354,10 @@ body.lit h1{color:var(--ivory)}
 .go{width:100%;padding:12px 20px clamp(8px,2.4vh,26px);color:var(--ivory);animation:rise .8s var(--ease) 1.2s both}
 #start{width:min(100%,320px);min-height:clamp(50px,7.4vh,62px);border:2px solid var(--ivory);border-radius:20px;background:var(--navy);color:var(--ivory);font:600 23px/1 "El Messiri",system-ui,sans-serif;box-shadow:0 8px 20px rgb(13 10 8/.32);cursor:pointer;transition:background .2s,scale .2s}
 #start:hover{background:var(--teal)}#start:active{scale:.97}#start:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.tongues{display:flex;justify-content:center;gap:4px;margin-top:8px}
+.tongues button{min-height:44px;padding:4px 14px;border:0;border-radius:22px;background:none;color:var(--ivory);font:600 16px/1.2 "El Messiri",system-ui,sans-serif;cursor:pointer}
+.tongues [aria-pressed=true]{background:var(--ivory);color:var(--navy)}
+.tongues :focus-visible{outline:3px solid var(--amber)}
 .law{margin:8px 0 0;font:400 13.5px/1.3 system-ui,sans-serif}.law a{display:inline-block;padding:8px 6px;color:inherit}
 /* The message floats above the page like a notification, then folds into the small arch in the corner */
 .hello{position:absolute;z-index:2;top:12px;left:0;right:0;margin:auto;width:min(100% - 24px,420px);display:grid;grid-template-columns:36px 1fr 44px;align-items:center;column-gap:10px;padding:7px 6px 12px 14px;border-radius:22px;background:var(--ivory);box-shadow:0 1px 2px rgb(13 36 62/.14),0 14px 34px rgb(13 36 62/.26);transform-origin:50% 24px}
@@ -416,5 +435,6 @@ ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:40px
 ol.steps b{display:block;font:600 18px/1.2 "El Messiri",system-ui,sans-serif}
 .todo{display:grid;gap:2px;margin:8px 0}.todo label{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px}.todo input{width:22px;height:22px;accent-color:var(--deep)}
 #plan .idea button:disabled{opacity:.45;cursor:default}
-@media (max-height:830px) and (min-height:701px){.brand svg{width:min(50vw,23.5vh)}.slogan{margin-top:8px}.go{padding-bottom:8px}.law{margin-top:4px}.law a{padding-block:6px}}
-@media (max-height:700px) and (min-height:481px){.brand svg{width:20.5vh}.slogan{margin-top:6px}.go{padding-block:8px 6px}.hello ul{font-size:13.5px}.law{margin-top:3px;font-size:12.5px}.law a{padding:5px 5px}}
+@media (max-height:830px) and (min-height:701px){.brand svg{width:min(46vw,21.4vh)}.slogan{margin-top:8px}.go{padding-bottom:8px}.law{margin-top:4px}.law a{padding-block:6px}}
+@media (max-height:700px) and (min-height:481px){.brand svg{width:18.4vh}.slogan{margin-top:6px}.go{padding-block:8px 6px}.hello ul{font-size:13.5px}.law{margin-top:3px;font-size:12.5px}.law a{padding:5px 5px}}
+@media (max-height:600px) and (min-height:481px){.folk{--u:min(100vw/390,82vh/844)}.brand{padding-top:72px}.brand svg{width:16.6vh}.tongues{margin-top:4px}}

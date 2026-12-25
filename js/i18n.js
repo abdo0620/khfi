@@ -25,5 +25,18 @@ window.KhfiLang = (() => {
     history.replaceState(history.state, '', kept ? location.pathname + location.search : '#' + l);
     location.reload();
   }
-  return { NAMES, lang, t, number, apply, choose };
+  // The choice of language, on the start page and in My trip.
+  function pick(box) {
+    for (const [k, name] of Object.entries(NAMES)) {
+      const b = document.createElement('button');
+      b.type = 'button'; b.lang = k; b.textContent = name;
+      b.setAttribute('aria-pressed', k === lang);
+      b.addEventListener('click', () => k !== lang && choose(k));
+      box.append(b);
+    }
+    return box;
+  }
+  const start = document.querySelector('.tongues');
+  if (start) pick(start);
+  return { NAMES, pick, lang, t, number, apply, choose };
 })();
