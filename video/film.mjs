@@ -1,9 +1,10 @@
 // Films the real KHFI app for the video. The page's clock is stepped by hand, one video frame at a time, so every movement is smooth.
-// node film.mjs [clip ...]   needs the app at http://localhost:8123 and writes public/clips/<clip>/0000.jpg and public/clips/<clip>.json
+// node film.mjs [en|fr|es] [clip ...]   needs the app at http://localhost:8123 and writes public/clips/<language>/<clip>/0000.jpg and public/clips/<language>.json
 import { createRequire } from 'module';
 import fs from 'fs';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright');
 const FPS = 30, W = 390, H = 844;
+const args = process.argv.slice(2), LANG = ['en', 'fr', 'es'].includes(args[0]) ? args.shift() : 'en', BEACH = { en: 'quiet beach', fr: 'plage calme', es: 'playa tranquila' }[LANG];
 
 const clock = () => {
   let now = 1000, id = 1; const due = new Map(); let frames = [];
@@ -46,7 +47,7 @@ const CLIPS = {
     c.mark('gems'); await c.tap('#kinds [data-kind=gem]'); await c.roll(2);
     c.mark('place'); await c.tap('.pin[aria-label*=Oualidia]', null, 0); await c.roll(1.6); await c.scroll('#card', 430, 1.5); await c.roll(1.3);
   },
-  search: async c => { await city(c, 4); await c.roll(.5); await c.tap('#find'); await c.roll(.8); await c.type('#ask', 'quiet beach', .07); await c.roll(.9); await c.scroll('#search', 330, 1.4); await c.roll(.6); },
+  search: async c => { await city(c, 4); await c.roll(.5); await c.tap('#find'); await c.roll(.8); await c.type('#ask', BEACH, .77 / BEACH.length); await c.roll(.9); await c.scroll('#search', 330, 1.4); await c.roll(.6); },
   plan: async c => {
     await city(c, 3); await c.tap('#plan-open'); await c.skip(1); await c.roll(.5); await c.tap('#plan button', 'Plan my trip'); await c.roll(.7);
     await c.tap('#plan .options button', 'A couple'); await c.roll(.6);
@@ -62,12 +63,12 @@ const CLIPS = {
   ideas: async c => { await city(c, 3); await c.tap('#ideas-open'); await c.skip(.3); await c.roll(.8); await c.scroll('#plan', 420, 1.6); await c.roll(.6); },
 };
 
-const want = process.argv.slice(2).length ? process.argv.slice(2) : Object.keys(CLIPS);
+const want = args.length ? args : Object.keys(CLIPS), done = {};
 const browser = await chromium.launch();
 await Promise.all(want.map(async name => {
-  const dir = new URL(`public/clips/${name}/`, import.meta.url).pathname;
+  const dir = new URL(`public/clips/${LANG}/${name}/`, import.meta.url).pathname;
   fs.rmSync(dir, { recursive: true, force: true }); fs.mkdirSync(dir, { recursive: true });
-  const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, locale: 'en', serviceWorkers: 'block', permissions: ['geolocation'], geolocation: { longitude: -7.9889, latitude: 31.6258 } });
+  const context = await browser.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 2, hasTouch: true, isMobile: true, locale: LANG, serviceWorkers: 'block', permissions: ['geolocation'], geolocation: { longitude: -7.9889, latitude: 31.6258 } });
   const page = await context.newPage(), cdp = await context.newCDPSession(page);
   page.on('pageerror', e => console.log(name, 'ERR', e.message));
   await page.route('https://**', r => r.abort());
@@ -80,6 +81,7 @@ await Promise.all(want.map(async name => {
   const real = ms => new Promise(ok => setTimeout(ok, ms)), step = () => page.evaluate(dt => window.STEP(dt), 1000 / FPS);
   const shoot = async () => { const { data } = await cdp.send('Page.captureScreenshot', { format: 'jpeg', quality: 90 }); fs.writeFileSync(`${dir}${String(n++).padStart(4, '0')}.jpg`, Buffer.from(data, 'base64')); };
   const spot = (sel, text, i) => page.evaluate(([sel, text, i]) => {
+    if (text) text = window.KhfiLang.t(text);
     const seen = e => { const r = e.getBoundingClientRect(); return r.width && r.bottom > 0 && r.top < innerHeight; };
     const e = [...document.querySelectorAll(sel)].filter(e => !text || e.textContent.trim().startsWith(text)).filter(e => text || i != null || seen(e))[i || 0];
     if (!e) return null;
@@ -99,8 +101,10 @@ await Promise.all(want.map(async name => {
     mark: k => { marks[k] = n; },
   };
   try { await CLIPS[name](c); } catch (e) { console.log(name, 'STOPPED', e.message.slice(0, 200)); }
-  fs.writeFileSync(new URL(`public/clips/${name}.json`, import.meta.url), JSON.stringify({ frames: n, taps, marks }));
-  console.log(name, n, 'frames', JSON.stringify(marks));
+  done[name] = { frames: n, taps, marks };
+  console.log(LANG, name, n, 'frames', JSON.stringify(marks));
   await context.close();
 }));
 await browser.close();
+const list = new URL(`public/clips/${LANG}.json`, import.meta.url), old = fs.existsSync(list) ? JSON.parse(fs.readFileSync(list)) : {};
+fs.writeFileSync(list, JSON.stringify({ ...old, ...done }));

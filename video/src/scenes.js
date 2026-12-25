@@ -1,11 +1,7 @@
-import journey from '../public/clips/journey.json';
-import search from '../public/clips/search.json';
-import plan from '../public/clips/plan.json';
-import near from '../public/clips/near.json';
-import advice from '../public/clips/advice.json';
-import ideas from '../public/clips/ideas.json';
-import passport from '../public/clips/passport.json';
-export const CLIPS = { journey, search, plan, near, advice, ideas, passport };
+import en from '../public/clips/en.json';
+import fr from '../public/clips/fr.json';
+import es from '../public/clips/es.json';
+export const CLIPS = { en, fr, es };
 
 export const C = { parchment: '#F6E9DA', ivory: '#FBF6EE', navy: '#0D243E', teal: '#007A94', rust: '#A83728', amber: '#E07A22' };
 // Every length is a whole number of beats: 18 frames each. `side` is where the phone stands on a wide screen.

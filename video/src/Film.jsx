@@ -1,6 +1,7 @@
 import React from 'react';
 import { AbsoluteFill, Audio, Easing, Img, interpolate, interpolateColors, spring, staticFile, useCurrentFrame, useVideoConfig } from 'remotion';
 import { loadFont } from '@remotion/fonts';
+import { WORDS } from './words.js';
 import { C, CLIPS, COLOURS, SCENES, TOTAL } from './scenes.js';
 
 loadFont({ family: 'Aref Ruqaa', url: staticFile('fonts/aref-ruqaa-latin-700-normal.woff2'), weight: '700' });
@@ -12,6 +13,8 @@ const ramp = (f, a, b, x = 0, y = 1, easing = glide) => interpolate(f, [a, b], [
 const S = Object.fromEntries(SCENES.map(s => [s.id, s]));
 const STAR = 'M0-10L2.9-7.1 7.1-7.1 7.1-2.9 10 0 7.1 2.9 7.1 7.1 2.9 7.1 0 10-2.9 7.1-7.1 7.1-7.1 2.9-10 0-7.1-2.9-7.1-7.1-2.9-7.1Z';
 const ARCH = 'M14 274V132C4 118 3 98 12 80C28 48 74 42 100 6C126 42 172 48 188 80C197 98 196 118 186 132V274Z';
+export const Lang = React.createContext('en');
+const useT = () => { const lang = React.useContext(Lang); return s => WORDS[lang]?.[s] ?? s; };
 const useLook = () => { const { width, height } = useVideoConfig(); return { W: width, H: height, tall: height > width }; };
 
 /* ---------- Behind everything ---------- */
@@ -38,9 +41,9 @@ const Background = () => {
 
 /* ---------- Words: each one rises into its own line; *these* get a saffron line under them ---------- */
 const Words = ({ text, start, end, size, color, mark = C.amber, align = 'left' }) => {
-  const f = useCurrentFrame(), { fps } = useVideoConfig();
+  const f = useCurrentFrame(), { fps } = useVideoConfig(), t = useT();
   let strong = false;
-  const words = text.split(' ').map(w => { const on = strong || w.startsWith('*'); strong = on && !/\*[.,]?$/.test(w.slice(1)); return { w: w.replaceAll('*', ''), on }; });
+  const words = t(text).split(' ').map(w => { const on = strong || w.startsWith('*'); strong = on && !/\*[.,]?$/.test(w.slice(1)); return { w: w.replaceAll('*', ''), on }; });
   const groups = []; for (const w of words) { const g = groups.at(-1); if (g && g.on === w.on) g.list.push(w.w); else groups.push({ on: w.on, list: [w.w] }); }
   let n = 0;
   const line = ramp(f, start + 4 + words.length * 2.5, start + 26 + words.length * 2.5, 0, 1);
@@ -55,8 +58,8 @@ const Words = ({ text, start, end, size, color, mark = C.amber, align = 'left' }
   </div>;
 };
 const Text = ({ children, start, end, size, color, align = 'left' }) => {
-  const f = useCurrentFrame(), p = ramp(f, start, start + 22, 0, 1, out);
-  return <div style={{ font: `600 ${size}px/1.4 ${SANS}`, color, textAlign: align, textWrap: 'balance', opacity: p * ramp(f, end - 12, end - 2, 1, 0, Easing.linear), transform: `translateY(${(1 - p) * 26}px)` }}>{children}</div>;
+  const f = useCurrentFrame(), t = useT(), p = ramp(f, start, start + 22, 0, 1, out);
+  return <div style={{ font: `600 ${size}px/1.4 ${SANS}`, color, textAlign: align, textWrap: 'balance', opacity: p * ramp(f, end - 12, end - 2, 1, 0, Easing.linear), transform: `translateY(${(1 - p) * 26}px)` }}>{t(children)}</div>;
 };
 
 /* ---------- The phone ---------- */
@@ -67,9 +70,9 @@ const Shell = ({ h, children, style }) => {
   </div>;
 };
 const Shot = ({ clip, frame, up = 0 }) => {
-  const info = CLIPS[clip], n = Math.max(0, Math.min(info.frames - 1, Math.round(frame)));
+  const lang = React.useContext(Lang), info = CLIPS[lang][clip], n = Math.max(0, Math.min(info.frames - 1, Math.round(frame)));
   return <AbsoluteFill style={{ transform: `translateY(${up}%)` }}>
-    <Img src={staticFile(`clips/${clip}/${String(n).padStart(4, '0')}.jpg`)} style={{ width: '100%', height: '100%' }} />
+    <Img src={staticFile(`clips/${lang}/${clip}/${String(n).padStart(4, '0')}.jpg`)} style={{ width: '100%', height: '100%' }} />
     {info.taps.map(([at, x, y], i) => { // where the finger touched
       const t = frame - at + 7; if (t < 0 || t > 24 || !at) return null;
       const size = interpolate(t, [0, 7, 24], [90, 46, 130], hold), o = interpolate(t, [0, 5, 9, 24], [0, .8, .75, 0], hold);
@@ -166,7 +169,7 @@ const Hook = () => {
 
 /* ---------- Three phones ---------- */
 const Trio = () => {
-  const f = useCurrentFrame(), { W, H, tall } = useLook(), { fps } = useVideoConfig(), { at, len, title } = S.trio, end = at + len;
+  const f = useCurrentFrame(), { W, H, tall } = useLook(), { fps } = useVideoConfig(), { at, len, title } = S.trio, end = at + len, t = useT();
   if (f < at || f > end + 26) return null;
   const names = [['near', 'Near me', 'What you can walk to'], ['advice', 'Travel advice', 'Safety, money and customs'], ['ideas', 'Ideas', 'Suggest a place, our team checks it']];
   const h = tall ? 790 : 640, away = ramp(f, end - 12, end + 18, 0, 1, Easing.in(Easing.cubic));
@@ -180,7 +183,7 @@ const Trio = () => {
         <div style={{ transform: `scale(${k})` }}><Shell h={h}><Shot clip={clip} frame={Math.max(1, f - at - 14)} /></Shell></div>
         <div style={{ position: 'absolute', left: -230, width: 460, top: h * k / 2 - (tall ? 100 : 4), textAlign: 'center' }}>
           <div style={{ display: 'inline-block', padding: '16px 28px 14px', borderRadius: 26, background: C.navy, color: C.ivory, boxShadow: '0 12px 30px rgb(13 36 62/.35)', opacity: ramp(f, start, start + 10, 0, 1, Easing.linear), transform: `translateY(${ramp(f, start, start + 20, 40, 0, out)}px)` }}>
-            <div style={{ font: `700 36px/1.2 ${SERIF}` }}>{name}</div><div style={{ font: `600 23px/1.3 ${SANS}` }}>{text}</div>
+            <div style={{ font: `700 36px/1.2 ${SERIF}` }}>{t(name)}</div><div style={{ font: `600 23px/1.3 ${SANS}` }}>{t(text)}</div>
           </div>
         </div>
       </div>;
@@ -188,7 +191,7 @@ const Trio = () => {
   </AbsoluteFill>;
 };
 
-/* ---------- Six facts ---------- */
+/* ---------- Six facts. The wide film is also the one on the Google Play page, where "free" and "coming soon" do not belong ---------- */
 const FACTS = [
   ['Works without internet', 'The Android app keeps everything on your phone.', 'M-6-10H6V10H-6ZM-2 7H2M-3-4L3 2M3-4L-3 2', C.teal],
   ['No account, no adverts', 'Your places and your location stay with you.', 'M0-10L8-6V0C8 5 4 8 0 10-4 8-8 5-8 0V-6ZM-3.500 0L-1 2.500 4-3', C.navy],
@@ -198,17 +201,17 @@ const FACTS = [
   ['Coming later', 'An AI helper to plan with you.', STAR, C.teal],
 ];
 const Facts = () => {
-  const f = useCurrentFrame(), { tall } = useLook(), { fps } = useVideoConfig(), { at, len, title } = S.facts, end = at + len;
+  const f = useCurrentFrame(), { tall } = useLook(), { fps } = useVideoConfig(), { at, len, title } = S.facts, end = at + len, t = useT();
   if (f < at || f > end) return null;
   return <AbsoluteFill style={{ padding: tall ? '0 64px' : '0 130px', justifyContent: 'center', gap: tall ? 60 : 50 }}>
-    <Words text={title} start={at + 8} end={end} size={tall ? 92 : 92} color={C.navy} align="center" />
+    <Words text={tall ? title : 'Simple and *private*'} start={at + 8} end={end} size={92} color={C.navy} align="center" />
     <div style={{ display: 'grid', gridTemplateColumns: tall ? '1fr 1fr' : '1fr 1fr 1fr', gap: 28 }}>
-      {FACTS.map(([name, text, d, color], i) => {
+      {(tall ? FACTS : FACTS.map(x => x[0] === 'Free' ? ['A personal project', 'Made to share Morocco, not to earn money.', x[2], x[3]] : x)).map(([name, text, d, color], i) => {
         const p = spring({ frame: f - at - 18 - i * 5, fps, config: { damping: 22, mass: .8 } }), q = ramp(f, end - 16 + i, end - 4 + i, 0, 1, Easing.in(Easing.cubic));
         return <div key={name} style={{ padding: tall ? '34px 30px 32px' : '34px 36px', minHeight: tall ? 330 : 268, borderRadius: 34, background: C.ivory, boxShadow: '0 2px 4px rgb(13 36 62/.08), 0 20px 46px rgb(13 36 62/.13)', color: C.navy, opacity: Math.min(1, p * 1.6) * (1 - q), transform: `translateY(${(1 - p) * 130 - q * 60}px) scale(${.92 + .08 * p})` }}>
           <svg viewBox="-16 -16 32 32" width="84" style={{ marginBottom: 16 }}><path d={STAR} transform="scale(1.55)" fill={color} /><path d={d} transform="scale(.72)" fill="none" stroke={C.ivory} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1 - ramp(f, at + 32 + i * 5, at + 56 + i * 5)} /></svg>
-          <div style={{ font: `700 ${tall ? 40 : 42}px/1.15 ${SERIF}` }}>{name}</div>
-          <div style={{ font: `600 ${tall ? 28 : 27}px/1.35 ${SANS}`, marginTop: 8 }}>{text}</div>
+          <div style={{ font: `700 ${tall ? 40 : 42}px/1.15 ${SERIF}` }}>{t(name)}</div>
+          <div style={{ font: `600 ${tall ? 28 : 27}px/1.35 ${SANS}`, marginTop: 8 }}>{t(text)}</div>
         </div>;
       })}
     </div>
@@ -227,17 +230,45 @@ const End = () => {
     <div style={{ position: 'absolute', left: 60, right: 60, top: tall ? 190 : 50, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: tall ? 34 : 14 }}>
       <Arch start={at + 14} width={tall ? 340 : 196} />
       <Words text="Discover the *secret side* of Morocco" start={at + 44} end={TOTAL + 90} size={tall ? 86 : 68} color={C.navy} align="center" />
-      <Text start={at + 72} end={TOTAL + 90} size={tall ? 44 : 34} color={C.navy} align="center">Coming soon to Google Play</Text>
+      <Text start={at + 72} end={TOTAL + 90} size={tall ? 44 : 34} color={C.navy} align="center">{tall ? 'Coming soon to Google Play' : 'In English, French and Spanish'}</Text>
     </div>
     <div style={{ position: 'absolute', left: 50, right: 50, bottom: tall ? 60 : 16 }}><Text start={at + 72} end={TOTAL + 90} size={tall ? 22 : 18} color={C.ivory} align="center">Photo authors: github.com/abdo0620/khfi, file CREDITS.md. Map data: OpenStreetMap contributors, Overture Maps Foundation.</Text></div>
   </AbsoluteFill>;
 };
 
-export const Film = () => {
+export const Film = ({ lang = 'en' }) => {
   const f = useCurrentFrame();
-  return <AbsoluteFill style={{ background: C.parchment }}>
+  return <Lang.Provider value={lang}><AbsoluteFill style={{ background: C.parchment }}>
     <Background /><Titles /><Hook /><Logo /><Trio /><Facts /><End /><Phone />
     <Audio src={staticFile('music.wav')} volume={.9} />
     <AbsoluteFill style={{ background: C.parchment, opacity: ramp(f, 0, 8, 1, 0, Easing.linear) }} />
-  </AbsoluteFill>;
+  </AbsoluteFill></Lang.Provider>;
 };
+
+/* ---------- Pictures for the Google Play page ---------- */
+export const SHOTS = [ // clip, filmed frame (negative: counted from the end), title, colours, objects at the left and right
+  ['journey', 312, 'Discover the *secret side* of Morocco', '#10284A', '#2F77AE', ['palm', 430], ['camel', 330]],
+  ['journey', 445, '76 *hidden gems*, marked in gold', '#6E1C13', '#CB4F38', ['lantern', 420], ['clay-tagine', 270]],
+  ['journey', 500, 'Know it *before you go*', '#004B60', '#0E9DB6', ['blue-boat', 210], ['gull', 230]],
+  ['plan', -1, 'A *trip plan* for every day', '#8A4A12', '#E09A4C', ['fig-amazigh', 420], ['teapot', 260]],
+  ['search', -60, 'Search in *your own words*', '#10284A', '#2F77AE', ['surfboard', 440], ['flamingo', 330]],
+  ['near', 70, 'What you can *walk to*, near you', '#6E1C13', '#CB4F38', ['darbuka', 270], ['fig-djellaba', 420]],
+  ['advice', 5, '*Travel advice* for Morocco', '#004B60', '#0E9DB6', ['fig-kaftan', 420], ['oranges', 170]],
+  ['passport', 5, 'Your Morocco *passport*', '#8A4A12', '#E09A4C', ['fes-jar', 300], ['palms', 430]],
+];
+const Thing = ({ name, h, x, y, turn = 0, flip }) => <Img src={staticFile(`things/${name}.${name.startsWith('fig-') ? 'svg' : 'png'}`)} style={{ position: 'absolute', left: x, bottom: y, height: h, transform: `translateX(-50%) rotate(${turn}deg)${flip ? ' scaleX(-1)' : ''}`, filter: 'drop-shadow(0 14px 18px rgb(20 10 5/.35))' }} />;
+export const StoreShot = ({ lang = 'en', n = 0 }) => {
+  const { W, H } = useLook(), [clip, at, title, deep, glow, left, right] = SHOTS[n], frames = CLIPS[lang][clip].frames;
+  return <Lang.Provider value={lang}><AbsoluteFill style={{ background: `radial-gradient(circle at 20% 95%,${glow},transparent 62%),radial-gradient(circle at 88% 8%,${glow},transparent 46%),${deep}` }}>
+    <svg width="100%" height="100%" style={{ position: 'absolute', opacity: .13 }}><defs><pattern id="t" width="120" height="120" patternUnits="userSpaceOnUse"><path d={STAR} transform="translate(60 60) scale(6)" fill="none" stroke={C.ivory} strokeWidth=".3" /></pattern></defs><rect width="100%" height="100%" fill="url(#t)" /></svg>
+    <div style={{ position: 'absolute', left: 60, right: 60, top: 40, height: 290, display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Words text={title} start={-90} end={999} size={92} color={C.ivory} mark="#F2A03D" align="center" /></div>
+    <div style={{ position: 'absolute', left: W / 2, top: 360 + 750 }}><Shell h={1500}><Shot clip={clip} frame={at < 0 ? frames + at : at} /></Shell></div>
+    <Thing name={left[0]} h={left[1]} x={112} y={34} /><Thing name={right[0]} h={right[1]} x={W - 118} y={34} />
+  </AbsoluteFill></Lang.Provider>;
+};
+export const Feature = ({ lang = 'en' }) => <Lang.Provider value={lang}><AbsoluteFill style={{ background: C.parchment }}>
+  <AbsoluteFill style={{ WebkitMaskImage: 'linear-gradient(transparent 26%,#000 62%)' }}><Img src={staticFile('scene-wide.svg')} style={{ width: '100%', height: '100%', objectFit: 'cover', objectPosition: '50% 100%' }} /></AbsoluteFill>
+  <Thing name="palm" h={250} x={70} y={22} /><Thing name="fig-amazigh" h={176} x={168} y={20} /><Thing name="fig-djellaba" h={182} x={262} y={16} />
+  <Thing name="fig-kaftan" h={178} x={770} y={16} /><Thing name="camel" h={168} x={886} y={18} /><Thing name="palms" h={262} x={972} y={24} />
+  <div style={{ position: 'absolute', left: 60, right: 60, top: 18, display: 'flex', flexDirection: 'column', alignItems: 'center' }}><div style={{ order: 2, marginTop: 8 }}><Arch start={-90} width={196} /></div><Words text="Discover the *secret side* of Morocco" start={-90} end={999} size={50} color={C.navy} align="center" /></div>
+</AbsoluteFill></Lang.Provider>;

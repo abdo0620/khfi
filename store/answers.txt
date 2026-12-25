@@ -1,9 +1,11 @@
 WHAT TO ANSWER IN PLAY CONSOLE
 
 Create app
-  Name: KHFI: Discover Morocco    Default language: English    App, Free
+  Name: KHFI: Morocco Travel Guide    Default language: English    App, Free
 Store settings
   Category: Travel & Local
+  Tags: choose up to five that fit, all about travel guides, maps and sightseeing
+  Main store listing: put the texts and pictures of en/ first, then add French and Spanish as translations
 
 App content
   Privacy policy: https://abdo0620.github.io/khfi/privacy.html
