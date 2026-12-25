@@ -858,5 +858,8 @@ window.KHFI_TEXT = {
 "Thank you! Your idea is kept on this phone. Press “Send it to KHFI” so that our team can check it.": "Merci ! Votre idée est gardée sur ce téléphone. Appuyez sur « L’envoyer à KHFI » pour que notre équipe la vérifie.",
 "Public phone number of the place, if it has one": "Téléphone public du lieu, s’il en a un",
 "Your places, stamps and plan are kept only on this phone. Ideas you send are read by the KHFI team.": "Vos lieux, tampons et votre plan restent seulement sur ce téléphone. Les idées que vous envoyez sont lues par l’équipe KHFI.",
-"KHFI is a personal project, still in progress. Its goal is not money, but a better trip for you.": "KHFI est un projet personnel, encore en cours. Son but n’est pas l’argent, mais un meilleur voyage pour vous."
+"KHFI is still growing": "KHFI grandit encore",
+"A personal project, still in progress. It is not made to earn money.": "Un projet personnel, encore en cours. Il n’est pas fait pour gagner de l’argent.",
+"Donations are not open yet. Later they could help KHFI grow and make your experience better.": "Les dons ne sont pas encore ouverts. Plus tard, ils pourraient aider KHFI à grandir et améliorer votre expérience.",
+"Close the message": "Fermer le message"
 };

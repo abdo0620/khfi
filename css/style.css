@@ -16,13 +16,14 @@ body{margin:0;background:var(--parchment);color:var(--navy);font:16px/1.5 "El Me
 
 /* Background: the region's colour opens as a circle from the pressed spot, under a slowly turning zellige rosette */
 .ambient{position:fixed;inset:0;overflow:hidden}
+.ambient b{position:absolute;width:100vmax;height:100vmax;margin:-50vmax;border-radius:50%;opacity:0;z-index:1}
 .ambient i{position:absolute;inset:0;opacity:0;transition:opacity .5s ease;transform-origin:50% 62%}
 .ambient i svg{display:block;width:100%;height:100%}
 .ambient i.on{opacity:1}
 .ambient i svg{transform-origin:50% 62%;transition:translate .8s var(--ease),scale .8s var(--ease)}
 .away .ambient i svg{translate:0 -14vh;scale:1.12}
 @media (prefers-reduced-motion:reduce){.ambient i svg{transition:none}}
-.rosette{position:absolute;z-index:2;left:50%;top:50%;width:min(96vmin,64vmax);height:min(96vmin,64vmax);transform:translate(-50%,-50%) scale(.4);opacity:0;transition:opacity .6s ease,transform 1.5s var(--ease)}
+.rosette{position:absolute;z-index:2;left:50%;top:50%;width:min(96vmin,64vmax);height:min(96vmin,64vmax);transform:translate(-50%,-50%) scale(.8);opacity:0;transition:opacity .6s ease,transform 1.5s var(--ease)}
 .rosette svg{display:block;width:100%;height:100%;fill:none;stroke:var(--ivory)}
 .rosette:not(.back) svg{animation:turn 90s linear infinite paused;will-change:transform}
 .lit .rosette{opacity:.2;transform:translate(-50%,-50%)}
@@ -41,7 +42,7 @@ h1{margin:0;padding:clamp(14px,4.5vh,56px) 16px 0;text-align:center;transition:c
 .region path{stroke-linecap:round;vector-effect:non-scaling-stroke;stroke-linejoin:round}
 .region .hit{fill:none;stroke:transparent;stroke-width:14;pointer-events:stroke}
 .region .base{fill:var(--ivory)}
-.region .own,.region .tint{transition:opacity .6s ease}
+.region .own,.region .tint{transition:opacity .25s ease}
 .region .own{fill:var(--c)}
 .region .tint{fill:var(--accent);opacity:0}
 .region .tiles{fill:url(#zellige-light);pointer-events:none}
@@ -58,16 +59,18 @@ body.lit h1{color:var(--ivory)}
 #map.lit .label.sea{fill:var(--ivory)}
 
 /* Real photograph, clipped to the active region */
-.photo{opacity:0;transition:opacity .7s ease .15s;pointer-events:none}
+.photo{opacity:0;transition:opacity .35s ease;pointer-events:none}
 .photo.on{opacity:1}
-.photo image{transform-box:fill-box;transform-origin:50% 50%;animation:drift 14s ease-in-out infinite alternate paused}
-.photo.on image{animation-play-state:running}
+.photo image{transform-box:fill-box;transform-origin:50% 50%;transform:scale(1.02)}
+.photo.on image{animation:drift 7s ease-out 1.1s both}
 @keyframes drift{from{transform:scale(1.02)}to{transform:scale(1.2) translate(2%,-2%)}}
 .label.active{fill:var(--ivory)!important;stroke:var(--navy);stroke-opacity:.75;stroke-width:.28em;stroke-linejoin:round;paint-order:stroke}
 
 /* Cutouts, packed around the map. They pop in together and keep floating; motion lives in app.js */
 #things{position:absolute;inset:0;pointer-events:none;isolation:isolate}
-.thing{position:absolute;opacity:0;transform-origin:50% 100%;will-change:transform}
+/* Only the objects on show take up memory for smooth movement; the others are not drawn at all */
+.thing{position:absolute;visibility:hidden;transform-origin:50% 100%}
+.thing.on,.thing.going{visibility:visible;will-change:transform,translate,rotate}
 .thing.sky,.thing.air{transform-origin:50% 50%}
 .shade{position:absolute;opacity:0;border-radius:50%;background:radial-gradient(closest-side,rgb(20 8 4/.5),transparent);transition:opacity .25s}
 .shade.on{opacity:1;transition:opacity .5s .8s}
@@ -319,14 +322,29 @@ body.lit h1{color:var(--ivory)}
 #splash>div{margin:auto;padding:20px 22px;width:min(100%,430px);display:grid;justify-items:center;text-align:center}
 #splash>div>:not(svg){animation:rise .8s var(--ease) 1s both}
 .slogan{margin:14px 0 0;font:700 clamp(22px,6.4vw,28px)/1.2 "Aref Ruqaa",Georgia,serif}
-.early{margin:14px 0 18px;padding:12px 16px;border-radius:16px;background:var(--ivory);font:600 16px/1.35 "El Messiri",system-ui,sans-serif}
-.early p{margin:0}.early p+p{margin-top:4px}
+/* The message arrives like a notification: it slides in once the arch is drawn, then its lines appear one by one */
+.hello{display:grid;grid-template-columns:38px 1fr 44px;align-items:center;column-gap:10px;width:100%;margin-bottom:16px;padding:8px 6px 14px 14px;border-radius:22px;background:var(--ivory);box-shadow:0 1px 2px rgb(13 36 62/.12),0 12px 30px rgb(13 36 62/.14);text-align:left}
+#splash>div>.hello{animation:arrive .85s cubic-bezier(.2,1.12,.35,1) 1s both}
+#splash>div>.hello.gone{visibility:hidden;animation:leave .32s cubic-bezier(.4,0,1,1)}
+.hello h2{margin:0;font:700 20px/1.2 "Aref Ruqaa",Georgia,serif}
+#splash .hello>svg{width:30px;justify-self:center;fill:var(--teal);transform:none}.hello>svg path{fill:var(--ivory)}
+.hello button{display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer}
+.hello button:focus-visible{outline:3px solid var(--amber)}
+#splash .hello button svg{width:20px;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round;transform:none}
+.hello ul{grid-column:1/-1;margin:2px 8px 0 0;padding:0;list-style:none;font:600 15.5px/1.32 "El Messiri",system-ui,sans-serif}
+.hello li{position:relative;padding:3px 0 3px 20px;animation:rise .6s var(--ease) both}
+.hello li:nth-child(1){animation-delay:1.45s}.hello li:nth-child(2){animation-delay:1.57s}.hello li:nth-child(3){animation-delay:1.69s}.hello li:nth-child(4){animation-delay:1.81s}
+.hello li::before{content:"";position:absolute;left:2px;top:9px;width:10px;height:10px;background:var(--rust);clip-path:polygon(50% 0,64.6% 14.6%,85.4% 14.6%,85.4% 35.4%,100% 50%,85.4% 64.6%,85.4% 85.4%,64.6% 85.4%,50% 100%,35.4% 85.4%,14.6% 85.4%,14.6% 64.6%,0 50%,14.6% 35.4%,14.6% 14.6%,35.4% 14.6%)}
+.hello li:nth-child(2)::before{background:var(--teal)}.hello li:nth-child(3)::before{background:var(--amber)}.hello li:nth-child(4)::before{background:var(--navy)}
+@keyframes arrive{from{opacity:0;transform:translateY(-120%)}30%{opacity:1}to{opacity:1;transform:none}}
+@keyframes leave{from{visibility:visible;opacity:1;transform:none}to{visibility:visible;opacity:0;transform:translateY(-60%)}}
+#splash>div>.slogan{margin-bottom:16px}
 #start{min-width:min(100%,260px);min-height:58px;border:0;border-radius:18px;background:var(--navy);color:var(--ivory);font:600 21px/1 "El Messiri",system-ui,sans-serif;cursor:pointer;transition:background .2s}
 #start:hover{background:var(--teal)}#start:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
 .law{margin:12px 0 0;font:400 14px/1.4 system-ui,sans-serif}.law a{display:inline-block;padding:10px 7px;color:var(--navy)}
-#splash svg{width:min(48vw,27vh,230px);overflow:visible;transition:transform 1s var(--ease)}
+#splash>div>svg{width:min(42vw,22vh,210px);overflow:visible;transition:transform 1s var(--ease)}
 .ready #splash{opacity:0;visibility:hidden}
-.ready #splash svg{transform:scale(1.35)}
+.ready #splash>div>svg{transform:scale(1.35)}
 .draw{fill:var(--teal);stroke:var(--navy);stroke-width:2;stroke-dasharray:1;animation:draw 1.5s ease-out both,fill .8s ease .7s both}
 .band{fill:url(#zellige-small);animation:fill .8s ease .9s both}
 .draw.inner{fill:var(--ivory);stroke:var(--ivory);stroke-width:2;transform:scale(.8);transform-origin:100px 150px}
@@ -373,7 +391,7 @@ body.lit h1{color:var(--ivory)}
 .pic.quest .open>svg{fill:#F2A03D;stroke:none;width:58px;height:58px}
 #tabs button{min-width:0}#tabs span{max-width:100%;text-align:center}
 @media (max-width:374px){#tabs{gap:0}#tabs{width:calc(100% - 8px);padding-inline:2px}#tabs button{font-size:11.5px;padding-inline:0}}
-@media (max-height:480px){#splash>div{grid-template-columns:auto 1fr;width:min(100%,720px);gap:0 28px}#splash svg{width:auto;height:min(78vh,300px);grid-row:1/6}}
+@media (max-height:480px){#splash>div{grid-template-columns:auto 1fr;width:min(100%,800px);gap:0 28px;padding-block:8px}#splash>div>*{grid-column:2}#splash>div>svg{grid-column:1;grid-row:1/6;align-self:center;width:auto;height:min(70vh,270px)}.hello{margin-bottom:6px;padding-bottom:8px}.hello button{height:34px}.hello ul{font-size:13.5px;line-height:1.25}.hello li{padding-block:1px}.hello li::before{top:5px}.slogan{margin-top:0;font-size:21px}#splash>div>.slogan{margin-bottom:6px}#start{min-height:46px}.law{margin-top:2px;font-size:13px}.law a{padding:6px 5px}}
 .field.tick{grid-template-columns:28px 1fr;align-items:start;gap:10px}.field.tick input{width:24px;min-height:24px;height:24px;margin:0;accent-color:var(--deep)}.field.tick span{font:400 15px/1.4 system-ui,sans-serif}
 ol.steps{margin:12px 0;padding:0;list-style:none;counter-reset:s}
 ol.steps li{counter-increment:s;position:relative;margin:0 0 12px;padding:2px 0 2px 54px;min-height:44px}
@@ -381,5 +399,5 @@ ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:40px
 ol.steps b{display:block;font:600 18px/1.2 "El Messiri",system-ui,sans-serif}
 .todo{display:grid;gap:2px;margin:8px 0}.todo label{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px}.todo input{width:22px;height:22px;accent-color:var(--deep)}
 #plan .idea button:disabled{opacity:.45;cursor:default}
-@media (max-height:640px) and (min-height:481px){#splash svg{width:min(27vw,12.5vh)}#splash>div{padding-block:10px}.slogan{margin-top:8px;font-size:21px}.early{margin:8px 0 10px;padding:9px 12px;font-size:14.5px}#start{min-height:50px}.law{margin-top:6px;font-size:13px}.law a{padding:7px 5px}}
-@media (max-height:480px){#splash>div{padding-block:8px}.slogan{margin-top:0;font-size:21px}.early{margin:8px 0;padding:8px 14px;font-size:14.5px}#start{min-height:48px}.law{margin-top:4px;font-size:13px}.law a{padding:6px 5px}}
+@media (max-height:820px) and (min-height:481px){.hello h2{font-size:18px}#splash>div{padding-block:10px}#splash>div>svg{width:min(30vw,15vh)}.slogan{margin-top:6px;font-size:21px}#splash>div>.slogan{margin-bottom:10px}.hello{margin-bottom:10px;padding-bottom:9px}.hello ul{font-size:14px;line-height:1.25}.hello li{padding-block:2px}.hello li::before{top:6px}#start{min-height:50px}.law{margin-top:6px;font-size:13px}.law a{padding:7px 5px}}
+@media (max-height:600px) and (min-height:481px){#splash>div>svg{width:min(18vw,8vh)}#splash>div{padding-block:6px}.hello button{height:36px}.hello ul{font-size:13.5px}}

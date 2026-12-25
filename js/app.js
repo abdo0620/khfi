@@ -95,7 +95,6 @@
       img.onerror = () => { img.shade?.remove(); img.remove(); r.pngs = r.pngs.filter(x => x !== img); };
       img.src = `assets/things/${t.name}.${t.name.startsWith('fig-') ? 'svg' : 'png'}`;
       $('#things').append(img);
-      img.decode().catch(() => {});
       return img;
     });
     if (floor && !r.boxes) size(r);
@@ -133,55 +132,53 @@
       if (img.shade) Object.assign(img.shade.style, { width: b.w * 1.06 + 'px', height: Math.max(8, b.w * .13) + 'px', left: b.x - b.w * .03 + 'px', top: b.y + b.h - Math.max(8, b.w * .13) * .6 + 'px' });
     }
   }
-  const away = d => `translateX(${d * stage.clientWidth * .8}px) rotate(${d * 30}deg) scale(.8)`;
+  // Every movement below is one the phone's graphics chip can do alone (transform, translate, rotate), on curves without a
+  // stop in between, so it stays smooth while the page itself is busy.
+  const away = d => `translateX(${d * stage.clientWidth * .8}px) rotate(${d * 22}deg) scale(.85)`;
+  const SINE = 'cubic-bezier(.37,0,.63,1)'; // back and forth like a pendulum
+  let paraded = 0;
 
-  function flyIn(img) {
+  function flyIn(img, order) {
     if (img.classList.contains('on')) return;
-    const d = img.side;
+    const d = img.side, n = img.spot, e = n % 2 ? -1 : 1, flies = img.row === 'sky' || img.row === 'air';
+    img.classList.remove('going');
     img.classList.add('on');
     img.shade?.classList.add('on');
-    img.fly?.cancel();
-    img.style.opacity = 1;
+    img.moves?.forEach(a => a.cancel());
+    img.moves = [];
     if (calm.matches) return;
-    img.fly = img.animate([
-      { transform: away(d), easing: 'cubic-bezier(.16,.9,.3,1)' },
-      { transform: `translateX(${-d * 14}px) rotate(${-d * 4}deg) scale(1.05)`, offset: .62, easing: 'ease-in-out' },
-      { transform: 'none' },
-    ], { duration: 950, delay: 60 + img.spot * 65, fill: 'backwards' });
-    // Then it never stops: each object floats on its own loop, starting from rest.
-    const n = img.spot, e = n % 2 ? -1 : 1, flies = img.row === 'sky' || img.row === 'air';
-    img.fly.finished.then(() => {
-      img.fly = img.animate((flies ? [
-        { transform: 'none' },
-        { transform: `translate(${e * 7}px,-9px) rotate(${e * 4}deg)` },
-        { transform: `translate(${-e * 6}px,8px) rotate(${-e * 3}deg)` },
-        { transform: 'none' },
-      ] : [ // on the ground: a sway from the feet and a small hop
-        { transform: 'none' },
-        { transform: `rotate(${e * 1.8}deg) scale(1.015)` },
-        { transform: 'translateY(-6px)' },
-        { transform: `rotate(${-e * 1.8}deg) scale(.99)` },
-        { transform: 'none' },
-      ]).map(k => ({ ...k, easing: 'ease-in-out' })), { duration: 2800 + (n * 7 % 11) * 240, iterations: Infinity });
-    }, () => {});
+    // One swing in, a little too far and back.
+    img.moves.push(img.animate([{ transform: away(d) }, { transform: 'none' }], { duration: 900, delay: order * 45, fill: 'backwards', easing: 'cubic-bezier(.2,1.14,.36,1)' }));
+    // And two slow swings that never stop. Their lengths differ, so no two objects move alike.
+    const swing = (from, to, duration) => img.moves.push(img.animate([from, to], { duration, iterations: Infinity, direction: 'alternate', easing: SINE }));
+    const long = 1900 + (n * 7 % 11) * 130, turn = flies ? 3.5 : 1.7;
+    swing({ rotate: `${-e * turn}deg` }, { rotate: `${e * turn}deg` }, long);
+    if (flies) swing({ translate: `${e * 6}px 7px` }, { translate: `${-e * 6}px -8px` }, long * 1.27);
+    else swing({ translate: '0 0' }, { translate: '0 -5px' }, long * .73);
   }
 
   function flyOut(img) {
     if (!img.classList.contains('on')) return;
     img.classList.remove('on');
     img.shade?.classList.remove('on');
+    const all = img.moves || [];
+    if (calm.matches || !all.length) return;
     const from = getComputedStyle(img).transform;
-    img.fly?.cancel();
-    img.style.opacity = 0;
-    if (calm.matches) return;
-    img.fly = img.animate([{ transform: from, opacity: 1 }, { transform: away(img.side), opacity: 1 }],
-      { duration: 340, easing: 'cubic-bezier(.5,0,.9,.5)' });
+    img.classList.add('going'); // the slow swings go on, so nothing jumps
+    const out = img.animate([{ transform: from }, { transform: away(img.side) }], { duration: 380, fill: 'forwards', easing: 'cubic-bezier(.5,0,.85,.6)' });
+    img.moves = [...all, out];
+    out.finished.then(() => { img.classList.remove('going'); img.moves.forEach(a => a.cancel()); img.moves = []; }, () => {});
   }
 
   // All of a region's objects pop in together and stay until another region is chosen.
-  function parade(r) {
+  async function parade(r) {
+    const turn = ++paraded;
     for (const x of REGIONS) if (x !== r) x.pngs?.forEach(flyOut);
-    if (r) cutouts(r).forEach(flyIn);
+    if (!r) return;
+    const pngs = cutouts(r);
+    // Unpack the pictures before they move, not while they do. A slow phone waits a quarter of a second at most.
+    await Promise.race([Promise.allSettled(pngs.map(i => i.decode())), new Promise(ok => setTimeout(ok, 250))]);
+    if (turn === paraded) requestAnimationFrame(() => { if (turn === paraded) pngs.forEach(flyIn); });
   }
 
   /* ---------- Rosette: a 16-fold zellige star drawn from rings of star polygons ---------- */
@@ -199,14 +196,15 @@
 
   /* ---------- State ---------- */
   let hovered = null, selected = null, current = null, layer = 0;
-  const layers = document.querySelectorAll('.ambient i'), themeColor = $('meta[name=theme-color]');
+  let burst = null;
+  const disc = $('.ambient b'), layers = document.querySelectorAll('.ambient i'), themeColor = $('meta[name=theme-color]');
 
   function select(r) {
     const seen = current === r && performance.now() - since > LAND;
     selected = r;
     for (const x of REGIONS) x.el.setAttribute('aria-pressed', x === r);
     show();
-    KhfiCity.load(r.id).catch(() => {});
+    setTimeout(() => { if (selected === r) KhfiCity.load(r.id).catch(() => {}); }, 1100); // after the objects have landed
     // Let the objects land first; if they already have, go straight in.
     clearTimeout(going);
     going = setTimeout(visit, seen ? 0 : Math.max(0, LAND - (performance.now() - since)), r);
@@ -268,22 +266,24 @@
     stage.classList.toggle('lit', !!r);
     const old = layers[layer];
     if (!r) for (const x of REGIONS) x.photo?.classList.remove('on');
-    if (!r) { old.classList.remove('on'); themeColor.content = '#F6E9DA'; return; }
+    if (!r) { burst?.cancel(); old.classList.remove('on'); themeColor.content = '#F6E9DA'; return; }
 
     layer ^= 1;
     const now = layers[layer], spot = r.label.getBoundingClientRect();
     now.style.background = r.deep;
     if (now.scene !== r) { now.innerHTML = window.KhfiScene(r.id, innerWidth, innerHeight); now.scene = r; }
-    now.style.zIndex = 1; old.style.zIndex = 0; // rosettes sit above both
-    now.classList.add('on');
+    now.style.zIndex = 2; old.style.zIndex = 0; // the opening circle is between them, the rosettes above
     themeColor.content = r.deep;
-    const done = () => { if (layers[layer] === now) old.classList.remove('on'); };
-    if (calm.matches) done();
+    burst?.cancel();
+    if (calm.matches) { now.classList.add('on'); old.classList.remove('on'); }
     else {
-      const at = `at ${spot.x + spot.width / 2}px ${spot.y + spot.height / 2}px`;
-      now.style.transition = 'none';
-      now.animate([{ clipPath: `circle(0px ${at})` }, { clipPath: `circle(${Math.hypot(innerWidth, innerHeight)}px ${at})` }],
-        { duration: 900, easing: 'cubic-bezier(.3,.1,.2,1)' }).finished.then(() => { now.style.transition = ''; done(); }, () => {});
+      // The colour opens as a circle from the pressed spot, then the landscape appears in it.
+      now.classList.remove('on');
+      const x = spot.x + spot.width / 2, y = spot.y + spot.height / 2, full = 2.05 * Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) / Math.max(innerWidth, innerHeight);
+      Object.assign(disc.style, { left: x + 'px', top: y + 'px', background: r.deep });
+      burst = disc.animate([{ opacity: 1, transform: 'scale(0)' }, { opacity: 1, transform: `scale(${full})` }], { duration: 620, easing: 'cubic-bezier(.3,.1,.2,1)', fill: 'forwards' });
+      setTimeout(() => { if (current === r) now.classList.add('on'); }, 260);
+      setTimeout(() => { if (current === r) old.classList.remove('on'); }, 700);
     }
     stage.style.setProperty('--accent', r.color);
 
@@ -334,6 +334,7 @@
     REGIONS.forEach(r => { photo(r); cutouts(r); }); // warm the cache so hovers feel instant
   }
   for (const a of document.querySelectorAll('[data-law]')) a.hash = window.KhfiLang.lang;
+  $('.hello button').addEventListener('click', () => { $('.hello').classList.add('gone'); $('#start').focus({ focusVisible: false }); });
   $('#start').addEventListener('click', enter);
   $('#when').textContent = window.KhfiLang.t(new Date() < new Date(window.KHFI_CONTACT.final) ? 'This is an offline version. The final version comes next week.' : 'This is an offline version. The final version is coming soon.');
 }
