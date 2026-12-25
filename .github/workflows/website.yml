@@ -1,4 +1,4 @@
-# The website: the web version of Hidden Morocco, the privacy page for Google Play, and added.json, which the app reads.
+# The website: the web version of Kenz Morocco, the privacy page for Google Play, and added.json, which the app reads.
 name: Website
 on:
   push:

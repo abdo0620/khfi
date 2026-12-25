@@ -1,4 +1,4 @@
-// Films the real Hidden Morocco app for the video. The page's clock is stepped by hand, one video frame at a time, so every movement is smooth.
+// Films the real Kenz Morocco app for the video. The page's clock is stepped by hand, one video frame at a time, so every movement is smooth.
 // node film.mjs [en|fr|es] [clip ...]   needs the app at http://localhost:8123 and writes public/clips/<language>/<clip>/0000.jpg and public/clips/<language>.json
 import { createRequire } from 'module';
 import fs from 'fs';

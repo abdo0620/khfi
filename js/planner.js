@@ -1,6 +1,6 @@
 // Plan my trip and Travel advice, and the sheet that every page over the map shares (see js/me.js for the others).
 // The standard plan is made on the phone. The Premium plan asks Claude (claude.use('sample')), which only exists while
-// Hidden Morocco runs as a claude.ai artifact; elsewhere, point ask() at your own server.
+// Kenz Morocco runs as a claude.ai artifact; elsewhere, point ask() at your own server.
 window.KhfiPlan = (() => {
   const C = window.KhfiCity, { el, icon, km, KNOWN } = C, { t: T } = window.KhfiLang, $ = s => document.querySelector(s);
   const city = $('#city'), panel = $('#plan');
@@ -231,13 +231,13 @@ window.KhfiPlan = (() => {
       return soon;
     }
     const box = el('section', 'premium'), go = button('Create my AI journey', 'main', ai);
-    box.append(el('span', 'badge', 'Premium'), el('h4', '', 'A journey written for you by AI'), points(['A day-by-day plan with reasons, food ideas and safety tips for your kind of trip', 'Hotels searched online and compared by position, price and guest experience', 'Every place still opens on the map']), go, el('p', 'fine', 'Free while Hidden Morocco is a preview.'));
+    box.append(el('span', 'badge', 'Premium'), el('h4', '', 'A journey written for you by AI'), points(['A day-by-day plan with reasons, food ideas and safety tips for your kind of trip', 'Hotels searched online and compared by position, price and guest experience', 'Every place still opens on the map']), go, el('p', 'fine', 'Free while Kenz Morocco is a preview.'));
     ready().then(s => { if (!s) { go.disabled = true; go.textContent = 'AI is not available here'; } });
     return box;
   }
   const PEOPLE = { solo: 'one person travelling alone', woman: 'a woman travelling alone', couple: 'a couple', family: 'a family with children', friends: 'a group of friends' };
   const clip = (t, n) => typeof t === 'string' ? t.replace(/[\p{Extended_Pictographic}\u{1F1E6}-\u{1F1FF}\u200d\ufe0f]/gu, '').replace(/\s+/g, ' ').trim().slice(0, n) : '';
-  const trouble = e => e?.name === 'AbortError' ? null : ({ not_granted: 'You did not allow Hidden Morocco to ask Claude, so there is no AI journey. Your standard plan is still here.', rate_limited: 'You have reached your limit for AI requests. Try again later. Your standard plan is still here.' })[e?.code] || 'The AI could not finish the journey. Try again, or keep your standard plan.';
+  const trouble = e => e?.name === 'AbortError' ? null : ({ not_granted: 'You did not allow Kenz Morocco to ask Claude, so there is no AI journey. Your standard plan is still here.', rate_limited: 'You have reached your limit for AI requests. Try again later. Your standard plan is still here.' })[e?.code] || 'The AI could not finish the journey. Try again, or keep your standard plan.';
 
   async function ai() {
     asking?.abort();
@@ -254,7 +254,7 @@ window.KhfiPlan = (() => {
         all.set(p.id, p);
         lines.push([p.id, p.name, p.kind, p.town || '', p.at.map(n => n.toFixed(3)).join(','), p.activity].join('|'));
       }
-      const got = await ask.json(`You plan journeys in Morocco for the travel app Hidden Morocco. Write a journey for ${PEOPLE[you.who]}.
+      const got = await ask.json(`You plan journeys in Morocco for the travel app Kenz Morocco. Write a journey for ${PEOPLE[you.who]}.
 Style: ${you.style.map(k => STYLE[k][0]).join(', ')}. Length: exactly ${you.days} days. Month: ${MONTHS[you.month - 1]}. Stops a day: ${you.pace}. Room budget: ${you.budget} dirhams a night.
 Regions to choose from: ${you.where.map(k => `${REGION[k]} (${KNOWN[k]})`).join('; ')}. You may leave regions out if the days are too few; say so in the summary.
 

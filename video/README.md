@@ -1,4 +1,4 @@
-# Hidden Morocco video
+# Kenz Morocco video
 
 The film of the app, made with React ([Remotion](https://remotion.dev)). It shows the real app, filmed frame by frame.
 

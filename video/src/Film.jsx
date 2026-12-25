@@ -132,7 +132,7 @@ const Arch = ({ start, width }) => {
     <path d={ARCH} fill={C.teal} fillOpacity={fill} stroke={C.navy} strokeWidth="2" pathLength="1" strokeDasharray="1" strokeDashoffset={1 - line} /><path d={ARCH} fill="url(#band)" opacity={fill} />
     <path d={ARCH} fill={C.ivory} opacity={fill} transform="translate(100 150) scale(.8) translate(-100 -150)" />
     <g transform={`translate(100 102) rotate(${ramp(f, 12, 46, -90, 0)}) scale(${ramp(f, 12, 44, 0, 2.8)})`}><path d={STAR} fill="none" stroke={C.rust} strokeWidth=".55" /><circle r="2.1" fill={C.amber} /></g>
-    <text x="100" y={163 + ramp(f, 22, 44, 14, 0, out)} opacity={ramp(f, 22, 40, 0, 1, Easing.linear)} textAnchor="middle" fill={C.navy} style={{ font: `700 31px ${SERIF}`, letterSpacing: .5 }}>Hidden</text>
+    <text x="100" y={161 + ramp(f, 22, 44, 14, 0, out)} opacity={ramp(f, 22, 40, 0, 1, Easing.linear)} textAnchor="middle" fill={C.navy} style={{ font: `700 42px ${SERIF}`, letterSpacing: .5 }}>Kenz</text>
     <text x="100" y={193 + ramp(f, 22, 44, 14, 0, out)} opacity={ramp(f, 22, 40, 0, 1, Easing.linear)} textAnchor="middle" fill={C.navy} style={{ font: `700 31px ${SERIF}`, letterSpacing: .5 }}>Morocco</text>
     <path d="M66 206h26M108 206h26M100 200l6 6-6 6-6-6z" fill="none" stroke={C.navy} opacity={ramp(f, 30, 46, 0, 1, Easing.linear)} />
   </svg>;

@@ -15,7 +15,7 @@ Photographs from Wikimedia Commons, cropped and resized. The cropped versions ke
 
 ## Cutouts (assets/things)
 
-The people in the scenes (fig-*.svg) are drawn for Hidden Morocco and show nobody real. For the photographs: backgrounds removed; the camel is also colour-corrected and the door straightened.
+The people in the scenes (fig-*.svg) are drawn for Kenz Morocco and show nobody real. For the photographs: backgrounds removed; the camel is also colour-corrected and the door straightened.
 
 | File | Original | Author | Licence |
 |---|---|---|---|

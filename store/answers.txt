@@ -1,7 +1,7 @@
 WHAT TO ANSWER IN PLAY CONSOLE
 
 Create app
-  Name: Hidden Morocco: Travel Guide    Default language: English    App, Free
+  Name: Kenz Morocco: Hidden Gems    Default language: English    App, Free
 Store settings
   Category: Travel & Local
   Tags: choose up to five that fit, all about travel guides, maps and sightseeing
@@ -11,15 +11,15 @@ App content
   Privacy policy: https://abdo0620.github.io/khfi/privacy.html
   Ads: No
   App access: everything works without an account
-  Target age: 18 and over (Hidden Morocco asks people to be 16 or older to send ideas)
+  Target age: 18 and over (Kenz Morocco asks people to be 16 or older to send ideas)
   News app: No    Government app: No    Financial features: none    Health features: none
   Content rating: category "All other app types". Answer No to violence, sex, drugs and gambling.
-    The app opens the phone's share menu; people cannot talk to each other in Hidden Morocco.
+    The app opens the phone's share menu; people cannot talk to each other in Kenz Morocco.
   Data safety: collects or shares user data? No.
     Why: location is used on the phone only, saved places stay on the phone, and an idea leaves the phone
     only when the person sends it with their own mail or message app.
-    Hidden Morocco downloads one list of new places from GitHub and sends nothing about the person.
-    Change this answer if Hidden Morocco ever gets a server, visitor statistics or crash reports.
+    Kenz Morocco downloads one list of new places from GitHub and sends nothing about the person.
+    Change this answer if Kenz Morocco ever gets a server, visitor statistics or crash reports.
 
 Before production (after the 14 days of testing)
   Replace "This is an offline version. The final version comes next week." on the start page: Google can refuse an app that says it is unfinished.

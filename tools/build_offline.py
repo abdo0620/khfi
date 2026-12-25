@@ -1,4 +1,4 @@
-"""Writes offline.json: every file the app may need, for the "Keep Hidden Morocco on this phone" button. Run it after adding files."""
+"""Writes offline.json: every file the app may need, for the "Keep Kenz Morocco on this phone" button. Run it after adding files."""
 import json, pathlib
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 files = [f for d in ('css', 'js', 'assets') for f in sorted((ROOT / d).rglob('*')) if f.is_file() and f.suffix != '.txt'] + [ROOT / f for f in ('index.html', 'privacy.html', 'terms.html', 'manifest.webmanifest', 'CREDITS.md')]

@@ -4,7 +4,7 @@ plugins { id 'com.android.application' version '8.13.0' }
 def key = new Properties(), keyFile = rootProject.file('keystore.properties')
 if (keyFile.exists()) keyFile.withInputStream { key.load(it) }
 
-// The app is the web version of Hidden Morocco, copied in as it is.
+// The app is the web version of Kenz Morocco, copied in as it is.
 def www = tasks.register('www', Sync) {
     from(rootDir.parentFile) {
         include 'index.html', 'privacy.html', 'terms.html', 'CREDITS.md', 'css/**', 'js/**', 'assets/**'
@@ -13,10 +13,10 @@ def www = tasks.register('www', Sync) {
 }
 
 android {
-    namespace 'com.hiddenmorocco.app'
+    namespace 'com.kenzmorocco.app'
     compileSdk 36
     defaultConfig {
-        applicationId 'com.hiddenmorocco.app' // can never change once the app is on Google Play
+        applicationId 'com.kenzmorocco.app' // can never change once the app is on Google Play
         minSdk 26
         targetSdk 36
         versionCode((findProperty('versionCode') ?: '1') as int) // GitHub gives every build a higher one

@@ -73,18 +73,18 @@ window.KhfiMe = (() => {
       more.rows = 3; more.maxLength = 500; more.setAttribute('aria-label', T('Tell us more, if you like')); more.placeholder = T('Tell us more, if you like');
       say.setAttribute('role', 'status');
       // The report is in English, so that whoever repairs the list can read the kind of mistake at a glance.
-      const words = () => ['Hidden Morocco report', wrong, `${p.name}${p.town ? ', ' + p.town : ''} (${id}, ${p.kind})`, `https://www.google.com/maps/search/?api=1&query=${p.at[1]},${p.at[0]}`, `List of ${updated}`, more.value.trim()].filter(Boolean).join('\n');
-      const thanks = () => { say.textContent = T('Thank you. Every report makes Hidden Morocco better.'); };
+      const words = () => ['Kenz Morocco report', wrong, `${p.name}${p.town ? ', ' + p.town : ''} (${id}, ${p.kind})`, `https://www.google.com/maps/search/?api=1&query=${p.at[1]},${p.at[0]}`, `List of ${updated}`, more.value.trim()].filter(Boolean).join('\n');
+      const thanks = () => { say.textContent = T('Thank you. Every report makes Kenz Morocco better.'); };
       const go = url => { const a = el('a'); a.href = url; a.target = '_blank'; a.rel = 'noopener'; document.body.append(a); a.click(); a.remove(); thanks(); };
       const send = [];
       if (to.whatsapp) send.push(button('Send by WhatsApp', 'main', () => go(`https://wa.me/${to.whatsapp}?text=${encodeURIComponent(words())}`)));
-      if (to.mail) send.push(button('Send by email', to.whatsapp ? 'line' : 'main', () => go(`mailto:${to.mail}?subject=${encodeURIComponent('Hidden Morocco: ' + p.name)}&body=${encodeURIComponent(words())}`)));
+      if (to.mail) send.push(button('Send by email', to.whatsapp ? 'line' : 'main', () => go(`mailto:${to.mail}?subject=${encodeURIComponent('Kenz Morocco: ' + p.name)}&body=${encodeURIComponent(words())}`)));
       if (!send.length && navigator.share) send.push(button('Share the report', 'main', () => navigator.share({ text: words() }).then(thanks, e => { if (e.name !== 'AbortError') copy(); })));
       if (!send.length || !to.whatsapp && !to.mail) send.push(button('Copy the report', send.length ? 'line' : 'main', copy));
       async function copy() {
         try { await navigator.clipboard.writeText(words()); say.textContent = T('Copied. Paste it in a message.'); } catch { more.value = words(); more.rows = 7; more.select(); say.textContent = T('Copy this text into a message.'); }
       }
-      box.replaceChildren(el('h4', '', wrong), more, ...send, say, el('p', 'fine', 'Do not write anything private. Hidden Morocco adds only the place, not your name or location.'));
+      box.replaceChildren(el('h4', '', wrong), more, ...send, say, el('p', 'fine', 'Do not write anything private. Kenz Morocco adds only the place, not your name or location.'));
       more.focus({ preventScroll: true });
     }
     return box;
@@ -120,10 +120,10 @@ window.KhfiMe = (() => {
   function near(note) {
     const grid = el('div', 'options small'), use = button('Use my location', 'main', locate);
     for (const [name, x, y] of TOWNS) grid.append(button(name, 'town', () => around([x, y], name)));
-    page('Near me now', null, el('p', '', 'See what you can walk to from where you stand.'), note && el('p', 'note', note), use, el('p', 'fine', 'Your location stays on this phone. Hidden Morocco never sends it.'), el('h4', '', 'Or choose a town'), grid);
+    page('Near me now', null, el('p', '', 'See what you can walk to from where you stand.'), note && el('p', 'note', note), use, el('p', 'fine', 'Your location stays on this phone. Kenz Morocco never sends it.'), el('h4', '', 'Or choose a town'), grid);
   }
   function locate() {
-    if (!navigator.geolocation) return near('This phone does not share its location with Hidden Morocco. Choose a town instead.');
+    if (!navigator.geolocation) return near('This phone does not share its location with Kenz Morocco. Choose a town instead.');
     page('Near me now', near, el('p', 'wait', 'Looking for where you are.'));
     const waiting = $('#plan .page');
     navigator.geolocation.getCurrentPosition(p => {
@@ -132,7 +132,7 @@ window.KhfiMe = (() => {
       if (at[0] < -17.5 || at[0] > -.9 || at[1] < 20.7 || at[1] > 36.1) return near('You are not in Morocco yet. Choose a town to look around it.');
       C.stand(at);
       around(at);
-    }, e => { if (waiting.isConnected && P.isOpen()) near(e.code === 1 ? 'Hidden Morocco may not use your location. You can allow it in the settings of your phone, or choose a town.' : 'Your location could not be found. Try again outdoors, or choose a town.'); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
+    }, e => { if (waiting.isConnected && P.isOpen()) near(e.code === 1 ? 'Kenz Morocco may not use your location. You can allow it in the settings of your phone, or choose a town.' : 'Your location could not be found. Try again outdoors, or choose a town.'); }, { enableHighAccuracy: true, timeout: 12000, maximumAge: 60000 });
   }
   async function around(at, town) {
     const title = town ? T('Around {town}', { town: T(town) }) : 'Near me now';
@@ -161,7 +161,7 @@ window.KhfiMe = (() => {
     body.push(el('h4', '', 'Saved places'));
     if (me.saved.length) for (const p of me.saved) { const r = el('div', 'kept'); r.append(placeRow({ ...p }), heart(p, p.region)); body.push(r); }
     else body.push(el('p', 'empty', 'Press the heart on any place to keep it here. Your plan will use the places you saved.'));
-    page('My trip', null, ...body, el('h4', '', 'Language'), languages(), offline(), el('h4', '', 'Support Hidden Morocco'), button('See how you can help', 'line', () => support(trip)), ...yours());
+    page('My trip', null, ...body, el('h4', '', 'Language'), languages(), offline(), el('h4', '', 'Support Kenz Morocco'), button('See how you can help', 'line', () => support(trip)), ...yours());
   }
   const route = days => days.map(d => T(d.town)).filter((t, i, all) => t !== all[i - 1]);
   function languages() {
@@ -181,7 +181,7 @@ window.KhfiMe = (() => {
     const terms = el('a', '', 'Terms');
     for (const [x, file] of [[a, 'privacy'], [terms, 'terms']]) { x.href = `${file}.html#${window.KhfiLang.lang}`; x.target = '_blank'; x.rel = 'noopener'; }
     p.prepend(terms, ' · ', a, ' · ');
-    say.textContent = T('Your places, stamps and plan are kept only on this phone. Ideas you send are read by the Hidden Morocco team.');
+    say.textContent = T('Your places, stamps and plan are kept only on this phone. Ideas you send are read by the Kenz Morocco team.');
     return [el('h4', '', 'Your data'), say, me.saved.length || me.stamps.length || Object.keys(me.done).length || P.days() || window.KhfiPeople.any() ? b : null, p];
   }
   function credits() { const p = el('p', 'fine'), a = el('a', '', 'Photo and map credits'); a.href = 'CREDITS.md'; a.target = '_blank'; a.rel = 'noopener'; p.append(a); return p; }
@@ -191,14 +191,14 @@ window.KhfiMe = (() => {
     if (!worker()?.controller) return box;
     const say = el('p', 'fine', 'Maps, photos and advice then work without internet.');
     say.setAttribute('role', 'status');
-    const b = button('Keep Hidden Morocco on this phone', 'line', async () => {
+    const b = button('Keep Kenz Morocco on this phone', 'line', async () => {
       b.disabled = true;
       try {
         const { files, size } = await (await fetch('offline.json')).json(), store = await caches.open('khfi');
         let done = 0, lost = 0;
         const next = async () => { for (let f; f = files.pop();) { try { if (!await store.match(f)) await store.add(f); } catch { lost++; } say.textContent = T('{n} of {all} files, {size} MB in all', { n: ++done, all: done + files.length, size }); } };
         await Promise.all([next(), next(), next(), next()]);
-        say.textContent = T(lost ? 'Some files did not arrive. Press again to fetch the rest.' : 'Hidden Morocco now works without internet.');
+        say.textContent = T(lost ? 'Some files did not arrive. Press again to fetch the rest.' : 'Kenz Morocco now works without internet.');
         b.disabled = !lost;
       } catch { say.textContent = T('This did not work. Check your connection and try again.'); b.disabled = false; }
     });
@@ -226,7 +226,7 @@ window.KhfiMe = (() => {
     { id: 'taste', name: 'Taste something new', say: 'Try a fruit, a pastry or a dish you have never eaten.' },
     { id: 'sea', name: 'From sea to sand', say: 'Get a stamp in Coast and one in Tafilalt.', all: 2, n: () => been('essaouira', 'merzouga') },
     { id: 'sunset', name: 'Golden hour', say: 'Watch the sun go down from a rooftop, a beach or a dune.' },
-    { id: 'guide', name: 'Good guide', say: 'Tell Hidden Morocco if three places are right or wrong.', all: 3, n: () => window.KhfiPeople.checks() },
+    { id: 'guide', name: 'Good guide', say: 'Tell Kenz Morocco if three places are right or wrong.', all: 3, n: () => window.KhfiPeople.checks() },
     { id: 'clean', name: 'Leave it cleaner', say: 'Pick up some litter on a beach or a trail.' },
     { id: 'cross', name: 'Across Morocco', say: 'Get stamps in four regions.', all: 4, n: () => been(...REGIONS) },
   ];
@@ -287,17 +287,17 @@ window.KhfiMe = (() => {
     if (n) $('#plan .type').append(el('b', '', rank(n)), `. ${things(n)}, ${lands(c)}.`);
   }
 
-  /* ---------- Support Hidden Morocco ----------
+  /* ---------- Support Kenz Morocco ----------
      A page, and about once a week a small notification that leads to it. Money can only be given once KHFI_CONTACT.donate
      holds a link. Leave it empty until donations are allowed: see README. */
   const give = /^https:\/\//.test(window.KHFI_CONTACT.donate || '') ? window.KHFI_CONTACT.donate : '';
   function support(back) {
     const a = give && el('a', 'main', 'Donate');
     if (a) { a.href = give; a.target = '_blank'; a.rel = 'noopener noreferrer'; }
-    page('Support Hidden Morocco', back, el('p', '', 'Hidden Morocco is a personal project. It is free and it is not made to earn money.'),
-      el('h4', '', 'Help today, without money'), el('p', '', 'Add a place you love, or tell us when something is wrong. Both make Hidden Morocco better for the next traveller.'),
+    page('Support Kenz Morocco', back, el('p', '', 'Kenz Morocco is a personal project. It is free and it is not made to earn money.'),
+      el('h4', '', 'Help today, without money'), el('p', '', 'Add a place you love, or tell us when something is wrong. Both make Kenz Morocco better for the next traveller.'),
       button('Add an activity', 'main', () => $('#ideas-open').click()),
-      el('h4', '', 'Donations'), el('p', '', give ? 'A donation helps Hidden Morocco grow and makes your experience better. It is your choice, and everything stays free.' : 'Donations are not open yet. Later they could help Hidden Morocco grow and make your experience better.'), a || null);
+      el('h4', '', 'Donations'), el('p', '', give ? 'A donation helps Kenz Morocco grow and makes your experience better. It is your choice, and everything stays free.' : 'Donations are not open yet. Later they could help Kenz Morocco grow and make your experience better.'), a || null);
   }
   const note = $('#note'), WEEK = 7 * 864e5;
   let last = 0, hiding = 0;
@@ -311,9 +311,9 @@ window.KhfiMe = (() => {
     note.classList.add('on');
     hiding = setTimeout(hide, 12000);
   }
-  // A random moment, one to three minutes after opening Hidden Morocco, and then a week of quiet.
+  // A random moment, one to three minutes after opening Kenz Morocco, and then a week of quiet.
   if (Date.now() - last > WEEK) setTimeout(remind, 6e4 + Math.random() * 12e4);
-  $('#note-open').addEventListener('click', () => { hide(); P.sheet($('#plan-open'), 'Support Hidden Morocco'); support(null); });
+  $('#note-open').addEventListener('click', () => { hide(); P.sheet($('#plan-open'), 'Support Kenz Morocco'); support(null); });
   $('#note-shut').addEventListener('click', hide);
 
   /* ---------- A picture to share, 1080 x 1920, drawn on the phone ---------- */
@@ -331,7 +331,7 @@ window.KhfiMe = (() => {
     frame(72, 110, 4.68, 6.28, '#FBF6EE');
     c.textAlign = 'center'; c.fillStyle = INK;
     const write = (text, y, size, font = '"El Messiri"', color = INK, most = 760) => { c.fillStyle = color; do c.font = `600 ${size}px ${font},Georgia,serif`; while (c.measureText(text).width > most && --size > 18); c.fillText(text, W / 2, y); };
-    write('Hidden Morocco', 440, 92, '"Aref Ruqaa"');
+    write('Kenz Morocco', 440, 92, '"Aref Ruqaa"');
     write(T(what === 'trip' ? 'My trip to Morocco' : 'My Morocco passport'), 545, 62, '"Aref Ruqaa"', '#A83728', 590);
     const days = P.days() || [], visited = count(), on = new Set(days.map(d => d.region));
     const s = 600 / 1000 * Math.min(1, 1000 / M.height * 1.05), x = (W - 1000 * s) / 2, y = 600;
@@ -369,7 +369,7 @@ window.KhfiMe = (() => {
     img.src = url; img.className = 'shot'; img.alt = T(what === 'trip' ? 'My trip to Morocco' : 'My Morocco passport');
     save.href = url; save.download = file.name;
     let can = false; try { can = !!navigator.canShare?.({ files: [file] }); } catch { /* cannot */ }
-    page(title, () => { URL.revokeObjectURL(url); back(); }, can && button('Share', 'main', () => navigator.share({ files: [file], title: 'Hidden Morocco' }).catch(e => { if (e.name !== 'AbortError') say.textContent = T('Sharing did not work here. Save the picture instead.'); })), save, img, say);
+    page(title, () => { URL.revokeObjectURL(url); back(); }, can && button('Share', 'main', () => navigator.share({ files: [file], title: 'Kenz Morocco' }).catch(e => { if (e.name !== 'AbortError') say.textContent = T('Sharing did not work here. Save the picture instead.'); })), save, img, say);
   }
 
   // The language changed while a region is open: write the region and My trip again.

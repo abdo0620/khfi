@@ -433,7 +433,7 @@ window.KhfiCity = (() => {
     if (p.kind === 'gem') face.classList.add('gem');
     text.append(el('span', 'kind', p.kind === 'gem' ? 'Hidden gem' : stay ? T(p.type[0].toUpperCase() + p.type.slice(1)) : KINDS[p.kind]), el('h3', '', p.name));
     text.append(window.KhfiMe.actions(p, now.id));
-    if (!stay) text.append(p.idea ? el('p', 'sure', T('Checked by the Hidden Morocco team, {date}', { date: month(p.checked) })) : p.checked ? el('p', 'sure', T('Checked by a local, {date}', { date: month(p.checked) })) : el('p', 'unsure', 'Not checked by a local yet'));
+    if (!stay) text.append(p.idea ? el('p', 'sure', T('Checked by the Kenz Morocco team, {date}', { date: month(p.checked) })) : p.checked ? el('p', 'sure', T('Checked by a local, {date}', { date: month(p.checked) })) : el('p', 'unsure', 'Not checked by a local yet'));
     if (!stay && !p.idea) text.append(window.KhfiPeople.check(p, now.id));
     if (p.warn) { part('Warning', p.warn); text.lastChild.classList.add('warn'); }
     if (!stay) part('What to do', p.activity);
