@@ -27,9 +27,22 @@ body{margin:0;background:var(--parchment);color:var(--navy);font:16px/1.5 "El Me
 @keyframes turn{to{transform:rotate(1turn)}}
 
 /* Screen 2 */
-#map-screen{position:relative;height:100%;display:flex;flex-direction:column;opacity:0;transform:scale(.97);transition:opacity .5s ease,transform .7s var(--ease);will-change:transform,opacity}
-.ready #map-screen{opacity:1;transform:none}
-h1{margin:0;padding:clamp(14px,4.5vh,56px) 16px 0;text-align:center;transition:color .45s ease-in-out;font:700 clamp(22px,min(8vw,7vh),50px)/1.1 "Aref Ruqaa",Georgia,serif;text-wrap:balance}
+#map-screen{position:relative;height:100%;display:flex;flex-direction:column;transform:translateY(-100%);transition:transform .5s var(--ease),opacity .3s ease}
+.ready #map-screen{transform:none}
+/* Between the start page and the map: one picture that travels, the people a little faster than the hills, so it has depth */
+.moving #map-screen,.moving #splash,.moving .brand,.moving .folk,.moving .go,.moving #news{transition:transform 1.1s cubic-bezier(.62,.02,.2,1);will-change:transform}
+.moving{overflow:hidden}
+.ready #splash{transform:translateY(100%)}
+.ready .brand{transform:translateY(7vh)}
+.ready .folk{transform:translateY(14vh)}
+.ready .go{transform:translateY(20vh)}
+.ready:not(.moving) #splash{visibility:hidden}
+.rest #splash *{animation-play-state:paused!important}
+#home{position:absolute;z-index:4;left:12px;top:clamp(6px,2.8vh,40px);width:48px;height:58px;padding:3px;border:0;background:none;color:inherit;cursor:pointer;transition:color .45s ease-in-out}
+#home svg{display:block;width:100%;height:100%;fill:none;stroke:currentColor;stroke-width:11;stroke-linecap:round;stroke-linejoin:round}
+#home use{fill:var(--ivory);transition:fill .45s ease}body.lit #home{color:var(--ivory)}body.lit #home use{fill:rgb(251 246 238/.12)}
+#home:focus-visible{outline:3px solid var(--amber);border-radius:12px}
+h1{margin:0;padding:clamp(14px,4.5vh,56px) 66px 0;text-align:center;transition:color .45s ease-in-out;font:700 clamp(22px,min(8vw,7vh),50px)/1.1 "Aref Ruqaa",Georgia,serif;text-wrap:balance}
 #stage{position:relative;flex:1;min-height:0;overflow:hidden}
 #map{position:absolute;overflow:visible}
 
@@ -338,13 +351,14 @@ body.lit h1{color:var(--ivory)}
 
 /* Screen 1 */
 /* The start page: the arch and the slogan in the sky, people on the ground, Start below. Nothing here moves for the message. */
-#splash{position:fixed;inset:0;overflow:hidden auto;background:var(--parchment);color:var(--navy);transition:opacity .8s ease,visibility 0s .8s}
+#splash{position:fixed;inset:0;overflow:hidden auto;background:var(--parchment);color:var(--navy)}
 .view{position:absolute;inset:0;overflow:hidden;min-height:100%}
 .view svg{display:block;width:100%;height:100%}
-.view::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--parchment) 50%,transparent 70%)}
+.view::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--parchment) 53%,transparent 72%)}
 .menu{position:relative;overflow-x:clip;display:grid;grid-template-rows:1fr auto auto;justify-items:center;min-height:100%;text-align:center}
 .brand{align-self:center;padding:78px 20px 8px}
-.brand svg{display:block;margin:auto;width:min(50vw,22vh,250px);overflow:visible;filter:drop-shadow(0 10px 18px rgb(13 36 62/.18));transition:transform 1s var(--ease)}
+.brand svg{display:block;margin:auto;width:min(48vw,20vh,250px);overflow:visible;filter:drop-shadow(0 10px 18px rgb(13 36 62/.18))}
+.promise{margin:clamp(4px,1vh,10px) auto 0;max-width:330px;font:600 clamp(14.5px,1.9vh,17px)/1.3 "El Messiri",system-ui,sans-serif;text-wrap:balance;animation:rise .8s var(--ease) 1.1s both}
 .slogan{margin:clamp(8px,2vh,20px) auto 0;max-width:340px;font:700 clamp(23px,min(7vw,4vh),34px)/1.15 "Aref Ruqaa",Georgia,serif;text-wrap:balance;animation:rise .8s var(--ease) 1s both}
 .folk{--u:min(100vw/390,100vh/844);position:relative;width:min(100%,760px);height:calc(176*var(--u))}
 .folk img{position:absolute;bottom:0;transform-origin:50% 100%;translate:-50% 0;animation:stand .9s cubic-bezier(.2,1.14,.36,1) both,sway 2.6s cubic-bezier(.37,0,.63,1) infinite alternate}
@@ -379,8 +393,6 @@ body.lit h1{color:var(--ivory)}
 @keyframes arrive{from{opacity:0;transform:translateY(-130%)}30%{opacity:1}to{opacity:1;transform:none}}
 @keyframes unfold{from{opacity:0;transform:scale(.6,.2)}40%{opacity:1}to{opacity:1;transform:none}}
 @keyframes fold{from{visibility:visible;opacity:1;transform:none}to{visibility:visible;opacity:0;transform:scale(.6,.2)}}
-.ready #splash{opacity:0;visibility:hidden}
-.ready .brand svg{transform:scale(1.35)}
 .draw{fill:var(--teal);stroke:var(--navy);stroke-width:2;stroke-dasharray:1;animation:draw 1.5s ease-out both,fill .8s ease .7s both}
 .band{fill:url(#zellige-small);animation:fill .8s ease .9s both}
 .draw.inner{fill:var(--ivory);stroke:var(--ivory);stroke-width:2;transform:scale(.8);transform-origin:100px 150px}
@@ -395,7 +407,8 @@ body.lit h1{color:var(--ivory)}
 
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none!important}
-  #map-screen,.brand svg,.ready .brand svg,#ground{transform:none!important}
+  #map-screen,#splash,.brand,.folk,.go,#news,#ground{transform:none!important}
+  #splash{transition:opacity .2s!important}.ready #splash{opacity:0}
   #map-screen,#splash,#city,#ground,#note,#card,#search,#plan,.wait::before,.pin span,.thing,.photo,.ambient i,.rosette,.region .own,.region .tint{transition-duration:.2s!important;transition-delay:0s!important}
 }
 
@@ -427,7 +440,7 @@ body.lit h1{color:var(--ivory)}
 .pic.quest .open>svg{fill:#F2A03D;stroke:none;width:58px;height:58px}
 #tabs button{min-width:0}#tabs span{max-width:100%;text-align:center}
 @media (max-width:374px){#tabs{gap:0}#tabs{width:calc(100% - 8px);padding-inline:2px}#tabs button{font-size:11.5px;padding-inline:0}}
-@media (max-height:480px){.menu{grid-template:1fr/1fr 1fr;align-items:center;width:min(100%,860px);margin:auto}.folk{display:none}.slogan{color:var(--ivory)}.brand{padding:10px}.brand svg{width:auto;height:min(58vh,240px)}.view::after{background:linear-gradient(var(--parchment) 38%,transparent 72%)}.go{align-self:end}.hello,#news{left:auto;right:12px;margin:0}.hello ul{font-size:13.5px}}
+@media (max-height:480px){.menu{grid-template:1fr/1fr 1fr;align-items:center;width:min(100%,860px);margin:auto}.folk{display:none}.slogan,.promise{color:var(--ivory)}.brand{padding:10px}.brand svg{width:auto;height:min(58vh,240px)}.view::after{background:linear-gradient(var(--parchment) 38%,transparent 72%)}.go{align-self:end}.hello,#news{left:auto;right:12px;margin:0}.hello ul{font-size:13.5px}}
 .field.tick{grid-template-columns:28px 1fr;align-items:start;gap:10px}.field.tick input{width:24px;min-height:24px;height:24px;margin:0;accent-color:var(--deep)}.field.tick span{font:400 15px/1.4 system-ui,sans-serif}
 ol.steps{margin:12px 0;padding:0;list-style:none;counter-reset:s}
 ol.steps li{counter-increment:s;position:relative;margin:0 0 12px;padding:2px 0 2px 54px;min-height:44px}
@@ -435,8 +448,8 @@ ol.steps li::before{content:counter(s);position:absolute;left:0;top:0;width:40px
 ol.steps b{display:block;font:600 18px/1.2 "El Messiri",system-ui,sans-serif}
 .todo{display:grid;gap:2px;margin:8px 0}.todo label{display:flex;gap:10px;align-items:center;min-height:40px;font-size:15px}.todo input{width:22px;height:22px;accent-color:var(--deep)}
 #plan .idea button:disabled{opacity:.45;cursor:default}
-@media (max-height:830px) and (min-height:701px){.brand svg{width:min(46vw,21.4vh)}.slogan{margin-top:8px}.go{padding-bottom:8px}.law{margin-top:4px}.law a{padding-block:6px}}
-@media (max-height:700px) and (min-height:481px){.brand svg{width:18.4vh}.slogan{margin-top:6px}.go{padding-block:8px 6px}.hello ul{font-size:13.5px}.law{margin-top:3px;font-size:12.5px}.law a{padding:5px 5px}}
-@media (max-height:600px) and (min-height:481px){.folk{--u:min(100vw/390,82vh/844)}.brand{padding-top:72px}.brand svg{width:16.6vh}.tongues{margin-top:4px}}
+@media (max-height:830px) and (min-height:701px){.brand svg{width:min(44vw,17.2vh)}.slogan{margin-top:8px}.go{padding-bottom:8px}.law{margin-top:4px}.law a{padding-block:6px}}
+@media (max-height:700px) and (min-height:481px){.brand svg{width:14.6vh}.slogan{margin-top:6px}.go{padding-block:8px 6px}.hello ul{font-size:13.5px}.law{margin-top:3px;font-size:12.5px}.law a{padding:5px 5px}}
+@media (max-height:600px) and (min-height:481px){.folk{--u:min(100vw/390,82vh/844)}.brand{padding-top:72px}.brand svg{width:12vh}.tongues{margin-top:4px}}
 #start.early{animation:wait 1s ease-in-out infinite alternate}
 @keyframes wait{to{opacity:.65}}

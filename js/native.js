@@ -22,9 +22,10 @@
   watch.observe(theme, { attributes: true }); watch.observe(city, { attributes: true, attributeFilter: ['class'] });
   addEventListener('DOMContentLoaded', paint);
 
-  // The back button of the phone: close what is open, then the region. False: nothing is open, so the app may close.
+  // The back button of the phone: close what is open, then the region, then the map. False: the start page shows, so the app may close.
   window.KhfiBack = () => {
-    if (!document.body.classList.contains('away')) return false;
+    if (!document.documentElement.classList.contains('ready')) return false;
+    if (!document.body.classList.contains('away')) { document.querySelector('#home').click(); return true; }
     if (city.classList.contains('planning') || city.classList.contains('seeking')) (document.querySelector(city.classList.contains('planning') ? '#plan .shut' : '#search .shut')).click();
     else if (city.classList.contains('reading')) window.KhfiCity.shut();
     else document.querySelector('#back').click();

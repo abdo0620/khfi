@@ -251,10 +251,24 @@
     }
     KhfiCity.reveal(name, at);
   };
-  const back = () => { if (history.state?.city) history.back(); else leave(); };
+  // One step back in the browser's history at a time, so fast presses never leave the app.
+  let stepping = 0;
+  function stepBack() {
+    if (stepping) return;
+    stepping = setTimeout(() => { stepping = 0; }, 600);
+    history.back();
+  }
+  const back = () => { if (history.state?.city) stepBack(); else leave(); };
   $('#back').addEventListener('click', e => { e.stopPropagation(); back(); });
-  addEventListener('popstate', leave);
-  addEventListener('keydown', e => { if (e.key === 'Escape' && KhfiCity.isOpen() && !KhfiCity.shut()) back(); });
+  addEventListener('popstate', () => {
+    const own = stepping;
+    clearTimeout(stepping); stepping = 0;
+    if (KhfiCity.isOpen()) leave();
+    else if (own) { if (open && !history.state?.map) history.pushState({ map: true }, ''); } // Start was pressed again meanwhile
+    else if (history.state?.map) enter();
+    else home();
+  });
+  addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!KhfiCity.isOpen()) { if (open) goHome(); } else if (!KhfiCity.shut()) back(); });
 
   function show() {
     const r = hovered || selected;
@@ -318,16 +332,41 @@
 
   /* ---------- Splash ---------- */
   const splash = $('#splash');
-  let open = false;
+  let open = false, resting = 0;
+  // The start page and the map are one tall picture: the map lies above the landscape, and the view travels between them.
+  const MOVE = 1100;
+  function travel(on) {
+    open = on;
+    since = performance.now();
+    clearTimeout(resting);
+    root.classList.add('moving');
+    root.classList.remove('rest');
+    root.classList.toggle('ready', on);
+    screen.inert = !on;
+    splash.inert = on;
+    resting = setTimeout(() => { root.classList.remove('moving'); root.classList.toggle('rest', on); }, calm.matches ? 250 : MOVE + 60); // nothing hidden keeps moving
+  }
   function enter() {
     if (open) return;
-    open = true;
-    since = performance.now();
-    root.classList.add('ready');
-    screen.inert = false;
-    splash.inert = true;
-    setTimeout(() => { view.replaceChildren(); $('.folk').replaceChildren(); }, 900); // nothing hidden keeps moving
+    travel(true);
+    try { if (!history.state?.map) history.pushState({ map: true }, ''); } catch { /* sandboxed: the arrow still works */ }
   }
+  function home() {
+    if (!open || KhfiCity.isOpen()) return;
+    clearTimeout(going);
+    selected = hovered = null;
+    for (const x of REGIONS) x.el.setAttribute('aria-pressed', false);
+    show();
+    screen.style.transformOrigin = '';
+    travel(false);
+    $('#start').classList.remove('early');
+    $('#start').focus({ preventScroll: true, focusVisible: false });
+  }
+  function goHome() {
+    home(); // at once: the browser's own step back only follows
+    if (history.state?.map) stepBack();
+  }
+  $('#home').addEventListener('click', e => { e.stopPropagation(); goHome(); });
   // Fetch the regions' pictures one region at a time, in quiet moments, so nothing waits for them later and no movement stutters.
   const quiet = () => new Promise(ok => (window.requestIdleCallback || (f => setTimeout(f, 60)))(() => ok(), { timeout: 1500 }));
   setTimeout(async () => {
@@ -348,7 +387,7 @@
     dispatchEvent(new Event('resize')); // the names have new widths
   });
   // The scene behind the start page, and people in it. Left to right: name, place in percent, height on a phone.
-  const view = $('.view'), draw = () => { if (!open) view.innerHTML = window.KhfiScene('marrakech', splash.clientWidth, splash.clientHeight); };
+  const view = $('.view'), draw = () => { view.innerHTML = window.KhfiScene('marrakech', splash.clientWidth, splash.clientHeight); };
   draw();
   addEventListener('resize', draw);
   $('.folk').append(...[['palm', 7, 168], ['palms', 88, 176], ['fig-amazigh', 20, 132], ['fig-djellaba', 39, 138], ['fig-kaftan', 57, 134], ['camel', 81, 116]].map(([name, at, tall], n) => {
