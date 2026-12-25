@@ -84,6 +84,7 @@
       const img = new Image();
       img.className = 'thing ' + t.row;
       img.alt = '';
+      img.decoding = 'sync'; // painted together with its movement, never a moment later
       img.side = t.at < .5 ? -1 : 1;
       img.spot = spot; img.row = t.row;
       img.style.zIndex = DEPTH[t.row];
@@ -195,9 +196,8 @@
   }
 
   /* ---------- State ---------- */
-  let hovered = null, selected = null, current = null, layer = 0;
-  let burst = null;
-  const disc = $('.ambient b'), layers = document.querySelectorAll('.ambient i'), themeColor = $('meta[name=theme-color]');
+  let hovered = null, selected = null, current = null;
+  const ambient = $('.ambient'), themeColor = $('meta[name=theme-color]');
 
   function select(r) {
     const seen = current === r && performance.now() - since > LAND;
@@ -266,27 +266,20 @@
     document.body.classList.toggle('lit', !!r);
     map.classList.toggle('lit', !!r);
     stage.classList.toggle('lit', !!r);
-    const old = layers[layer];
-    if (!r) for (const x of REGIONS) x.photo?.classList.remove('on');
-    if (!r) { burst?.cancel(); old.classList.remove('on'); themeColor.content = '#F6E9DA'; return; }
-
-    layer ^= 1;
-    const now = layers[layer], spot = r.label.getBoundingClientRect();
-    now.style.background = r.deep;
-    if (now.scene !== r) { now.innerHTML = window.KhfiScene(r.id, innerWidth, innerHeight); now.scene = r; }
-    now.style.zIndex = 2; old.style.zIndex = 0; // the opening circle is between them, the rosettes above
-    themeColor.content = r.deep;
-    burst?.cancel();
-    if (calm.matches) { now.classList.add('on'); old.classList.remove('on'); }
-    else {
-      // The colour opens as a circle from the pressed spot, then the landscape appears in it.
-      now.classList.remove('on');
-      const x = spot.x + spot.width / 2, y = spot.y + spot.height / 2, full = 2.05 * Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y)) / Math.max(innerWidth, innerHeight);
-      Object.assign(disc.style, { left: x + 'px', top: y + 'px', background: r.deep });
-      burst = disc.animate([{ opacity: 1, transform: 'scale(0)' }, { opacity: 1, transform: `scale(${full})` }], { duration: 620, easing: 'cubic-bezier(.3,.1,.2,1)', fill: 'forwards' });
-      setTimeout(() => { if (current === r) now.classList.add('on'); }, 260);
-      setTimeout(() => { if (current === r) old.classList.remove('on'); }, 700);
+    // One landscape fades straight into the next: the old one stays whole underneath until the new one covers it, so nothing flashes.
+    const olds = [...ambient.querySelectorAll('i')];
+    if (!r) {
+      for (const x of REGIONS) x.photo?.classList.remove('on');
+      themeColor.content = '#F6E9DA';
+      for (const o of olds) o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm.matches ? 0 : 350, fill: 'forwards' }).finished.then(() => o.remove(), () => {});
+      return;
     }
+    const now = document.createElement('i');
+    now.style.background = r.deep;
+    now.innerHTML = window.KhfiScene(r.id, innerWidth, innerHeight);
+    ambient.append(now);
+    themeColor.content = r.deep;
+    now.animate([{ opacity: 0 }, { opacity: 1 }], { duration: calm.matches ? 0 : 450, easing: 'ease-in-out' }).finished.then(() => olds.forEach(o => o.remove()), () => {});
     stage.style.setProperty('--accent', r.color);
 
     photo(r);
@@ -316,8 +309,7 @@
     const o = stage.getBoundingClientRect(), q = w / o.width; // q undoes the entrance zoom
     names = REGIONS.map(r => r.label.getBoundingClientRect()).map(n => ({ x: (n.x - o.x) * q, y: (n.y - o.y) * q, w: n.width * q, h: n.height * q }));
     for (const r of REGIONS) { r.boxes = null; size(r); }
-    for (const l of layers) l.scene = null;
-    if (current) { layers[layer].innerHTML = window.KhfiScene(current.id, innerWidth, innerHeight); layers[layer].scene = current; }
+    if (current) $('.ambient i:last-of-type').innerHTML = window.KhfiScene(current.id, innerWidth, innerHeight);
   }
   const resize = new ResizeObserver(layout);
   resize.observe(stage);
