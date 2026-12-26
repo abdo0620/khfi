@@ -80,7 +80,11 @@
   for (const r of ALL) r.things = r.things.split('|').map(t => { const [name, at, row, tall] = t.split(' '); return { name, at: +at, row, tall: +tall }; });
   const DEPTH = { sky: 0, air: 0, back: 1, mid: 2, front: 4, edge: 3 };
   function cutouts(r) {
-    r.pngs ??= r.things.map((t, spot) => {
+    const have = new Map((r.pngs || []).map(i => [i.spot, i])); // a city's objects leave the page one by one, so some may be missing
+    if (have.size && have.size === r.things.filter(t => !t.gone).length) return r.pngs;
+    r.pngs = r.things.flatMap((t, spot) => {
+      if (t.gone) return []; // its file did not load
+      if (have.has(spot)) return have.get(spot);
       const img = new Image();
       img.className = 'thing ' + t.row;
       img.alt = '';
@@ -94,12 +98,12 @@
         img.shade.style.zIndex = DEPTH[t.row];
         $('#things').append(img.shade);
       }
-      img.onerror = () => { img.shade?.remove(); img.remove(); r.pngs = r.pngs.filter(x => x !== img); };
+      img.onerror = () => { img.shade?.remove(); img.remove(); t.gone = true; r.pngs = r.pngs?.filter(x => x !== img); };
       img.src = `assets/things/${t.name}.${t.name.startsWith('fig-') ? 'svg' : 'png'}`;
       $('#things').append(img);
       return img;
     });
-    if (floor && !r.boxes) size(r);
+    if (floor) size(r); // always: a new object without a size would show as big as its file
     return r.pngs;
   }
 
