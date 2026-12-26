@@ -14,7 +14,7 @@ window.KhfiMe = (() => {
   const worker = () => { if (window.KhfiApp) return null; /* the Android app already holds every file */ try { return window.caches && navigator.serviceWorker; } catch { return null; } }; // a closed-off frame refuses even the question
 
   const same = (a, b) => a.name === b.name && a.at[0] === b.at[0] && a.at[1] === b.at[1];
-  const slim = (p, id) => ({ region: id, name: p.name, at: p.at, kind: p.kind, photo: p.photo, activity: p.activity, town: p.town, type: p.type });
+  const slim = (p, id) => ({ region: id, name: p.name, at: p.at, kind: p.kind, photo: p.photo, more: p.more?.slice(0, 1), activity: p.activity, town: p.town, type: p.type });
   const isSaved = p => me.saved.some(q => same(p, q)), stamped = p => me.stamps.some(q => same(p, q));
   function flip(list, p, id, more) {
     const i = me[list].findIndex(q => same(p, q));

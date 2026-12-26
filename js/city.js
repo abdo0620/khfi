@@ -422,24 +422,31 @@ window.KhfiCity = (() => {
   };
 
   const month = d => new Date(d.slice(0, 7) + '-15T12:00').toLocaleDateString(window.KhfiLang.lang, { month: 'long', year: 'numeric' });
+  // Extra photos stay at Wikimedia Commons and are written as 'a/a9/Name.jpg', or 'thumb/a/a9/Name.jpg' when a smaller size exists there.
+  const WEB = 'wikimedia.org/wikipedia/commons/', far = s => /^(thumb\/)?[0-9a-f]\/[0-9a-f]{2}\//.test(s), title = s => s.split('/').pop();
+  const address = (s, size) => !far(s) ? `assets/places/${s}.jpg` : s.startsWith('thumb/') ? `https://thumb.${WEB}${s}/${size}px-${title(s)}${/\.(jpe?g|png|webp)$/i.test(s) ? '' : '.jpg'}` : `https://upload.${WEB}${s}`;
   // All the photos of a place in one strip to swipe. Each keeps its author's name; the next one loads just before it is needed.
   function gallery(p, face, text) {
-    let all = [[p.photo, p.by], ...(p.more || [])], at = 0;
-    const reel = el('div', 'reel'), dots = el('div', 'dots'), by = el('small', 'by'), arrows = [];
+    let all = [...(p.photo ? [[p.photo, p.by]] : []), ...(p.more || [])], at = 0;
+    const reel = el('div', 'reel'), dots = el('div', 'dots'), count = el('div', 'count'), by = el('small', 'by'), arrows = [];
     const write = () => {
-      by.textContent = all[at]?.[1] ? T('Photo: {by}', { by: all[at][1] }) : '';
-      dots.replaceChildren(...(all.length > 1 ? all.map((_, i) => el('i', i === at ? 'on' : '')) : []));
+      const [src, who] = all[at] || [];
+      by.textContent = who ? T('Photo: {by}', { by: who }) : '';
+      if (who && far(src)) { const a = el('a', '', 'Wikimedia Commons'); a.href = `https://commons.wikimedia.org/wiki/File:${title(src)}`; a.target = '_blank'; a.rel = 'noopener noreferrer'; by.append(', ', a); }
+      count.textContent = all.length > 1 ? `${at + 1} / ${all.length}` : '';
+      dots.replaceChildren(...(all.length > 1 && all.length < 9 ? all.map((_, i) => el('i', i === at ? 'on' : '')) : []));
       reel.setAttribute('aria-label', T('Photo {n} of {m}', { n: at + 1, m: all.length }));
       arrows.forEach((b, i) => { b.hidden = i ? at >= all.length - 1 : !at; });
     };
-    const load = () => [...reel.children].forEach((img, i) => { if (Math.abs(i - at) < 2 && !img.src) img.src = `assets/places/${img.dataset.slug}.jpg`; });
+    const load = () => [...reel.children].forEach((img, i) => { if (Math.abs(i - at) < 2 && !img.src) img.src = address(img.dataset.slug, 960); });
     for (const one of all) {
       const img = new Image();
       img.dataset.slug = one[0];
       img.alt = p.name;
       img.decoding = 'async';
+      img.referrerPolicy = 'no-referrer';
       img.onload = () => img.classList.add('in');
-      img.onerror = () => { img.remove(); all = all.filter(q => q !== one); at = Math.min(at, Math.max(0, all.length - 1)); write(); load(); if (!all.length) { by.remove(); reel.remove(); } }; // the pattern and icon stay
+      img.onerror = () => { img.remove(); all = all.filter(q => q !== one); at = Math.min(at, Math.max(0, all.length - 1)); write(); load(); if (!all.length) { by.remove(); reel.remove(); count.remove(); } }; // the pattern and icon stay
       reel.append(img);
     }
     const go = d => reel.scrollTo({ left: (at + d) * reel.clientWidth, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
@@ -447,7 +454,7 @@ window.KhfiCity = (() => {
       const i = Math.round(reel.scrollLeft / (reel.clientWidth || 1));
       if (i !== at && all[i]) { at = i; write(); load(); }
     }, { passive: true });
-    face.append(reel, dots);
+    face.append(reel, dots, count);
     if (all.length > 1) {
       reel.tabIndex = 0;
       reel.setAttribute('role', 'group');
@@ -489,7 +496,7 @@ window.KhfiCity = (() => {
   function show(p, near = 0) {
     const body = [], face = el('div', 'face'), text = el('div', 'text');
     face.append(icon(p.kind));
-    if (p.photo) gallery(p, face, text);
+    if (p.photo || p.more) gallery(p, face, text);
     const stay = p.kind === 'stay';
     const part = (title, ...what) => { const s = el('section'); s.append(el('h4', '', title), ...what.map(w => typeof w === 'string' ? el('p', '', w) : w)); text.append(s); };
     if (p.kind === 'gem') face.classList.add('gem');
@@ -538,7 +545,7 @@ window.KhfiCity = (() => {
     link('Directions', `https://www.google.com/maps/dir/?api=1&destination=${p.at[1]},${p.at[0]}`);
     // Travellers' own videos and pictures of the place, one tap away.
     const look = encodeURIComponent(`${p.name}${p.town && !p.name.includes(p.town) ? ' ' + p.town : ''} Morocco`);
-    link('Photos', `https://www.google.com/search?udm=2&q=${look}`);
+    link('More photos on Google', `https://www.google.com/search?udm=2&q=${look}`);
     if (p.seen && !(p.video && /youtube/.test(p.seen))) link(/youtube/.test(p.seen) ? 'Seen on YouTube' : 'Read about it', p.seen);
     text.append(links, window.KhfiMe.report(p, now.id, now.updated));
     if (text.credit) text.append(text.credit);
@@ -602,7 +609,7 @@ window.KhfiCity = (() => {
     for (const p of places) {
       const li = el('li'), b = el('button');
       b.type = 'button';
-      b.append(p.kind === 'move' ? picture(window.KhfiMove.face(p)) : p.photo ? small(p) : pic ? picture(pic) : icon(p.kind));
+      b.append(p.kind === 'move' ? picture(window.KhfiMove.face(p)) : shot(p) ? small(p) : pic ? picture(pic) : icon(p.kind));
       const t = el('span'), sub = p.kind === 'move' ? p.note : [now.town ? '' : p.town && T(p.town), T(p.kind === 'stay' ? p.type[0].toUpperCase() + p.type.slice(1) : p.activity || '')].filter(Boolean).join('. ');
       t.append(el('b', '', p.name), el('small', '', sub));
       b.append(t);
@@ -620,7 +627,7 @@ window.KhfiCity = (() => {
   }
   // Everything of one kind in this city, below the map: its picture, then the choices.
   function choices(k) {
-    const [name, pic] = CHOICES[k], found = now.places.filter(fits).sort((a, b) => !!b.photo - !!a.photo || !!b.top - !!a.top || !!b.tel - !!a.tel), text = el('div', 'text'), head = el('div', 'chosen'), words = el('div');
+    const [name, pic] = CHOICES[k], found = now.places.filter(fits).sort((a, b) => !!shot(b) - !!shot(a) || !!b.top - !!a.top || !!b.tel - !!a.tel), text = el('div', 'text'), head = el('div', 'chosen'), words = el('div');
     words.append(el('h3', '', name), el('p', '', T(found.length === 1 ? '1 choice in {place}' : '{n} choices in {place}', { n: found.length, place: $('#city-name').textContent })));
     head.append(picture(pic), words);
     text.append(head, rows(found.slice(0, 60), pic));
@@ -740,10 +747,15 @@ window.KhfiCity = (() => {
     if (was) { const q = room(), s = now.view.s; look({ s, x: (q.l + q.r) / 2 - was.x * s, y: (q.t + q.b) / 2 - was.y * s }, true); }
   }
 
+  const shot = p => p.photo || p.more;
   // A small copy of a place's photo; the big one if there is no copy yet, and its mark if there is neither.
   function small(p) {
     const i = new Image();
     i.alt = ''; i.loading = 'lazy'; i.decoding = 'async';
+    if (!p.photo) { // only photos kept at Wikimedia Commons
+      i.referrerPolicy = 'no-referrer'; i.onerror = () => i.replaceWith(icon(p.kind)); i.src = address(p.more[0][0], 330);
+      return i;
+    }
     i.onerror = () => { i.onerror = () => i.replaceWith(icon(p.kind)); i.src = `assets/places/${p.photo}.jpg`; };
     i.src = `assets/small/${p.photo}.webp`;
     return i;
@@ -764,9 +776,9 @@ window.KhfiCity = (() => {
     // The fifteen to start with: the best known with a photo, and a few hidden gems.
     if (now.town) for (const p of [...now.places, ...now.moves]) p.inn = window.KhfiCityOf(id, p) === town;
     const inside = now.places.filter(p => !now.town || p.inn);
-    const top = inside.filter(p => p.top && !p.warn).sort((a, b) => !!b.photo - !!a.photo), gems = top.filter(p => p.kind === 'gem');
+    const top = inside.filter(p => p.top && !p.warn).sort((a, b) => !!shot(b) - !!shot(a)), gems = top.filter(p => p.kind === 'gem');
     const best = [...top.filter(p => p.kind !== 'gem').slice(0, 15 - Math.min(5, gems.length)), ...gems].slice(0, 15);
-    if (now.town && best.length < 8) best.push(...inside.filter(p => p.kind !== 'stay' && !p.warn && !best.includes(p)).sort((a, b) => !!b.photo - !!a.photo).slice(0, 8 - best.length)); // a small town shows what it has
+    if (now.town && best.length < 8) best.push(...inside.filter(p => p.kind !== 'stay' && !p.warn && !best.includes(p)).sort((a, b) => !!shot(b) - !!shot(a)).slice(0, 8 - best.length)); // a small town shows what it has
     if (!best.length) best.push(...inside.filter(p => p.kind !== 'stay')); // even a place with a warning is better than an empty town
     for (const p of best) p.best = true;
     now.towns = window.KHFI_TOWNS.map(([a, b, c, e], n) => ({ n, x: (a - m.x0) * m.kx, y: (m.y1 - e) * m.ky, w: (c - a) * m.kx, h: (e - b) * m.ky, map: window.KHFI_STREETS[n] })).filter(t => t.x < m.w && t.x + t.w > 0 && t.y < m.h && t.y + t.h > 0);
@@ -886,7 +898,7 @@ window.KhfiCity = (() => {
       const li = el('li'), b = el('button', p.kind === 'gem' ? 'gem' : ''), t = el('span');
       b.type = 'button';
       t.append(el('b', '', p.name), el('small', '', [p.town && T(p.town), T(p.activity)].filter(Boolean).join('. ')));
-      if (p.photo) { b.append(small(p)); }
+      if (shot(p)) { b.append(small(p)); }
       else b.append(icon(p.kind));
       b.append(t);
       b.addEventListener('click', () => { seek(false); window.KhfiCity.go(region, p.name, p.at); });

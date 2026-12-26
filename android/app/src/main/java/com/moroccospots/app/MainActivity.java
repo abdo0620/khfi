@@ -48,6 +48,7 @@ public class MainActivity extends Activity {
     // A name Google reserves for pages that live inside an app. It never leaves the phone.
     private static final String HOME = "appassets.androidplatform.net";
     // Places the team added or hid since this version: a list, never code. The same address as in js/contact.js.
+    private static final java.util.List<String> PHOTOS = java.util.Arrays.asList("thumb.wikimedia.org", "upload.wikimedia.org");
     private static final String LIVE = "https://abdo0620.github.io/khfi/added.json";
     private static final int LOCATION = 1;
     private WebView web;
@@ -99,7 +100,8 @@ public class MainActivity extends Activity {
         s.setSupportMultipleWindows(false);
         view.setWebViewClient(new WebViewClient() {
             @Override public WebResourceResponse shouldInterceptRequest(WebView v, WebResourceRequest request) {
-                if (LIVE.equals(request.getUrl().toString())) return null; // the one thing Morocco Spots may download
+                if (LIVE.equals(request.getUrl().toString())) return null; // the list of new places
+                if (PHOTOS.contains(request.getUrl().getHost()) && "https".equals(request.getUrl().getScheme())) return null; // more photos of a place
                 return HOME.equals(request.getUrl().getHost()) ? file(request.getUrl().getPath()) : nothing();
             }
             @Override public boolean shouldOverrideUrlLoading(WebView v, WebResourceRequest request) {

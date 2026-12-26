@@ -303,7 +303,7 @@ def build(release):
             key = f"{k}/{p['name']}"
             if key in hours: p['hours'] = hours[key]
             if key in checked: p['checked'] = checked[key]
-            if key in more and p.get('photo'): p['more'] = more[key]   # extra photos to swipe
+            if key in more: p['more'] = more[key]   # extra photos to swipe
             if key in videos: p['video'] = videos[key]   # a video about a little-known place
         first, keep = ([p for p in l if f"{k}/{p['name']}" not in closed] for l in (first, keep))
         used = {p.get('town') for p in first + keep}

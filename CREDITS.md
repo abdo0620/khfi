@@ -68,7 +68,7 @@ Map outline: Natural Earth (public domain). Fonts: Aref Ruqaa and El Messiri (SI
 
 ## Photos of places (`assets/places/`)
 
-Resized and compressed. Each credit is also shown under its photo in the app.
+Resized and compressed. Each credit is also shown under its photo in the app. The extra photos (`data/more_photos.json`) are shown straight from Wikimedia Commons: the author, the licence and a link to the original are under each photo.
 
 | File | Original | Author | Licence |
 |---|---|---|---|

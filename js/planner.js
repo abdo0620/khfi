@@ -164,13 +164,13 @@ window.KhfiPlan = (() => {
       last = { at, hotel: d.hotel };
     }
     // Only what the pages show is kept, so that a saved plan opens without loading any region.
-    const slim = p => ({ region: p.region, name: p.name, at: p.at, kind: p.kind, photo: p.photo, activity: p.activity, town: p.town, type: p.type });
+    const slim = p => ({ region: p.region, name: p.name, at: p.at, kind: p.kind, photo: p.photo, more: p.more?.slice(0, 1), activity: p.activity, town: p.town, type: p.type });
     return { you: structuredClone(you), left: you.where.filter(id => !regions.includes(id)), days: out.map(d => ({ region: d.region, town: d.town, far: d.far, places: d.places.map(slim), hotel: d.hotel && { ...slim(d.hotel), near: C.position(d.hotel, data[d.region].places) } })) };
   }
   const slots = n => ({ 1: ['Morning'], 2: ['Morning', 'Afternoon'], 3: ['Morning', 'Midday', 'Afternoon'] })[n] || ['Morning', 'Midday', 'Afternoon', 'Evening', 'Evening'];
   function placeRow(p, when, why) {
     const b = button('', `row ${p.kind === 'gem' ? 'gem' : ''}`, () => { const { region, name, at } = p; shut(); C.go(region, name, at); }), t = el('span');
-    if (p.photo) { b.append(C.small(p)); } else b.append(icon(p.kind));
+    if (p.photo || p.more) { b.append(C.small(p)); } else b.append(icon(p.kind));
     if (when) t.append(el('em', '', when));
     t.append(el('b', '', p.name), el('small', '', why || p.activity || ''));
     b.append(t);

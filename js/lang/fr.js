@@ -864,7 +864,7 @@ window.KHFI_TEXT = {
 "Open their page": "Ouvrir leur page",
 "Directions": "Itinéraire",
 "Videos": "Vidéos",
-"Photos": "Photos",
+"More photos on Google": "Plus de photos sur Google",
 "Seen on YouTube": "Vu sur YouTube",
 "Read about it": "En savoir plus",
 "Prices and reviews": "Prix et avis",
