@@ -18,7 +18,8 @@ App content
   Data safety: collects or shares user data? No.
     Why: location is used on the phone only, saved places stay on the phone, and an idea leaves the phone
     only when the person sends it with their own mail or message app.
-    Morocco Spots downloads one list of new places from GitHub and sends nothing about the person.
+    Morocco Spots downloads one list of new places from GitHub,
+    and loads photos of places from Wikimedia Commons. It sends nothing about the person.
     Change this answer if Morocco Spots ever gets a server, visitor statistics or crash reports.
 
 Before production (after the 14 days of testing)
