@@ -13,6 +13,14 @@ Photographs from Wikimedia Commons, cropped and resized. The cropped versions ke
 | agadir.jpg | [Agadir Areal view cropped.jpg](https://commons.wikimedia.org/wiki/File:Agadir_Areal_view_cropped.jpg) | Marco Riss | CC BY-SA 3.0 |
 | dakhla.jpg | [Dunes blanches dakhla.jpg](https://commons.wikimedia.org/wiki/File:Dunes_blanches_dakhla.jpg) | Houssain tork | CC BY-SA 4.0 |
 
+## Pictures of the choices (assets/pics)
+
+The taxis, buses, quad, balloon and the other drawings are made for Kenz Morocco. The other pictures are small copies of the cutouts below, with the same authors and licences.
+
+## Transport (js/transport.js)
+
+Positions © OpenStreetMap contributors (ODbL), some through Overture Maps. Positions and facts on fares also from Wikivoyage, CC BY-SA 4.0, shortened.
+
 ## Cutouts (assets/things)
 
 The people in the scenes (fig-*.svg) are drawn for Kenz Morocco and show nobody real. For the photographs: backgrounds removed; the camel is also colour-corrected and the door straightened.

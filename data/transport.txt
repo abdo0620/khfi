@@ -1,0 +1,152 @@
+# Where to take transport. Written by hand from OpenStreetMap and Wikivoyage positions, December 2026. City bus stops are added by tools/update_transport.py.
+# kind|name|longitude latitude|where it goes, or another short note
+grand|Big taxis, Sidi Mimoun|-7.9901 31.6220|To the Atlas, Imlil and Ourika
+grand|Big taxis, Bab Doukkala|-7.9973 31.6371|To towns around Marrakech
+grand|Big taxis, Imlil|-7.9211 31.1390|To Asni and Marrakech
+grand|Big taxis, Demnate|-7.0036 31.7334|
+grand|Big taxis, Boumalne Dades|-5.9856 31.3717|
+grand|Big taxis, Kelaat M’Gouna|-6.1285 31.2390|
+grand|Big taxis, Skoura|-6.5570 31.0613|To Ouarzazate
+grand|Big taxis, Tadla|-6.2677 32.5998|
+grand|Big taxis, Fquih Ben Salah|-6.6883 32.4954|
+grand|Big taxis, Tinghir|-5.5301 31.5209|To the Todra gorge
+grand|Big taxis, Merzouga|-4.0112 31.0950|To Rissani
+grand|Big taxis, Rissani|-4.2648 31.2808|To Merzouga
+grand|Big taxis, Erfoud|-4.2319 31.4306|To Rissani and Merzouga
+grand|Big taxis, Tata|-7.9717 29.7372|
+grand|Big taxis, Tiznit|-9.7205 29.6908|
+grand|Big taxis, Imsouane|-9.8203 30.8413|
+grand|Big taxis, El Ouatia|-11.3335 28.4953|
+grand|Big taxis, Foum el Oued|-13.4089 27.0984|To Laayoune
+grand|Big taxis, Tarfaya|-12.9254 27.9390|
+grand|Big taxis, El Jadida|-8.5150 33.2505|
+grand|Big taxis to El Jadida, Casablanca|-7.6368 33.5786|To El Jadida
+grand|Big taxis, Ouled Ziane|-7.5881 33.5765|To El Jadida
+grand|Big taxis, Tanger Ville station|-5.7846 35.7720|To Tanger Med port, about 25 dirhams a seat in 2025
+grand|Big taxis to Larache, Asilah|-6.0310 35.4652|To Larache, about 20 dirhams a seat
+grand|Big taxis to Tangier, Asilah|-6.0314 35.4659|To Tangier
+grand|Big taxis, Larache|-6.1528 35.1924|To Asilah, Tangier and Ksar el-Kebir
+grand|Big taxis, Ksar el-Kebir|-5.9051 34.9904|To Ouezzane
+grand|Big taxis to Martil, Tetouan|-5.3693 35.5671|To Martil beach
+grand|Big taxis, bus station of Tetouan|-5.3719 35.5605|To other cities
+grand|Big taxis, Martil|-5.2729 35.6184|To Tetouan
+grand|Big taxis to Tetouan and Tangier, Chefchaouen|-5.2756 35.1677|To Tetouan and Tangier
+grand|Big taxis to Bab Taza, Chefchaouen|-5.2628 35.1653|To Bab Taza and Ouezzane
+grand|Big taxis, Akchour|-5.1823 35.2437|Back to Chefchaouen. Few in the evening
+grand|Big taxis to Volubilis, Meknes|-5.5535 33.8992|To Moulay Idriss and Volubilis, about 12 dirhams a seat
+grand|Big taxis, Moulay Idriss|-5.5238 34.0570|To Meknes and Volubilis
+grand|Big taxis, El Hajeb|-5.3742 33.6908|
+grand|Big taxis, Ifrane|-5.1186 33.5227|To Azrou, Fes and Meknes
+grand|Big taxis, Touissit|-1.7640 34.4787|
+grand|Big taxis, train station of Fes|-5.0050 34.0470|Beside the train station
+grand|Big taxis to Azrou and Ifrane, Fes|-5.0010 34.0310|Beside the CTM station
+grand|Big taxis, Al Amir station, Meknes|-5.5455 33.8996|Beside the train station
+grand|Big taxis, Inezgane|-9.5272 30.3594|At the bus station. To Agadir and other cities
+grand|Big taxis, Taroudant|-8.8765 30.4646|At the bus station
+grand|Big taxis, Ouarzazate|-6.9291 30.9254|At the bus station
+grand|Big taxis, Oujda|-1.9306 34.6755|Beside the bus station
+petit|Small taxis, Essaouira|-9.7690 31.5106|At the gate of the old town
+coach|Bus station Bab Doukkala, Marrakech|-7.9990 31.6361|Many companies
+coach|New bus station Al Azzouzia, Marrakech|-8.0741 31.6820|10 km from the centre
+coach|Supratours, Marrakech|-8.0190 31.6298|Beside the train station
+coach|CTM, Marrakech|-8.0203 31.6268|Near the train station
+coach|Buses to Imlil and Ourika, Marrakech|-7.9922 31.6216|Minibuses to the Atlas
+coach|Bus station, Ouarzazate|-6.9290 30.9256|Big taxis leave from here too
+coach|CTM, Ouarzazate|-6.9114 30.9207|
+coach|Bus station, Beni Mellal|-6.3585 32.3435|
+coach|Bus station, Azilal|-6.5715 31.9579|
+coach|Bus station, Khouribga|-6.9189 32.8983|
+coach|Bus station, Settat|-7.6183 32.9957|
+coach|Bus station, Agadir|-9.5657 30.4163|CTM and Supratours stop here too
+coach|Bus station, Inezgane|-9.5271 30.3597|Main bus hub near Agadir. Big taxis too
+coach|CTM, Tiznit|-9.7230 29.6924|
+coach|Bus station, Taroudant|-8.8764 30.4649|Big taxis leave from here too
+coach|Bus station, Guelmim|-10.0577 28.9951|
+coach|Bus station, Tan-Tan|-11.1095 28.4276|
+coach|Bus station, Tata|-7.9696 29.7371|
+coach|Bus station, Laayoune|-13.2166 27.1625|CTM and Supratours
+coach|Bus station, Dakhla|-15.9444 23.7068|CTM and Supratours
+coach|Bus station, Smara|-11.6995 26.7384|
+coach|Bus station, Essaouira|-9.7590 31.5172|Local companies
+coach|CTM, Essaouira|-9.7570 31.5041|
+coach|Supratours, Essaouira|-9.7671 31.5109|Close to the old town
+coach|Bus station, Safi|-9.2356 32.2892|CTM too
+coach|Bus station, El Jadida|-8.4997 33.2447|CTM too
+coach|Supratours, Merzouga|-4.0105 31.0965|Buses to Marrakech and Fes
+coach|Supratours, Rissani|-4.2672 31.2818|
+coach|Supratours, Erfoud|-4.2315 31.4336|
+coach|Bus station, Errachidia|-4.4260 31.9291|
+coach|Bus station, Zagora|-5.8406 30.3521|
+coach|CTM, M’Hamid|-5.7183 29.8252|
+coach|Bus station, Tangier|-5.8602 35.7282|10 km from the old town
+coach|CTM, Tangier|-5.7921 35.7512|
+coach|Bus station, Tetouan|-5.3721 35.5608|All companies except CTM
+coach|CTM, Tetouan|-5.3721 35.5675|
+coach|Bus station, Asilah|-6.0303 35.4641|
+coach|Bus station, Larache|-6.1444 35.1631|
+coach|Bus station, Kenitra|-6.5738 34.2650|
+coach|Bus station, Rabat|-6.8820 33.9683|
+coach|CTM, Rabat|-6.8699 33.9869|
+coach|Bus station, Salé|-6.8019 34.0354|
+coach|Bus station Ouled Ziane, Casablanca|-7.5885 33.5750|Most companies
+coach|CTM, Casablanca|-7.6111 33.5961|
+coach|Bus station, Chefchaouen|-5.2748 35.1677|15 minutes on foot from the old town
+coach|Bus station, Nador|-2.9203 35.1750|
+coach|CTM, Nador|-2.9265 35.1784|
+coach|Bus station, Fes|-4.9868 34.0646|Beside the old town
+coach|CTM, Fes|-5.0007 34.0312|Taxis wait nearby
+coach|Supratours, Fes|-5.0044 34.0458|Near the train station
+coach|Bus station, Meknes|-5.5749 33.8904|
+coach|CTM, Meknes|-5.5370 33.8977|Near the train station
+coach|CTM, Ifrane|-5.1151 33.5265|
+coach|Bus station, Taza|-3.9754 34.2241|
+coach|CTM, Taza|-4.0080 34.2218|
+coach|Bus station, Midelt|-4.7260 32.6792|
+coach|Bus station, Oujda|-1.9308 34.6758|Big taxis leave next door
+train|Marrakech station|-8.0177 31.6304|
+train|Benguerir station|-7.9586 32.2458|
+train|Settat station|-7.6234 32.9940|
+train|Khouribga station|-6.9087 32.8836|
+train|Casa-Voyageurs station|-7.5900 33.5900|Fast trains to Rabat and Tangier
+train|Casa-Port station|-7.6119 33.5992|Close to the centre and Hassan II Mosque
+train|Casa-Oasis station|-7.6315 33.5545|
+train|Casablanca Airport station|-7.5786 33.3741|
+train|Rabat-Agdal station|-6.8575 34.0012|Fast trains stop here
+train|Kenitra station|-6.5818 34.2515|Fast trains stop here
+train|Tanger-Ville station|-5.7862 35.7716|Fast trains to Rabat and Casablanca
+train|Asilah station|-6.0236 35.4822|2 km from the old town
+train|Ksar el-Kebir station|-5.9060 35.0099|
+train|Souk el-Arbaa station|-5.9986 34.6846|
+train|Sidi Kacem station|-5.7188 34.2310|
+train|Meknes station|-5.5317 33.8966|
+train|Meknes Al Amir Abdelkader station|-5.5451 33.8992|Closer to the old town
+train|Fes station|-5.0053 34.0472|
+train|Taza station|-4.0084 34.2331|
+train|Guercif station|-3.3495 34.2295|
+train|Taourirt station|-2.8983 34.4087|
+train|Oujda station|-1.9245 34.6800|
+train|Nador-Ville station|-2.9280 35.1839|
+train|El Jadida station|-8.5106 33.2187|3 km from the centre
+train|Safi station|-9.2445 32.2854|
+plane|Marrakech Menara airport|-8.0267 31.6011|Bus 19 goes to Jemaa el-Fna, about 30 dirhams
+plane|Ouarzazate airport|-6.9085 30.9380|
+plane|Beni Mellal airport|-6.3186 32.4008|
+plane|Agadir Al Massira airport|-9.4106 30.3261|An airport bus goes to the centre, about 50 dirhams
+plane|Guelmim airport|-10.0458 29.0246|
+plane|Essaouira Mogador airport|-9.6817 31.3975|
+plane|Laayoune airport|-13.2245 27.1422|
+plane|Dakhla airport|-15.9288 23.7227|
+plane|Tangier Ibn Battouta airport|-5.9214 35.7307|An airport bus goes to the train station
+plane|Tetouan airport|-5.3169 35.5956|
+plane|Rabat-Salé airport|-6.7514 34.0514|
+plane|Casablanca Mohammed V airport|-7.5844 33.3689|A train goes to the city
+plane|Al Hoceima airport|-3.8394 35.1769|
+plane|Nador airport|-3.0282 34.9888|
+plane|Fes-Saïs airport|-4.9788 33.9282|
+plane|Oujda airport|-1.9342 34.7920|
+plane|Errachidia airport|-4.3983 31.9475|
+plane|Zagora airport|-5.8595 30.2667|
+ferry|Tanger Ville port|-5.8035 35.7893|Ferries to Tarifa. In the city
+ferry|Tanger Med port|-5.5160 35.8774|Ferries to Algeciras. About 45 km from Tangier
+ferry|Al Hoceima port|-3.9234 35.2464|Mostly in summer
+ferry|Nador port|-2.9189 35.2711|In Beni Ensar

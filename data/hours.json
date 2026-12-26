@@ -90,5 +90,16 @@
   "price": "The cable car costs about 130 dirhams there and back.",
   "from": "https://www.komoot.com/highlight/8080632",
   "date": "2025-10"
+ },
+ "tangier/Tanger City Tour": {
+  "open": "City route from 09:00 to 17:00, until 18:00 from April to September. The Hercules Caves route starts at 11:00 or 12:00.",
+  "price": "130 dirhams, children from 6 to 14 pay 60.",
+  "from": "https://tanger.city-tour.com/en/rates",
+  "date": "2026-12"
+ },
+ "marrakech/Marrakech City Tour": {
+  "open": "From 09:00, about every 20 minutes.",
+  "from": "https://www.alsa.ma/en/bus-turistique",
+  "date": "2026-12"
  }
 }

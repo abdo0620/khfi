@@ -159,7 +159,6 @@ body.lit h1{color:var(--ivory)}
 .gem:not(.many) svg:not(.star8){stroke:var(--navy);stroke-width:2}
 .gem:not(.many) i{inset:1px}
 .gold i::after{content:"";position:absolute;right:-1px;top:-1px;width:11px;height:11px;background:#F2A03D;border:1.5px solid var(--ivory);transform:rotate(45deg);border-radius:2px}
-#kinds [data-kind=gem]{background:#F2A03D;border-color:#F2A03D;color:var(--navy)}
 .pin.sel{z-index:2}
 .pin.sel i{scale:1.35}
 .sel .star8{fill:var(--navy)!important;stroke:var(--ivory)}
@@ -192,10 +191,45 @@ body.lit h1{color:var(--ivory)}
 #kinds{display:flex;gap:8px;padding:0 14px;overflow-x:auto;scrollbar-width:none;touch-action:pan-x}
 #kinds::-webkit-scrollbar{display:none}
 #kinds::before,#kinds::after{content:"";margin:auto}
-#kinds button{flex:none;display:flex;align-items:center;gap:6px;min-height:44px;padding:4px 13px;border:1.5px solid var(--ivory);border-radius:12px;background:var(--deep);color:var(--ivory);font:600 15px/1 "El Messiri",system-ui,sans-serif;cursor:pointer;transition:background .2s ease,color .2s ease}
-#kinds button[aria-pressed=true]{background:var(--ivory);color:var(--deep)}
-#kinds svg,#card li svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
-#kinds b{font-weight:500}
+#kinds button{position:relative;flex:none;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;min-width:82px;max-width:112px;min-height:84px;padding:6px 3px 7px;border:1.5px solid transparent;border-radius:18px;background:none;color:var(--ivory);font:600 14px/1.05 "El Messiri",system-ui,sans-serif;text-align:center;text-shadow:0 0 4px var(--deep),0 0 6px var(--deep);cursor:pointer}
+#kinds button span{display:grid;place-items:center;min-height:30px;width:min-content;min-width:100%;text-wrap:balance}
+#kinds button>img,#kinds button>svg{flex:none;width:64px;height:42px;object-fit:contain;transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
+#kinds button>svg{padding:4px 0;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linejoin:round}
+#kinds button:hover>img,#kinds button[aria-pressed=true]>img{transform:translateY(-3px) scale(1.12)}
+#kinds button[aria-pressed=true]{background:var(--ivory);color:var(--deep);text-shadow:none}
+#kinds [data-kind=menu]{border-color:var(--ivory)}
+#kinds b{position:absolute;top:2px;right:4px;min-width:20px;padding:3px 5px 1px;border-radius:9px;background:var(--ivory);color:var(--deep);font-size:12px;line-height:1.1;text-shadow:none}
+#kinds button[aria-pressed=true] b{background:var(--deep);color:var(--ivory)}
+#card li svg{flex:none;width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+/* Big pictures to choose from, the guide to getting around, and the list of one kind. */
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:10px;margin:14px 0 18px}
+#plan .pic-choice{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:8px;min-height:132px;padding:12px 6px 10px;border:1.5px solid rgb(13 36 62/.16);border-radius:20px;background:#fff;text-align:center;font-size:16px;line-height:1.1;cursor:pointer}
+.pic-choice img{width:88px;height:68px;object-fit:contain;transition:transform .35s cubic-bezier(.2,1.5,.4,1)}
+.pic-choice:hover img,.pic-choice:focus-visible img{transform:translateY(-3px) scale(1.08)}
+.pic-choice b{display:grid;place-items:center;min-height:36px;font-weight:600;text-wrap:balance}
+.pic-choice small{position:absolute;top:8px;right:9px;font:600 13px/1 system-ui,sans-serif;opacity:.7}
+.late{display:flex;align-items:center;gap:14px;margin:12px 0;padding:14px;border-radius:20px;background:#FCE9CF}
+.late img{flex:none;width:58px;height:58px}
+.late b{font-size:18px}.late p{margin:4px 0 0}
+#plan .ride{display:flex;justify-content:center;align-items:flex-end;gap:14px;margin:4px 0 14px;padding:22px 14px 18px;border-radius:22px;background:var(--deep)}
+#plan .ride img{min-width:0;max-width:46%;height:92px;object-fit:contain;filter:drop-shadow(0 4px 6px rgb(0 0 0/.3))}
+#plan .also{margin:0 0 4px;font-weight:600;opacity:.75}
+#plan .cost{margin:10px 0;padding:11px 14px;border-radius:14px;background:rgb(13 36 62/.07)}
+#plan .row img[src*="/pics/"]{object-fit:contain;border-radius:0}
+.face.ride>img{position:relative;inset:auto;width:auto;height:124px;max-width:70%;object-fit:contain;opacity:1;animation:none;filter:drop-shadow(0 4px 6px rgb(0 0 0/.35))}
+.chosen{display:flex;align-items:center;gap:14px;padding-right:44px}
+.chosen img{flex:none;width:84px;height:62px;object-fit:contain}
+.chosen h3,.chosen p{margin:0}
+#card .chosen h3{margin:0 0 5px;font-size:26px;line-height:1.1}
+#card button.line{display:block;width:100%;min-height:48px;margin:14px 0 0;border:1.5px solid var(--deep);border-radius:14px;background:none;color:var(--deep);font:600 17px/1 "El Messiri",system-ui,sans-serif;cursor:pointer}
+#card li button>img{flex:none;width:52px;height:52px;border-radius:13px;object-fit:cover}
+#card li button>img[src*="/pics/"]{object-fit:contain;border-radius:0}
+#card li button>svg{width:52px;height:52px;padding:12px;border-radius:13px;background:var(--deep);stroke:var(--ivory)}
+#card li button>span{min-width:0}
+#card li button b{display:block;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
+#card li button small{display:block;margin-top:1px;font:400 14px/1.3 system-ui,sans-serif;opacity:.8}
+.going{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:10px;padding:10px 14px;border:1.5px solid rgb(13 36 62/.2);border-radius:16px;background:#fff;color:var(--navy);font:600 17px/1.2 "El Messiri",system-ui,sans-serif;text-align:left;cursor:pointer}
+.going img{width:62px;height:44px;object-fit:contain}
 #city>small{position:absolute;right:8px;bottom:4px;font-size:11px;opacity:.85;pointer-events:none;text-shadow:0 0 4px var(--deep)}
 #card{position:absolute;z-index:5;left:0;right:0;bottom:0;max-height:62%;overflow-y:auto;overscroll-behavior:contain;border-radius:30px 30px 0 0;background:var(--ivory);color:var(--navy);transform:translateY(105%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;touch-action:pan-y;outline:0}
 .reading #card{transform:none;visibility:visible;transition:transform .45s var(--ease)}
@@ -367,7 +401,7 @@ body.lit h1{color:var(--ivory)}
 @keyframes pop{from{opacity:0;transform:scale(.2) rotate(-45deg)}}
 @media (max-height:620px){.pic{height:88px}.pic b{font-size:14px}#city-hint{font-size:13.5px}#top{padding-inline:62px}}
 @media (max-height:480px){#best{display:none}#tools{display:flex;flex-direction:row-reverse;align-items:center;padding-top:14px}#tabs{flex:none;width:auto;margin:0 0 0 12px}#tabs button{padding-inline:8px}#kinds{flex:1;min-width:0}}
-@media (min-width:900px){#kinds{flex-wrap:wrap;justify-content:center}#kinds::before,#kinds::after{display:none}}
+@media (min-width:900px){#kinds{scrollbar-width:thin}}
 @media (min-width:800px),(orientation:landscape){
   #card{left:auto;right:16px;top:16px;bottom:16px;max-height:none;width:min(380px,46vw);border-radius:30px;transform:translateX(110%)}
   .face{height:clamp(110px,28vh,240px)}

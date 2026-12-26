@@ -91,14 +91,14 @@ def low(s): return unicodedata.normalize('NFKD', s).encode('ascii', 'ignore').de
 
 TYPES = {  # a listing's own category is enough
     'history': 'palace lighthouse castle fort', 'museum': 'museum art_museum history_museum science_museum civilization_museum',
-    'nature': 'national_park nature_reserve botanical_garden cave', 'water': 'surfing kiteboarding boat_tour scuba_diving_center diving sailing jet_ski',
-    'ride': 'atv_rental_tour horseback_riding_service equestrian_facility hot_air_balloons_tour bike_rental hiking_trail',
+    'nature': 'national_park nature_reserve botanical_garden cave', 'water': 'surfing kiteboarding boat_tour scuba_diving_center diving sailing jet_ski jet_skis_rental',
+    'ride': 'atv_rental_tour horseback_riding_service equestrian_facility hot_air_balloons_tour bike_rental hiking_trail sky_diving', 'craft': 'cooking_school',
     'fun': 'golf_course water_park zoo escape_room bowling_alley'}
 TYPES = {t: k for k, v in TYPES.items() for t in v.split()}
 ACTIVE = W('sport|tour|travel|rental|recreation|entertain')
 NAMES = [  # or: its name matches, within a related category
     ('water', W(r'\b(kite\w*|surf(?!ace)\w*|windsurf\w*|wing ?foil|diving|plongee|jet ?ski|sailing|watersports?|boat trips?|catamaran)\b'), ACTIVE),
-    ('ride', W(r'\b(quads?|buggy|camel\w*|chameaux?|dromadaires?|horses?|cheval|chevaux|cavaliers|equestre|balloon\w*|montgolfiere|bikes?|velos?|trek\w*|hiking|randonnees?|sandboard\w*|4x4)\b'), ACTIVE),
+    ('ride', W(r'\b(quads?|buggy|camel\w*|chameaux?|dromadaires?|horses?|cheval|chevaux|cavaliers|equestre|balloon\w*|montgolfiere|bikes?|velos?|trek\w*|hiking|randonnees?|sandboard\w*|4x4|parapente|paragliding|skydiv\w*|rock climbing)\b'), ACTIVE),
     ('tour', W(r'\b(tours?|excursions?|guides?|guided|desert|sahara|adventures?|aventures?|discovery|circuits?)\b'), W(r'tour_operator|sightseeing|visitor_center|bus_tour')),
     ('hammam', W(r'\b(hammam\w*|bains? maures?)\b'), W('spa|wellness|beauty|bath|entertain|historic')),
     ('craft', W(r'\b(pottery|poterie|potier|ceramic\w*|ceramique|zellige|tanner\w*|weav\w*|tissage|cooking (class|school)\w*|cours de cuisine|cookery|ensemble artisanal|artisanat|cooperative.*argan\w*|argan\w*.*cooperative|thuya)\b'), W('arts|craft|education|shopping|agricult|school|tour|manufactur|specialty|lessons')),
@@ -128,14 +128,15 @@ def kind_of(r):
     if NOT.search(n): return
     kind = next((k for k, rx, px in NAMES if rx.search(n) and px.search(where)), None)
     if not kind and path[0] != 'geographic_entities' and (r['confidence'] or 0) > .75 and path[-1] in TYPES and (path[-1] not in ('museum', 'cave', 'palace') or re.search('mus|cave|grott|pal', n)): kind = TYPES[path[-1]]
-    if not kind or (r['confidence'] or 0) < NEEDS.get(kind, .6): return
     reach = r['websites'] or r['phones'] or r['socials']
+    sure = .5 if kind in ('water', 'ride') and r['phones'] and next((1 for k, rx, _ in NAMES[:2] if rx.search(n)), 0) else NEEDS.get(kind, .6)   # its name says what it does, and it can be called
+    if not kind or (r['confidence'] or 0) < sure: return
     if kind in ('water', 'ride', 'hammam') and not reach: return
     if kind == 'tour' and not (r['websites'] and r['phones']): return
     return kind
 
 DO = [  # one plain line per listing, from what its name and category say; nothing is invented about the business
-    ('kite', 'Kitesurfing: lessons or gear hire'), ('wind ?surf|wing', 'Windsurfing and wing foiling'), ('surf', 'Surfing: lessons or board hire'), ('diving|plong|scuba', 'Scuba diving'),
+    ('kite', 'Kitesurfing: lessons or gear hire'), ('wind ?surf|wing', 'Windsurfing and wing foiling'), ('surf', 'Surfing: lessons or board hire'), ('parapente|paraglid', 'Paragliding flights'), ('skydiv|sky_diving', 'Skydiving'), ('rock climb', 'Rock climbing'), ('diving|plong|scuba', 'Scuba diving'),
     ('jet ?ski', 'Jet ski rides'), ('sail|boat|catamaran', 'Boat trips'), ('quad|buggy|atv', 'Quad and buggy rides'), ('camel|chameau|dromadaire', 'Camel rides'),
     ('horse|cheva|cavalier|equestr', 'Horse riding'), ('balloon|montgolf|by air', 'Hot air balloon flights'), ('bike|velo|rides', 'Bike hire and rides'), ('trek|hik|randonn', 'Hiking and trekking'), ('4x4', 'Trips by 4x4'),
     ('cook|cuisine', 'Moroccan cooking classes'), ('pott|poter|potier|ceram|zellige', 'Pottery and ceramics'), ('argan', 'Argan oil makers'), ('tissage|weav', 'Weaving'), ('^souk|^marche|^market', 'Browse the market'),

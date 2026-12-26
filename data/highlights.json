@@ -223,6 +223,18 @@
         "same": "mos\\w+ hassan ii|hassan ii mosque!",
         "photo": "hassan-ii-mosque",
         "by": "Walaadari, CC BY-SA 4.0"
+      },
+      {
+        "name": "Tanger City Tour",
+        "kind": "tour",
+        "at": [
+          -5.8036,
+          35.7885
+        ],
+        "activity": "See the city from an open-top bus. Get on and off as often as you like for 48 hours.",
+        "web": "https://tanger.city-tour.com/en",
+        "way": "Starts at the port, in the city.",
+        "same": "tanger city tour"
       }
     ]
   },
@@ -1023,6 +1035,18 @@
         "activity": "Look for carved daggers, animals and shields on the rocks of this high pasture. In winter people come here to ski.",
         "history": "Herders carved them thousands of years ago.",
         "same": "ouka[iy]+meden$"
+      },
+      {
+        "name": "Marrakech City Tour",
+        "kind": "tour",
+        "at": [
+          -8.0128,
+          31.6244
+        ],
+        "activity": "See the city from an open-top bus. Get on and off as often as you like.",
+        "web": "https://www.alsa.ma/en/bus-turistique",
+        "way": "One of its stops is at the Palais des Congrès.",
+        "same": "city tour marrakech"
       }
     ]
   },

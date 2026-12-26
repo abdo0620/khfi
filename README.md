@@ -40,6 +40,8 @@ loses many places. On GitHub, `.github/workflows/update-places.yml` runs it ever
 - `js/people.js`: ideas and "It is right / It is wrong" go to the Kenz Morocco team only. In the claude.ai preview they are kept in the page's database; whoever may edit the page sees **Ideas > Review ideas**, ticks the four steps and puts the place on the map or refuses it. A site of its own needs a small server with accounts: replace `connect()`. Until then ideas stay on the phone and are sent as a message.
 - `js/contact.js` holds what only the owner can fill in: public email, WhatsApp, publisher, CNDP number, and the day of the final version for the start page.
 - `terms.html` and `privacy.html`: change the date at the top when you change them.
+- `data/transport.txt` lists taxi ranks, stations, airports and ports by hand; `tools/update_transport.py` adds the city bus stops and writes `js/transport.js`. The guide itself (how it works, how to pay) is in `js/move.js`.
+- `tools/build_pictures.py` makes the pictures of the choices in `assets/pics/` (transparent PNG).
 - `tools/build_figures.py` draws the people (`assets/things/fig-*.svg`). They are drawn so that no real person is shown.
 - Challenges are the list `QUESTS` in `js/me.js`. Add new texts to `js/lang/` too.
 

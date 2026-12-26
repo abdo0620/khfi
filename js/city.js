@@ -9,6 +9,19 @@ window.KhfiCity = (() => {
   const IVORY = a => `rgb(251 246 238 / ${a})`;
   const KNOWN = { tangier: 'Tangier, Rabat, Casablanca', chefchaouen: 'Chefchaouen, Al Hoceima', fes: 'Fes, Meknes, Ifrane', marrakech: 'Marrakech, Ouarzazate, Imlil', essaouira: 'Essaouira, Oualidia, Safi', merzouga: 'Merzouga, Todra, Zagora', agadir: 'Agadir, Taghazout, Tafraoute', dakhla: 'Dakhla, Laayoune, Tarfaya' };
   const KINDS = { best: 'Must see', gem: 'Hidden gems', history: 'History', museum: 'Museums', craft: 'Crafts & souks', food: 'Food & drink', nature: 'Nature & beaches', water: 'Water sports', ride: 'Rides & treks', tour: 'Guided tours', hammam: 'Hammams', stay: 'Hotels', fun: 'Family & sport' };
+  // What the visitor can choose, each with a picture from assets/pics. A place may fit more than one.
+  const text = p => p.say ??= `${p.name} ${p.activity || ''}`.toLowerCase(), says = (rx, kinds) => p => (!kinds || kinds.includes(p.kind)) && rx.test(text(p));
+  const OUT = ['ride', 'water', 'tour', 'fun', 'gem'], is = k => p => p.kind === k;
+  const CHOICES = {
+    best: ['Must see', 'star-plate', p => p.best], gem: ['Hidden gems', 'lantern', is('gem')],
+    quad: ['Quad & buggy', 'quad', says(/\bquads?\b|buggy|buggies/, OUT)], camel: ['Camel rides', 'camel', says(/camel|dromad/, ['ride', 'tour'])], horse: ['Horse riding', 'horseman', says(/horse|cheval|[ée]questre/, OUT)],
+    surf: ['Surfing', 'surfboard', p => says(/\bsurf/, OUT)(p) && !/kite|wind ?surf/.test(text(p))], kite: ['Kite & windsurf', 'kite', says(/kite|wind ?surf|wing foil/, OUT)], dive: ['Diving', 'mask', says(/diving|plong[ée]e|snorkel/, ['water'])],
+    boat: ['Boats & jet ski', 'blue-boat', p => p.kind === 'water' && !/surf|kite|diving|plong[ée]e/.test(text(p)) || says(/boat|jet ?ski/, ['tour', 'fun'])(p)],
+    balloon: ['Balloon & flying', 'balloon', says(/balloon|montgolf|paraglid|parapente|skydiv/, OUT)], hike: ['Hiking & climbing', 'boots', says(/hik|trek|climb|randonn/, ['ride', 'tour', 'nature', 'gem'])], bike: ['Bikes', 'bike', says(/\bbikes?\b|v[ée]lo/, ['ride', 'tour'])],
+    jeep: ['4x4 trips', 'jeep', says(/4x4|sandboard/, OUT)], tour: ['Bus & guided tours', 'tour-bus', is('tour')], cook: ['Cooking classes', 'pan', says(/cook|cuisine/, ['craft', 'food', 'tour'])], food: ['Food & drink', 'clay-tagine', is('food')],
+    craft: ['Crafts & souks', 'slippers', p => p.kind === 'craft' && !/cooking class/.test(text(p))], history: ['History', 'arch-door', is('history')], museum: ['Museums', 'amphora', is('museum')], beach: ['Beaches', 'parasol', says(/beach|plage|playa/, ['nature', 'gem'])],
+    nature: ['Nature', 'cedar', p => p.kind === 'nature' && !/beach|plage|playa/.test(text(p))], hammam: ['Hammams', 'bucket', is('hammam')], golf: ['Golf', 'golf', says(/golf/, ['fun'])], fun: ['Family fun', 'slide', p => p.kind === 'fun' && !/golf/.test(text(p))],
+    stay: ['Hotels', 'bed', is('stay')], move: ['Transport', 'grand-white', is('move')] };
   const GAP = 40;     // stars closer than this many pixels share one star with a number
   const SPILL = .25;  // how far the drawn streets reach past the screen, so a drag shows no empty edge
   const sizes = new Map(); // how big each name is on the screen
@@ -24,7 +37,7 @@ window.KhfiCity = (() => {
     s.onerror = () => { s.remove(); delete files[src]; fail(new Error(`Could not load ${src}`)); };
     document.head.append(s);
   });
-  const load = id => Promise.all([script(`js/regions/${id}.js`), script(`js/places/${id}.js`), script('js/towns/index.js'), script(`js/hotels/${id}.js`).catch(() => {}), script('js/advice.js').catch(() => {})]);
+  const load = id => Promise.all([script(`js/regions/${id}.js`), script(`js/places/${id}.js`), script('js/towns/index.js'), script(`js/hotels/${id}.js`).catch(() => {}), script('js/advice.js').catch(() => {}), script('js/transport.js').catch(() => {})]);
 
   /* ---------- Streets: ivory lines over the region's colour, darker water, zellige in the parks ---------- */
   function draw() {
@@ -180,7 +193,8 @@ window.KhfiCity = (() => {
     city.classList.toggle('near', hide);
     now.low = $('#tools').getBoundingClientRect().top;
   }
-  const fits = p => (!now.town || p.inn) && (now.only === 'best' ? p.best : now.only ? p.kind === now.only : p.kind !== 'stay'); // hotels show when asked for
+  const fits = p => (!now.town || p.inn) && (now.only ? CHOICES[now.only][2](p) && (now.only !== 'move' || !now.way || p.way === now.way) : p.kind !== 'stay' && p.kind !== 'move'); // hotels and transport show when asked for
+  const some = () => now.only === 'move' ? now.moves : now.places;
 
   let redraw = 0, flight = 0, arrival = 0;
   function look(v, settled) {
@@ -219,7 +233,7 @@ window.KhfiCity = (() => {
     p.number = el('b'); p.label = el('span', '', p.name);
     button.type = 'button';
     button.style.setProperty('--wait', 300 + Math.min(pins.childElementCount, 24) * 25 + 'ms');
-    star.append(icon('star'), icon(p.kind), p.number);
+    star.append(icon('star'), icon(p.kind === 'move' ? { train: 'train', tram: 'train', plane: 'plane', ferry: 'water', stop: 'bus', coach: 'bus' }[p.way] || 'move' : p.kind), p.number);
     star.firstChild.classList.add('star8');
     button.append(star, p.label);
     button.addEventListener('click', () => press(p));
@@ -236,8 +250,8 @@ window.KhfiCity = (() => {
     return best;
   };
   function arrange() {
-    const { view: v, places, only, open } = now, W = city.clientWidth, H = city.clientHeight, leads = [], cells = new Map();
-    const pool = places.filter(p => fits(p) || p === open);
+    const { view: v, only, open } = now, W = city.clientWidth, H = city.clientHeight, leads = [], cells = new Map();
+    const pool = some().filter(p => fits(p) || p === open);
     if (open && pool.includes(open)) { pool.splice(pool.indexOf(open), 1); pool.unshift(open); } // the open place always shows as itself
     for (const p of pool) {
       p.sx = p.x * v.s + v.x; p.sy = p.y * v.s + v.y; p.group = [p];
@@ -268,7 +282,7 @@ window.KhfiCity = (() => {
       const gold = n > 1 && p.group.some(q => q.kind === 'gem');
       if (p.gold !== gold) { p.gold = gold; p.button.classList.toggle('gold', gold); } // a hidden gem is somewhere in this group
       if (p.text !== text) { p.text = text; p.label.textContent = T(text); }
-      const say = n > 1 ? T(only === 'stay' ? '{n} hotels around {place}' : '{n} things to do around {place}', { n, place: T(text) }) : `${T(p.name)}, ${T(KINDS[p.kind])}`;
+      const say = n > 1 ? T(only === 'stay' ? '{n} hotels around {place}' : only === 'move' ? '{n} stops around {place}' : '{n} things to do around {place}', { n, place: T(text) }) : `${T(p.name)}, ${T(p.kind === 'move' ? window.KhfiMove.WAYS[p.way].name : KINDS[p.kind])}`;
       if (p.aria !== say) { p.aria = say; p.button.setAttribute('aria-label', say); }
     }
     // Names go below their star, first come first served, wherever they cover nothing. Sizes are measured once per name.
@@ -296,7 +310,7 @@ window.KhfiCity = (() => {
   }
 
   function press(p) {
-    if (p.group.length === 1) return show(p);
+    if (p.group.length === 1) return p.kind === 'move' ? stop(p) : show(p);
     const r = room(), to = fit(p.group, r, now.closest), spread = q => Math.max(...['x', 'y'].map(a => Math.max(...q.map(o => o[a])) - Math.min(...q.map(o => o[a]))));
     if (spread(p.group) * now.closest < GAP || now.view.s > now.closest * .98) return list(p.group); // cannot be told apart on the map
     to.s = Math.min(now.closest, Math.max(to.s, now.view.s * 1.6));
@@ -337,7 +351,7 @@ window.KhfiCity = (() => {
     card.scrollTop = 0;
     card.inert = false;
     city.classList.add('reading');
-    for (const q of now.places) q.button?.classList.toggle('sel', q === p);
+    for (const q of [...now.places, ...now.moves]) q.button?.classList.toggle('sel', q === p);
     card.focus({ preventScroll: true });
   }
 
@@ -488,13 +502,34 @@ window.KhfiCity = (() => {
     fly({ s, x: (r.l + r.r) / 2 - p.x * s, y: (r.t + r.b) / 2 - p.y * s });
   }
 
-  function rows(places) {
+  // A place to take a taxi, a bus or a train.
+  function stop(p) {
+    const w = window.KhfiMove.WAYS[p.way], face = el('div', 'face ride'), text = el('div', 'text'), part = (title, ...what) => { const s = el('section'); s.append(el('h4', '', title), ...what.map(w => el('p', '', w))); text.append(s); };
+    face.append(picture(window.KhfiMove.face(p)));
+    text.append(el('span', 'kind', w.name), el('h3', '', p.name));
+    if (p.note) part('Good to know', p.note);
+    part('How to pay', w.pay[0], ...(w.price ? [w.price] : []));
+    const more = el('button', 'line', 'How it works'), links = el('nav');
+    more.type = 'button';
+    more.addEventListener('click', () => { shut(); window.KhfiPlan.sheet($('#kinds [data-kind=move]'), 'Getting around'); window.KhfiMove.way(p.way); });
+    for (const [label, href] of [['Google Maps', `https://www.google.com/maps/search/?api=1&query=${p.at[1]},${p.at[0]}`], ['Directions', `https://www.google.com/maps/dir/?api=1&destination=${p.at[1]},${p.at[0]}`]]) { const a = el('a', '', label); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; links.append(a); }
+    text.append(more, links, el('small', '', 'From open map data, December 2026. Stops can move, so ask someone nearby.'));
+    lift(T(p.name), [face, text], p);
+    const r = room(), s = Math.max(now.view.s, 60 * 110.8 / now.m.ky);
+    fly({ s, x: (r.l + r.r) / 2 - p.x * s, y: (r.t + r.b) / 2 - p.y * s });
+  }
+  const picture = n => { const i = new Image(); i.alt = ''; i.decoding = 'async'; i.src = `assets/pics/${n}.png`; return i; };
+
+  function rows(places, pic) {
     const ul = el('ul');
     for (const p of places) {
       const li = el('li'), b = el('button');
       b.type = 'button';
-      b.append(icon(p.kind), el('span', '', p.name));
-      b.addEventListener('click', () => { if (!fits(p)) filter(null); show(p); });
+      b.append(p.kind === 'move' ? picture(window.KhfiMove.face(p)) : p.photo ? small(p) : pic ? picture(pic) : icon(p.kind));
+      const t = el('span'), sub = p.kind === 'move' ? p.note : [now.town ? '' : p.town && T(p.town), T(p.kind === 'stay' ? p.type[0].toUpperCase() + p.type.slice(1) : p.activity || '')].filter(Boolean).join('. ');
+      t.append(el('b', '', p.name), el('small', '', sub));
+      b.append(t);
+      b.addEventListener('click', () => { if (p.kind === 'move') return stop(p); if (!fits(p)) filter(null); show(p); });
       li.append(b);
       ul.append(li);
     }
@@ -502,9 +537,39 @@ window.KhfiCity = (() => {
   }
   function list(group) {
     const text = el('div', 'text');
-    const title = T(group[0].kind === 'stay' ? '{n} hotels here' : '{n} things to do here', { n: group.length });
+    const title = T(group[0].kind === 'stay' ? '{n} hotels here' : group[0].kind === 'move' ? '{n} stops here' : '{n} things to do here', { n: group.length });
     text.append(el('h3', '', title), rows(group));
     lift(title, [text], null);
+  }
+  // Everything of one kind in this city, below the map: its picture, then the choices.
+  function choices(k) {
+    const [name, pic] = CHOICES[k], found = now.places.filter(fits).sort((a, b) => !!b.photo - !!a.photo || !!b.top - !!a.top || !!b.tel - !!a.tel), text = el('div', 'text'), head = el('div', 'chosen'), words = el('div');
+    words.append(el('h3', '', name), el('p', '', T(found.length === 1 ? '1 choice in {place}' : '{n} choices in {place}', { n: found.length, place: $('#city-name').textContent })));
+    head.append(picture(pic), words);
+    text.append(head, rows(found.slice(0, 60), pic));
+    if (found.length > 60) text.append(el('small', '', T('The first {n} are listed here. All of them are on the map.', { n: 60 })));
+    lift(T(name), [text], null);
+    fly(fit(found, room(), now.closest * .3));
+  }
+  // All the choices as big pictures.
+  function catalogue() {
+    now.rest?.();
+    const grid = el('div', 'pics'), P = window.KhfiPlan;
+    for (const b of kinds.children) if (b.dataset.kind !== 'menu' && b.dataset.kind !== 'all') {
+      const k = b.dataset.kind, c = P.button('', 'pic-choice', () => { if (k === 'move') return window.KhfiMove.menu(); P.shut(); choose(k); });
+      c.dataset.pick = k;
+      c.append(picture(CHOICES[k][1]), el('b', '', CHOICES[k][0]));
+      if (b.count) c.append(el('small', '', String(b.count)));
+      grid.append(c);
+    }
+    P.sheet(kinds.firstChild, 'What do you want to do?');
+    P.page('What do you want to do?', null, el('p', '', $('#city-name').textContent), grid, P.button('Show everything on the map', 'line', () => { P.shut(); filter(null); }));
+  }
+  function choose(k) {
+    filter(k);
+    const b = kinds.querySelector(`[data-kind=${k || 'all'}]`);
+    b?.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm.matches ? 'auto' : 'smooth' });
+    if (k && k !== 'best') choices(k);
   }
   function shut() {
     if (window.KhfiPlan?.shut()) return true;
@@ -520,13 +585,15 @@ window.KhfiCity = (() => {
     return true;
   }
 
-  function filter(k) {
-    now.only = k;
+  function filter(k, way = null) {
+    now.rest?.();
+    now.only = k; now.way = way;
     for (const b of kinds.children) b.setAttribute('aria-pressed', b.dataset.kind === (k || 'all'));
     if (now.asked) shut();
     if (k === 'best') return fly(now.home);
     strip();
-    fly(k ? fit(now.places.filter(fits), room(), now.closest * .3) : fit(now.corners, room()));
+    const found = k ? some().filter(fits) : [];
+    fly(found.length ? fit(found, room(), now.closest * .3) : k === 'move' ? now.home : fit(now.corners, room()));
   }
 
   /* ---------- Drag, pinch, wheel ---------- */
@@ -631,9 +698,10 @@ window.KhfiCity = (() => {
     now = { id, m, deep, town: place ? town : null, city: place, scope: place ? 'city' : 'region', centres: d.towns, shown: [], updated: d.updated, only: 'best', open: null, asked: false, drawn: null };
     hills(id); // drawn when they are ready, if they are not yet
     now.places = [...d.places.filter(p => !window.KhfiPeople.gone(id, p)), ...window.KhfiPeople.places(id), ...(window.KHFI_HOTELS?.[id] || []).map(h => ({ ...h, kind: 'stay' }))].map(p => ({ ...p, x: (p.at[0] - m.x0) * m.kx, y: (m.y1 - p.at[1]) * m.ky }));
+    now.moves = (window.KHFI_TRANSPORT?.[id] || []).map(([way, name, x, y, note]) => ({ kind: 'move', way, name, at: [x, y], note, x: (x - m.x0) * m.kx, y: (m.y1 - y) * m.ky }));
     now.places.sort((a, b) => !!b.top - !!a.top);
     // The fifteen to start with: the best known with a photo, and a few hidden gems.
-    if (now.town) for (const p of now.places) p.inn = window.KhfiCityOf(id, p) === town;
+    if (now.town) for (const p of [...now.places, ...now.moves]) p.inn = window.KhfiCityOf(id, p) === town;
     const inside = now.places.filter(p => !now.town || p.inn);
     const top = inside.filter(p => p.top && !p.warn).sort((a, b) => !!b.photo - !!a.photo), gems = top.filter(p => p.kind === 'gem');
     const best = [...top.filter(p => p.kind !== 'gem').slice(0, 15 - Math.min(5, gems.length)), ...gems].slice(0, 15);
@@ -644,18 +712,23 @@ window.KhfiCity = (() => {
     for (const t of now.towns) if (t.map) t.k = m.ky / t.map.ky;
     pins.replaceChildren();
     window.KhfiMe.strip(id, best, now.town);
-    kinds.replaceChildren(...['best', null, ...Object.keys(KINDS).slice(1)].flatMap(k => {
-      const n = inside.filter(p => k === 'best' ? p.best : k ? p.kind === k : p.kind !== 'stay').length;
+    const me = now, tiles = keys => keys.flatMap(k => {
+      const n = k === 'menu' || k === 'move' ? 1 : inside.filter(p => k ? CHOICES[k][2](p) : p.kind !== 'stay').length;
       if (!n) return [];
       const b = el('button');
       b.type = 'button';
       b.dataset.kind = k || 'all';
-      if (k) b.append(icon(k === 'best' ? 'star' : k));
-      b.append(el('span', '', k ? KINDS[k] : 'See all'), el('b', '', String(n)));
-      b.setAttribute('aria-pressed', k === 'best');
-      b.addEventListener('click', () => { filter(now.only === k ? 'best' : k); b.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calm.matches ? 'auto' : 'smooth' }); });
+      b.append(k && k !== 'menu' ? picture(CHOICES[k][1]) : icon(k ? 'menu' : 'star'), el('span', '', k === 'menu' ? 'Choose' : k ? CHOICES[k][0] : 'See all'));
+      if (k !== 'menu' && k !== 'move') { b.count = n; b.append(el('b', '', String(n))); }
+      if (k !== 'menu') b.setAttribute('aria-pressed', k === 'best');
+      b.addEventListener('click', () => { if (k === 'menu') return catalogue(); if (k === 'move') return window.KhfiMove.start(b); choose(now.only === k ? 'best' : k); });
       return [b];
-    }));
+    });
+    // Only what fits on the screen at once; the other choices come when the map has stopped moving.
+    const all = ['menu', 'best', 'move', 'gem', ...Object.keys(CHOICES).filter(k => !['best', 'move', 'gem', 'stay'].includes(k)), 'stay', null];
+    now.rest = () => { me.rest = null; if (now === me) kinds.append(...tiles(all.slice(5))); };
+    kinds.replaceChildren(...tiles(all.slice(0, 5)));
+    setTimeout(() => me.rest?.(), 750);
     kinds.scrollLeft = 0;
     city.classList.remove('reading');
     card.inert = true;
@@ -680,9 +753,10 @@ window.KhfiCity = (() => {
 
   // Go straight to one place, for the search.
   function reveal(name, at) {
-    const p = now?.places.find(q => q.name === name && q.at[0] === at[0] && q.at[1] === at[1]);
+    const p = now && [...now.places, ...now.moves].find(q => q.name === name && q.at[0] === at[0] && q.at[1] === at[1]);
     if (!p) return;
     if (now.town && !p.inn) { open(now.id, now.deep); return reveal(name, at); } // outside this city: show the whole region
+    if (p.kind === 'move') { filter('move', p.way); return stop(p); }
     if (!fits(p)) filter(p.kind === 'stay' ? 'stay' : null);
     show(p, 45 * 110.8 / now.m.ky); // 45 pixels per km: the town and what is around it
   }
@@ -707,10 +781,11 @@ window.KhfiCity = (() => {
   const seeking = () => city.classList.contains('seeking');
   function seek(on) {
     if (on === seeking()) return;
+    if (on && now.asked) shut(); // first, or it would close the search instead
     city.classList.toggle('seeking', on);
     search.inert = !on;
     for (const e of [pins, $('#tools'), $('#back'), $('#find')]) e.inert = on;
-    if (on) { if (now.asked) shut(); now.scope = now.town ? 'city' : 'region'; scoping(); ask.focus(); answer(); window.KhfiSearch.load(script).then(answer, answer); }
+    if (on) { now.scope = now.town ? 'city' : 'region'; scoping(); ask.focus(); answer(); window.KhfiSearch.load(script).then(answer, answer); }
     else { ask.blur(); if (now) $('#find').focus({ preventScroll: true, focusVisible: false }); }
   }
   async function answer() {
@@ -732,7 +807,10 @@ window.KhfiCity = (() => {
       if (hits.length) say = T('Nothing found in {place}. Here is the nearest we know.', { place: chip });
       if (hits.length) { const c = now.city?.at || now.places[0].at; hits.sort((a, b) => km(a.p.at, c) - km(b.p.at, c)); hits.length = Math.min(hits.length, 12); }
     }
-    if (!hits.length) return found.replaceChildren(el('p', '', 'Nothing found. Try other words, such as "beach", "museum" or a town.'));
+    // Asked for a taxi or a bus: the guide to getting around comes first.
+    const going = /\b(taxi|bus|autobus|coach|train|tren|tram|tramway|transport|indrive|uber|careem|ferry|airport|a[ée]roport|aeropuerto|gare|station)/i.test(text) ? el('button', 'going') : null;
+    if (going) { going.type = 'button'; going.append(picture('grand-white'), el('b', '', 'Getting around: taxis, buses and trains')); going.addEventListener('click', () => { seek(false); window.KhfiMove.start($('#find')); }); }
+    if (!hits.length) return found.replaceChildren(...(going ? [going] : []), el('p', '', 'Nothing found. Try other words, such as "beach", "museum" or a town.'));
     const ul = el('ul');
     for (const { p, region } of hits) {
       const li = el('li'), b = el('button', p.kind === 'gem' ? 'gem' : ''), t = el('span');
@@ -745,7 +823,7 @@ window.KhfiCity = (() => {
       li.append(b);
       ul.append(li);
     }
-    found.replaceChildren(...(say ? [el('p', 'where', say)] : []), ul);
+    found.replaceChildren(...(going ? [going] : []), ...(say ? [el('p', 'where', say)] : []), ul);
     found.scrollTop = 0;
   }
   $('#find').addEventListener('click', () => seek(true));
@@ -764,5 +842,6 @@ window.KhfiCity = (() => {
     here = { at, dot };
     if (now) arrange();
   }
-  return { region: () => now?.id, KNOWN, long, walk, stand, load, hills, script, el, icon, small, km, position, prices, credit, open, again: () => now && open(now.id, now.deep, now.town), close, shut, reveal, isOpen: () => !!now };
+  const middle = () => { const c = now.city?.at || [now.m.x0 + now.m.w / 2 / now.m.kx, now.m.y1 - now.m.h / 2 / now.m.ky]; return c; };
+  return { place: () => ({ id: now.id, town: now.city?.name || null, at: middle() }), only: filter, region: () => now?.id, KNOWN, long, walk, stand, load, hills, script, el, icon, small, km, position, prices, credit, open, again: () => now && open(now.id, now.deep, now.town), close, shut, reveal, isOpen: () => !!now };
 })();
