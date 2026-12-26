@@ -2,9 +2,10 @@
 # rank it leaves from (lon lat) | its town | goes to | its place (lon lat) | dirhams a seat | year of the price | source
 # Sources: osm = the rank's own name on OpenStreetMap; voy = Wikivoyage (CC BY-SA); web = travel sites, December 2026
 -5.8177 35.7804|Tangier|Achakar beach|-5.9377 35.7592|||osm
--5.8177 35.7804|Tangier|Boukhalef|-5.8809 35.7343|||osm
+-5.8177 35.7804|Tangier|Boukhalef|-5.8809 35.7343|7||osm web
 -5.8199 35.7817|Tangier|Rmilat park|-5.8615 35.7914|||osm
--5.8199 35.7817|Tangier|Cap Spartel|-5.9237 35.7904|||osm
+-5.8199 35.7817|Tangier|Cap Spartel|-5.9237 35.7904|20|2026|osm web
+-5.8199 35.7817|Tangier|Hercules Caves|-5.9391 35.7598|20|2026|web
 -5.8132 35.7791|Tangier|Beni Makada|-5.8107 35.7543|||osm
 -5.8145 35.7839|Tangier|Casabarata|-5.8238 35.7646|||osm
 -5.8145 35.7832|Tangier|Mesnana|-5.8583 35.7564|||osm
@@ -13,9 +14,9 @@
 -5.8038 35.7704|Tangier|Gueznaia|-5.9036 35.7160|||osm
 -5.8590 35.7282|Tangier|Asilah|-6.0314 35.4659|20|2026|osm voy
 -5.8590 35.7282|Tangier|Chefchaouen|-5.2756 35.1677|||osm
--5.8590 35.7282|Tangier|Tetouan|-5.3719 35.5605|||osm
+-5.8590 35.7282|Tangier|Tetouan|-5.3719 35.5605|40|2026|osm web
 -5.7846 35.7720|Tangier|Tanger Med port|-5.5137 35.8804|25|2025|osm
--5.3534 35.8511|Fnideq|Tangier|-5.8600 35.7276|||osm voy
+-5.3534 35.8511|Fnideq|Tangier|-5.8600 35.7276|40||osm voy web
 -5.3628 35.5691|Tetouan|Oued Laou|-5.0919 35.4492|||osm
 -5.3693 35.5671|Tetouan|Martil|-5.2729 35.6184|||voy
 -5.3719 35.5605|Tetouan|Fnideq|-5.3534 35.8511|||voy
@@ -55,6 +56,7 @@
 -1.9306 34.6755|Oujda|Taza|-4.0109 34.2224|||voy
 -3.8494 35.1566|Al Hoceima|Nador|-2.9205 35.1753|||osm
 -3.8494 35.1566|Al Hoceima|Tetouan|-5.3719 35.5605|||osm
+-3.8494 35.1566|Al Hoceima|Tangier|-5.8600 35.7276|||osm
 -6.5727 34.2640|Kenitra|Rabat|-6.8565 34.0002|||osm
 -6.5727 34.2640|Kenitra|Salé|-6.8059 34.0356|||osm
 -6.5698 34.2644|Kenitra|Mehdia|-6.6760 34.2533|||osm
