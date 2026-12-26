@@ -15,7 +15,8 @@ WHAT YOU GET
 - More than 1,200 places and hotels, with directions in your maps app
 - 76 hidden gems marked in gold, and a new one each day
 - Activities by type: quad, surf, camels, balloons, hammams, bus tours and more
-- How to take taxis, buses and trains, where to find them and how to pay
+- More than 300 taxi stations and 100 taxi routes on the map, with prices we could find
+- How to take taxis, buses and trains, and how to pay
 - A trip plan for every day, made after seven short questions
 - Hotels and riads by distance to the main sights
 - Search in a city, a region or all of Morocco, in your own words, such as "quiet beach"
@@ -32,8 +33,8 @@ The map and the places are kept on your phone. New places arrive when you are on
 PRIVATE
 No account and no adverts. Your saved places and your location stay on your phone.
 
-KNOW A GOOD PLACE?
-Suggest it in the app and send it to us. Our team checks each idea before it is added.
+YOU MAKE IT BETTER
+Know a taxi station, its route and price, or a good place? Add it in the app and send it to us. Our team checks everything before it goes on the map.
 
 Morocco Spots is in English, French and Spanish. It is an independent guide, not an official or government app. Details can change, so check them before you go. Map data: OpenStreetMap contributors and Overture Maps Foundation.
 
@@ -43,7 +44,7 @@ phone-1.jpg: The map of Morocco in Morocco Spots, with the coast lit up and a bo
 phone-2.jpg: The Coast region with its cities as stars, Oualidia chosen
 phone-3.jpg: Hidden gems of the Atlantic coast as gold stars on the map, with a list
 phone-4.jpg: Activities to choose from with pictures: quad, camel, balloon and more
-phone-5.jpg: The page about big taxis, with how they work and how to pay
+phone-5.jpg: The road a big taxi takes from Tangier to Asilah, with the price of a seat
 phone-6.jpg: Page of the Oualidia lagoon with a photo of a green fishing boat
 phone-7.jpg: A trip plan with places and a hotel for each day
 phone-8.jpg: Search results for "quiet beach"
@@ -66,7 +67,8 @@ DANS MOROCCO SPOTS
 - Plus de 1 200 lieux et hôtels, avec l'itinéraire dans votre appli de cartes
 - 76 lieux secrets marqués en doré, et un nouveau chaque jour
 - Des activités par type : quad, surf, dromadaire, montgolfière, hammam, visites en bus et plus
-- Comment prendre taxis, bus et trains, où les trouver et comment payer
+- Plus de 300 stations et 100 trajets de taxis sur la carte, avec les prix trouvés
+- Comment prendre taxis, bus et trains, et comment payer
 - Un plan de voyage jour par jour, après sept questions courtes
 - Des hôtels et des riads selon la distance aux sites
 - Une recherche par ville, par région ou dans tout le Maroc, avec vos mots, comme « plage calme »
@@ -83,8 +85,8 @@ La carte et les lieux sont gardés sur votre téléphone. Les nouveaux lieux arr
 PRIVÉ
 Ni compte, ni publicité. Vos lieux gardés et votre position restent sur votre téléphone.
 
-VOUS CONNAISSEZ UN BON ENDROIT ?
-Proposez-le dans l'appli et envoyez-le-nous. Notre équipe vérifie chaque idée avant de l'ajouter.
+C'EST VOUS QUI L'AMÉLIOREZ
+Vous connaissez une station de taxis, son trajet et son prix, ou un bon endroit ? Ajoutez-les dans l'appli et envoyez-les-nous. Notre équipe vérifie tout avant de les mettre sur la carte.
 
 Morocco Spots existe en français, en anglais et en espagnol. C'est un guide indépendant, pas une appli officielle ou gouvernementale. Les informations peuvent changer : vérifiez avant de partir. Données : contributeurs OpenStreetMap et Overture Maps Foundation.
 
@@ -94,7 +96,7 @@ phone-1.jpg: La carte du Maroc dans Morocco Spots, la côte illuminée, avec un 
 phone-2.jpg: La région Côte avec ses villes en étoiles, Oualidia choisie
 phone-3.jpg: Les lieux secrets de la côte atlantique en étoiles dorées sur la carte, avec une liste
 phone-4.jpg: Des activités à choisir en images : quad, dromadaire, montgolfière et plus
-phone-5.jpg: La page des grands taxis : comment ça marche et comment payer
+phone-5.jpg: La route d'un grand taxi de Tanger à Asilah, avec le prix d'une place
 phone-6.jpg: Page de la lagune de Oualidia avec la photo d'une barque verte
 phone-7.jpg: Un plan de voyage avec des lieux et un hôtel pour chaque jour
 phone-8.jpg: Résultats de la recherche « plage calme »
@@ -117,7 +119,8 @@ EN MOROCCO SPOTS
 - Más de 1.200 lugares y hoteles, con la ruta en tu app de mapas
 - 76 joyas ocultas marcadas en dorado, y una nueva cada día
 - Actividades por tipo: quad, surf, camellos, globos, hammams, visitas en bus y más
-- Cómo tomar taxis, autobuses y trenes, dónde encontrarlos y cómo pagar
+- Más de 300 paradas y 100 rutas de taxi en el mapa, con los precios encontrados
+- Cómo tomar taxis, autobuses y trenes, y cómo pagar
 - Un plan de viaje para cada día, tras siete preguntas cortas
 - Hoteles y riads según la distancia a los sitios principales
 - Búsqueda por ciudad, por región o en todo Marruecos, con tus palabras, como «playa tranquila»
@@ -134,8 +137,8 @@ El mapa y los lugares se guardan en tu teléfono. Los lugares nuevos llegan cuan
 PRIVADO
 Sin cuenta ni anuncios. Tus lugares guardados y tu ubicación se quedan en tu teléfono.
 
-¿CONOCES UN BUEN LUGAR?
-Proponlo en la app y envíanoslo. Nuestro equipo comprueba cada idea antes de añadirla.
+TÚ LA HACES MEJOR
+¿Conoces una parada de taxi, su ruta y su precio, o un buen lugar? Añádelos en la app y envíanoslos. Nuestro equipo lo comprueba todo antes de ponerlo en el mapa.
 
 Morocco Spots está en español, inglés y francés. Es una guía independiente, no una app oficial ni del gobierno. Los datos pueden cambiar: compruébalos antes de ir. Datos: colaboradores de OpenStreetMap y Overture Maps Foundation.
 
@@ -145,7 +148,7 @@ phone-1.jpg: El mapa de Marruecos en Morocco Spots, con la costa iluminada, un b
 phone-2.jpg: La región Costa con sus ciudades como estrellas, Oualidia elegida
 phone-3.jpg: Las joyas ocultas de la costa atlántica como estrellas doradas en el mapa, con una lista
 phone-4.jpg: Actividades para elegir con imágenes: quad, camello, globo y más
-phone-5.jpg: La página de los taxis grandes: cómo funcionan y cómo pagar
+phone-5.jpg: La carretera de un taxi grande de Tánger a Asilah, con el precio de una plaza
 phone-6.jpg: Página de la laguna de Oualidia con la foto de una barca verde
 phone-7.jpg: Un plan de viaje con lugares y un hotel para cada día
 phone-8.jpg: Resultados de la búsqueda «playa tranquila»

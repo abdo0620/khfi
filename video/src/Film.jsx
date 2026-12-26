@@ -252,7 +252,7 @@ export const SHOTS = [ // clip, filmed frame (negative: counted from the end), t
   ['journey', 302, 'Choose a region, then *a city*', '#8A4A12', '#E09A4C', ['fig-djellaba', 420], ['palms', 430]],
   ['journey', 438, '76 *hidden gems*, marked in gold', '#6E1C13', '#CB4F38', ['lantern', 420], ['clay-tagine', 270]],
   ['choose', 50, 'Choose *what to do*', '#8A4A12', '#E09A4C', ['fig-djellaba', 420], ['oranges', 170]],
-  ['move', 48, 'Taxis, buses, trains: *made simple*', '#004B60', '#0E9DB6', ['fig-kaftan', 420], ['palms', 430]],
+  ['move', 140, 'Find the taxi and *its route*', '#004B60', '#0E9DB6', ['fig-kaftan', 420], ['palms', 430]],
   ['journey', 475, 'Know it *before you go*', '#10284A', '#2F77AE', ['blue-boat', 210], ['gull', 230]],
   ['plan', -1, 'A *trip plan* for every day', '#8A4A12', '#E09A4C', ['fig-amazigh', 420], ['teapot', 260]],
   ['search', -60, 'Search in *your own words*', '#004B60', '#0E9DB6', ['surfboard', 440], ['flamingo', 330]],

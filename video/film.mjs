@@ -48,7 +48,17 @@ const CLIPS = {
     c.mark('place'); await c.tap('#card li button', 'Oualidia'); await c.roll(1.6); await c.scroll('#card', 430, 1.5); await c.roll(1.3);
   },
   choose: async c => { await city(c, 3); await c.roll(.6); await c.tap('#kinds [data-kind=menu]'); await c.roll(1.3); await c.tap('[data-pick=quad]'); await c.roll(2.2); },
-  move: async c => { await city(c, 3); await c.tap('#kinds [data-kind=move]'); await c.skip(.4); await c.roll(1); await c.tap('[data-way=grand]'); await c.roll(.9); await c.scroll('#plan', 420, 1.2); await c.roll(.8); },
+  move: async c => {
+    await enter(c); await c.tap(...region(0)); await c.skip(3); await c.tap('#cities button', 'Tangier'); await c.skip(4);
+    await c.tap('#kinds [data-kind=move]'); await c.skip(.4); await c.roll(.9); await c.tap('[data-way=grand]'); await c.roll(.7);
+    await c.show('#plan .row', 'Asilah'); await c.roll(.3); await c.tap('#plan .row', 'Asilah'); c.mark('route'); await c.roll(3.2);
+  },
+  add: async c => {
+    await enter(c); await c.tap(...region(0)); await c.skip(3); await c.tap('#cities button', 'Tangier'); await c.skip(4);
+    await c.tap('#ideas-open'); await c.skip(.3); await c.roll(.7); await c.tap('#plan button', 'Add a taxi route'); await c.skip(.3); await c.roll(.4);
+    await c.type('#plan .field:nth-of-type(1) input', 'Gare routière', .05); await c.scroll('#plan', 260, .5);
+    await c.type('#plan .field:nth-of-type(4) input', 'Asilah', .06); await c.type('#plan .field:nth-of-type(5) input', '20', .1); await c.roll(1.2);
+  },
   search: async c => { await city(c, 4); await c.roll(.5); await c.tap('#find'); await c.roll(.8); await c.type('#ask', BEACH, .77 / BEACH.length); await c.roll(.9); await c.scroll('#search', 330, 1.4); await c.roll(.6); },
   plan: async c => {
     await city(c, 3); await c.tap('#plan-open'); await c.skip(1); await c.roll(.5); await c.tap('#plan button', 'Plan my trip'); await c.roll(.7);
@@ -100,6 +110,7 @@ await Promise.all(want.map(async name => {
       const from = await page.evaluate(sel => { const all = [document.querySelector(sel), ...document.querySelectorAll(sel + ' *')]; const e = all.find(e => e.scrollHeight > e.clientHeight + 40 && /auto|scroll/.test(getComputedStyle(e).overflowY)) || all[0]; window.ROLL = e; return e.scrollTop; }, sel);
       for (let k = 1; k <= N; k++) { await page.evaluate(y => { window.ROLL.scrollTop = y; }, from + by * ease(k / N)); await step(); await shoot(); }
     },
+    show: (sel, text) => page.evaluate(([sel, text]) => { const w = window.KhfiLang.t(text); [...document.querySelectorAll(sel)].find(e => e.textContent.trim().startsWith(w))?.scrollIntoView({ block: 'center' }); }, [sel, text]),
     mark: k => { marks[k] = n; },
   };
   try { await CLIPS[name](c); } catch (e) { console.log(name, 'STOPPED', e.message.slice(0, 200)); }

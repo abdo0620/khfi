@@ -73,6 +73,7 @@ body.lit h1{color:var(--ivory)}
 .near #land{visibility:visible}
 #map{transform-origin:0 0}
 .near #map{opacity:0;visibility:hidden}
+#map .label{opacity:1;transition:fill .45s ease-in-out,opacity .3s ease .35s}.near #map .label{opacity:0;transition:opacity .12s}
 #land path{stroke-linejoin:round;vector-effect:non-scaling-stroke}
 #land .base{fill:var(--accent)}#land .own{fill:var(--accent);transition:fill .45s ease-in-out}
 #land .tiles{fill:url(#zellige-land)}

@@ -1,6 +1,10 @@
 // Every text of the video and of the store pictures in French and Spanish. *Words* between stars get a line under them.
 export const WORDS = {
   fr: {
+    'Find the taxi and *its route*': 'Trouvez le taxi et *son trajet*',
+    'More than 300 taxi stations, with prices and buses too.': 'Plus de 300 stations de taxis, des prix, et les bus aussi.',
+    '*You* make it better': '*Vous* l’améliorez',
+    'Add taxis, their routes and places. Our team checks them.': 'Ajoutez des taxis, leurs trajets et des lieux. On vérifie tout.',
     'Tired of scrolling *social media*': 'Marre de scroller *les réseaux*',
     'for a beautiful, *secret* place to visit?': 'pour trouver un bel endroit *secret* ?',
     'Discover the *secret side* of Morocco': 'Découvrez le *Maroc secret*',
@@ -39,6 +43,10 @@ export const WORDS = {
     '*Travel advice* for Morocco': '*Conseils* pour le Maroc', 'Your Morocco *passport*': 'Votre *passeport* du Maroc',
   },
   es: {
+    'Find the taxi and *its route*': 'Encuentra el taxi y *su ruta*',
+    'More than 300 taxi stations, with prices and buses too.': 'Más de 300 paradas de taxi, precios y también autobuses.',
+    '*You* make it better': '*Tú* la haces mejor',
+    'Add taxis, their routes and places. Our team checks them.': 'Añade taxis, sus rutas y lugares. Nuestro equipo los comprueba.',
     'Tired of scrolling *social media*': '¿Te cansa buscar *en redes*',
     'for a beautiful, *secret* place to visit?': 'un lugar bonito y *secreto*?',
     'Discover the *secret side* of Morocco': 'Descubre el *Marruecos secreto*',
