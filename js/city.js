@@ -808,7 +808,7 @@ window.KhfiCity = (() => {
       if (hits.length) { const c = now.city?.at || now.places[0].at; hits.sort((a, b) => km(a.p.at, c) - km(b.p.at, c)); hits.length = Math.min(hits.length, 12); }
     }
     // Asked for a taxi or a bus: the guide to getting around comes first.
-    const going = /\b(taxi|bus|autobus|coach|train|tren|tram|tramway|transport|indrive|uber|careem|ferry|airport|a[ée]roport|aeropuerto|gare|station)/i.test(text) ? el('button', 'going') : null;
+    const going = /\b(taxi|bus|autobus|coach|train|tren|tram|tramway|transport|indrive|uber|careem|ferry|airport|a[ée]roport|aeropuerto|gare|station)/i.test(text) ? el('button', 'getting-around') : null;
     if (going) { going.type = 'button'; going.append(picture('grand-white'), el('b', '', 'Getting around: taxis, buses and trains')); going.addEventListener('click', () => { seek(false); window.KhfiMove.start($('#find')); }); }
     if (!hits.length) return found.replaceChildren(...(going ? [going] : []), el('p', '', 'Nothing found. Try other words, such as "beach", "museum" or a town.'));
     const ul = el('ul');
