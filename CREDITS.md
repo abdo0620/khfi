@@ -15,7 +15,7 @@ Photographs from Wikimedia Commons, cropped and resized. The cropped versions ke
 
 ## Pictures of the choices (assets/pics)
 
-The taxis, buses, quad, balloon and the other drawings are made for Kenz Morocco. The other pictures are small copies of the cutouts below, with the same authors and licences.
+The taxis, buses, quad, balloon and the other drawings are made for Morocco Spots. The other pictures are small copies of the cutouts below, with the same authors and licences.
 
 ## Transport (js/transport.js)
 
@@ -23,7 +23,7 @@ Positions © OpenStreetMap contributors (ODbL), some through Overture Maps. Posi
 
 ## Cutouts (assets/things)
 
-The people in the scenes (fig-*.svg) are drawn for Kenz Morocco and show nobody real. For the photographs: backgrounds removed; the camel is also colour-corrected and the door straightened.
+The people in the scenes (fig-*.svg) are drawn for Morocco Spots and show nobody real. For the photographs: backgrounds removed; the camel is also colour-corrected and the door straightened.
 
 | File | Original | Author | Licence |
 |---|---|---|---|

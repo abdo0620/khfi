@@ -1,4 +1,4 @@
-// Films the real Kenz Morocco app for the video. The page's clock is stepped by hand, one video frame at a time, so every movement is smooth.
+// Films the real Morocco Spots app for the video. The page's clock is stepped by hand, one video frame at a time, so every movement is smooth.
 // node film.mjs [en|fr|es] [clip ...]   needs the app at http://localhost:8123 and writes public/clips/<language>/<clip>/0000.jpg and public/clips/<language>.json
 import { createRequire } from 'module';
 import fs from 'fs';
@@ -45,8 +45,10 @@ const CLIPS = {
     await c.tap(...region(4)); await c.roll(2.5); c.mark('cities');
     await c.tap('#cities button', null, 1); await c.roll(1.5); await c.tap('#whole'); await c.roll(.3); c.mark('city'); await c.roll(2.4);
     c.mark('gems'); await c.tap('#kinds [data-kind=gem]'); await c.roll(2);
-    c.mark('place'); await c.tap('.pin[aria-label*=Oualidia]', null, 0); await c.roll(1.6); await c.scroll('#card', 430, 1.5); await c.roll(1.3);
+    c.mark('place'); await c.tap('#card li button', 'Oualidia'); await c.roll(1.6); await c.scroll('#card', 430, 1.5); await c.roll(1.3);
   },
+  choose: async c => { await city(c, 3); await c.roll(.6); await c.tap('#kinds [data-kind=menu]'); await c.roll(1.3); await c.tap('[data-pick=quad]'); await c.roll(2.2); },
+  move: async c => { await city(c, 3); await c.tap('#kinds [data-kind=move]'); await c.skip(.4); await c.roll(1); await c.tap('[data-way=grand]'); await c.roll(.9); await c.scroll('#plan', 420, 1.2); await c.roll(.8); },
   search: async c => { await city(c, 4); await c.roll(.5); await c.tap('#find'); await c.roll(.8); await c.type('#ask', BEACH, .77 / BEACH.length); await c.roll(.9); await c.scroll('#search', 330, 1.4); await c.roll(.6); },
   plan: async c => {
     await city(c, 3); await c.tap('#plan-open'); await c.skip(1); await c.roll(.5); await c.tap('#plan button', 'Plan my trip'); await c.roll(.7);

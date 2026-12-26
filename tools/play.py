@@ -3,13 +3,13 @@
     python3 tools/play.py testers app-release.aab   a new version for the closed test
     python3 tools/play.py everyone                  the version the testers have now goes public
 
-PLAY_ACCOUNT holds the JSON key of the Google service account that may release Kenz Morocco.
+PLAY_ACCOUNT holds the JSON key of the Google service account that may release Morocco Spots.
 """
 import json, os, sys
 from google.auth.transport.requests import AuthorizedSession
 from google.oauth2.service_account import Credentials
 
-APP = 'com.kenzmorocco.app'
+APP = 'com.moroccospots.app'
 API = f'androidpublisher/v3/applications/{APP}/edits'
 TESTERS, EVERYONE = 'alpha', 'production'  # "alpha" is Google's name for the first closed test
 

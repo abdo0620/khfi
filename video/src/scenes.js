@@ -14,6 +14,8 @@ export const SCENES = [
   { id: 'regions', len: 162, clip: 'journey', from: 154, side: -1, bg: tint('#8A4A12', '#E09A4C'), title: 'Choose a region, then *a city*', text: 'Each one has its own landscape, people and crafts.' },
   { id: 'gems', len: 126, clip: 'journey', from: 316, side: 1, bg: tint('#10284A', '#2F77AE'), title: '76 *hidden gems*, marked in gold', text: 'And more than 1,200 places and hotels to choose from.' },
   { id: 'place', len: 126, clip: 'journey', from: 448, side: -1, bg: tint('#10284A', '#2F77AE'), title: 'Know it *before you go*', text: 'What to do, a video, the history and the way there.' },
+  { id: 'choose', len: 108, clip: 'choose', from: 0, side: 1, bg: DAY, title: 'Choose *what to do*', text: 'Quad, surf, camels, balloons, hammams and more.' },
+  { id: 'move', len: 108, clip: 'move', from: 0, side: -1, bg: tint('#004B60', '#0E9DB6'), title: 'Taxis, buses, trains: *made simple*', text: 'Where to take them, how they work and how to pay.' },
   { id: 'search', len: 162, clip: 'search', from: 0, side: 1, bg: DAY, title: 'Search in *your own words*', text: 'Try “quiet beach”, “buy a carpet” or “romantic sunset”.' },
   { id: 'plan', len: 198, clip: 'plan', from: 0, speed: 1.4, side: -1, bg: tint('#6E1C13', '#CB4F38'), title: 'Seven questions. A\u00a0plan for *every day*.', text: 'With a well-placed hotel for each night.' },
   { id: 'trio', len: 144, bg: DAY, title: 'Help, *wherever you are*' },

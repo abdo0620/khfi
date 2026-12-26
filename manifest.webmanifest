@@ -1,6 +1,6 @@
 {
-  "name": "Kenz Morocco",
-  "short_name": "Kenz Morocco",
+  "name": "Morocco Spots",
+  "short_name": "Morocco Spots",
   "description": "Things to do, hidden gems, trip plans and travel advice for all of Morocco.",
   "id": "./", "start_url": "./", "scope": "./",
   "display": "standalone",

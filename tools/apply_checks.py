@@ -9,7 +9,7 @@ names = {f"{f.stem}/{p['name']}" for f in (ROOT / 'js/places').glob('*.js') for 
 good = 0
 for path in sys.argv[1:]:
     text = pathlib.Path(path).read_text()
-    for m in re.finditer(r'Kenz Morocco-CHECK\s*', text):
+    for m in re.finditer(r'Morocco Spots-CHECK\s*', text):
         d = json.JSONDecoder().raw_decode(text[m.end():])[0]
         if not re.fullmatch(r'\d{4}-\d\d-\d\d', d.get('day', '')): sys.exit(f'{path}: no valid date')
         for key, a in d['a'].items():

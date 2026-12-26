@@ -1,4 +1,4 @@
-# Once a month: the newest open map data, on a branch of its own. An issue asks the team to look before it goes into Kenz Morocco.
+# Once a month: the newest open map data, on a branch of its own. An issue asks the team to look before it goes into Morocco Spots.
 name: New map data
 on:
   schedule:

@@ -1,7 +1,7 @@
 ===== EN =====
-Kenz Morocco: discover the secret side of Morocco
+Morocco Spots: discover the secret side of Morocco
 
-Kenz Morocco shows all of Morocco on one map: hidden gems, things to do, hotels, trip plans and travel advice. It is a free personal project, in English, French and Spanish.
+Morocco Spots shows all of Morocco on one map: hidden gems, things to do, taxis and buses, hotels, trip plans and travel advice. It is a free personal project, in English, French and Spanish.
 
 PHOTOS IN THIS VIDEO (from Wikimedia Commons, cropped)
 - Jemaa el fna: Holger Uwe Schmitt, CC BY-SA 4.0
@@ -10,6 +10,7 @@ PHOTOS IN THIS VIDEO (from Wikimedia Commons, cropped)
 - Skala ramparts: Holger Uwe Schmitt, CC BY-SA 4.0
 - Ait bouguemez valley: Lucyin, CC BY-SA 4.0
 - Sidi kaouki: Mhobl, CC BY 4.0
+- Moulay bouzerktoun: Arabi629, CC BY-SA 4.0
 - Mirleft beaches: Abdeaitali, CC BY-SA 4.0
 - Ouzoud falls: Jakub Hałun, CC BY 4.0
 - Oualidia lagoon: Mustang Joe, CC0
@@ -23,13 +24,13 @@ PHOTOS IN THIS VIDEO (from Wikimedia Commons, cropped)
 - Cala iris and torres beach: Abdou3622, CC BY-SA 4.0
 Objects and all links to the photos and licences: https://github.com/abdo0620/khfi/blob/main/CREDITS.md
 Map data: OpenStreetMap contributors, Overture Maps Foundation.
-Music: made for Kenz Morocco.
+Music: made for Morocco Spots.
 
 
 ===== FR =====
-Kenz Morocco : découvrez le Maroc secret
+Morocco Spots : découvrez le Maroc secret
 
-Kenz Morocco montre tout le Maroc sur une carte : lieux secrets, activités, hôtels, plans de voyage et conseils. C'est un projet personnel, en français, anglais et espagnol.
+Morocco Spots montre tout le Maroc sur une carte : lieux secrets, activités, taxis et bus, hôtels, plans de voyage et conseils. C'est un projet personnel, en français, anglais et espagnol.
 
 PHOTOS DE LA VIDÉO (Wikimedia Commons, recadrées)
 - Jemaa el fna: Holger Uwe Schmitt, CC BY-SA 4.0
@@ -38,6 +39,7 @@ PHOTOS DE LA VIDÉO (Wikimedia Commons, recadrées)
 - Skala ramparts: Holger Uwe Schmitt, CC BY-SA 4.0
 - Ait bouguemez valley: Lucyin, CC BY-SA 4.0
 - Sidi kaouki: Mhobl, CC BY 4.0
+- Moulay bouzerktoun: Arabi629, CC BY-SA 4.0
 - Mirleft beaches: Abdeaitali, CC BY-SA 4.0
 - Ouzoud falls: Jakub Hałun, CC BY 4.0
 - Oualidia lagoon: Mustang Joe, CC0
@@ -51,13 +53,13 @@ PHOTOS DE LA VIDÉO (Wikimedia Commons, recadrées)
 - Cala iris and torres beach: Abdou3622, CC BY-SA 4.0
 Objets, liens vers les photos et licences : https://github.com/abdo0620/khfi/blob/main/CREDITS.md
 Données de la carte : contributeurs OpenStreetMap, Overture Maps Foundation.
-Musique : faite pour Kenz Morocco.
+Musique : faite pour Morocco Spots.
 
 
 ===== ES =====
-Kenz Morocco: descubre el Marruecos secreto
+Morocco Spots: descubre el Marruecos secreto
 
-Kenz Morocco muestra todo Marruecos en un mapa: joyas ocultas, qué hacer, hoteles, planes de viaje y consejos. Es un proyecto personal, en español, inglés y francés.
+Morocco Spots muestra todo Marruecos en un mapa: joyas ocultas, qué hacer, taxis y autobuses, hoteles, planes de viaje y consejos. Es un proyecto personal, en español, inglés y francés.
 
 FOTOS DEL VÍDEO (Wikimedia Commons, recortadas)
 - Jemaa el fna: Holger Uwe Schmitt, CC BY-SA 4.0
@@ -66,6 +68,7 @@ FOTOS DEL VÍDEO (Wikimedia Commons, recortadas)
 - Skala ramparts: Holger Uwe Schmitt, CC BY-SA 4.0
 - Ait bouguemez valley: Lucyin, CC BY-SA 4.0
 - Sidi kaouki: Mhobl, CC BY 4.0
+- Moulay bouzerktoun: Arabi629, CC BY-SA 4.0
 - Mirleft beaches: Abdeaitali, CC BY-SA 4.0
 - Ouzoud falls: Jakub Hałun, CC BY 4.0
 - Oualidia lagoon: Mustang Joe, CC0
@@ -79,4 +82,4 @@ FOTOS DEL VÍDEO (Wikimedia Commons, recortadas)
 - Cala iris and torres beach: Abdou3622, CC BY-SA 4.0
 Objetos, enlaces a las fotos y licencias: https://github.com/abdo0620/khfi/blob/main/CREDITS.md
 Datos del mapa: colaboradores de OpenStreetMap, Overture Maps Foundation.
-Música: hecha para Kenz Morocco.
+Música: hecha para Morocco Spots.

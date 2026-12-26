@@ -1,4 +1,4 @@
-package com.kenzmorocco.app;
+package com.moroccospots.app;
 
 import android.content.ContentProvider;
 import android.content.ContentValues;
@@ -14,7 +14,7 @@ import java.io.FileNotFoundException;
 /** Lends one picture, made by the visitor, to the app they choose to share it with. */
 public class PictureProvider extends ContentProvider {
     static File file(Context context) { return new File(context.getCacheDir(), "khfi.png"); }
-    static Uri uri() { return Uri.parse("content://com.kenzmorocco.app.pictures/khfi.png"); }
+    static Uri uri() { return Uri.parse("content://com.moroccospots.app.pictures/khfi.png"); }
 
     private void check(Uri uri) throws FileNotFoundException { if (!uri().equals(uri)) throw new FileNotFoundException(); }
 
