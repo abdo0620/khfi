@@ -1,7 +1,7 @@
 ===== EN =====
 Morocco Spots: discover the secret side of Morocco
 
-Morocco Spots shows all of Morocco on one map: hidden gems, things to do, taxi routes and buses, hotels, trip plans and travel advice. It is a free personal project, in English, French and Spanish.
+Morocco Spots shows all of Morocco on one map: hidden gems, things to do, taxis, buses, trains and boats, hotels, trip plans and travel advice. It is a free personal project, in English, French and Spanish.
 
 PHOTOS IN THIS VIDEO (from Wikimedia Commons, cropped)
 - Jemaa el fna: Holger Uwe Schmitt, CC BY-SA 4.0
@@ -30,7 +30,7 @@ Music: made for Morocco Spots.
 ===== FR =====
 Morocco Spots : découvrez le Maroc secret
 
-Morocco Spots montre tout le Maroc sur une carte : lieux secrets, activités, taxis et bus, hôtels, plans de voyage et conseils. C'est un projet personnel, en français, anglais et espagnol.
+Morocco Spots montre tout le Maroc sur une carte : lieux secrets, activités, taxis, bus, trains et bateaux, hôtels, plans de voyage et conseils. C'est un projet personnel, en français, anglais et espagnol.
 
 PHOTOS DE LA VIDÉO (Wikimedia Commons, recadrées)
 - Jemaa el fna: Holger Uwe Schmitt, CC BY-SA 4.0
@@ -59,7 +59,7 @@ Musique : faite pour Morocco Spots.
 ===== ES =====
 Morocco Spots: descubre el Marruecos secreto
 
-Morocco Spots muestra todo Marruecos en un mapa: joyas ocultas, qué hacer, taxis y autobuses, hoteles, planes de viaje y consejos. Es un proyecto personal, en español, inglés y francés.
+Morocco Spots muestra todo Marruecos en un mapa: joyas ocultas, qué hacer, taxis, autobuses, trenes y barcos, hoteles, planes de viaje y consejos. Es un proyecto personal, en español, inglés y francés.
 
 FOTOS DEL VÍDEO (Wikimedia Commons, recortadas)
 - Jemaa el fna: Holger Uwe Schmitt, CC BY-SA 4.0

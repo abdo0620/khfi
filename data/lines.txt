@@ -1,0 +1,94 @@
+# Lines of buses, trains and boats that a source names. Only add a line that someone has seen; never guess one. Shared taxis are in taxi_lines.txt, trams in tram_lines.txt.
+# kind | leaves from (a name in transport.txt, or lon lat) | its town | goes to | place (a name, or lon lat) | dirhams | year of the price | minutes | name of the line | stops between (names in transport.txt, with ;) | source
+# Sources: voy = Wikivoyage (CC BY-SA); osm = names of stops on OpenStreetMap; web = operators and travel sites, December 2026
+coach|CTM, Marrakech|Marrakech|Essaouira|CTM, Essaouira|80||180|CTM||voy
+coach|Bus station Bab Doukkala, Marrakech|Marrakech|Essaouira|Bus station, Essaouira|55||180|Local companies||voy
+coach|Supratours, Marrakech|Marrakech|Essaouira|Supratours, Essaouira|||180|Supratours||web
+coach|CTM, Marrakech|Marrakech|Agadir|Bus station, Agadir|100||210|CTM||voy
+coach|CTM, Marrakech|Marrakech|Casablanca|CTM, Casablanca|95||240|CTM||voy
+coach|CTM, Marrakech|Marrakech|Ouarzazate|CTM, Ouarzazate|||270|CTM||voy
+coach|CTM, Marrakech|Marrakech|M’Hamid|CTM, M’Hamid|190|2017||CTM||voy
+coach|CTM, Marrakech|Marrakech|Zagora|Bus station, Zagora|||480|CTM||voy web
+coach|Supratours, Marrakech|Marrakech|Merzouga|Supratours, Merzouga||||Supratours||voy
+coach|Supratours, Marrakech|Marrakech|Erfoud|Supratours, Erfoud|175||690|Supratours||voy
+coach|Bus station Bab Doukkala, Marrakech|Marrakech|El Jadida|Bus station, El Jadida||||Local companies||voy
+coach|Bus station Bab Doukkala, Marrakech|Marrakech|Safi|Bus station, Safi||||Local companies||voy
+coach|Bus station Bab Doukkala, Marrakech|Marrakech|Taroudant|Bus station, Taroudant||||Local companies||voy
+coach|Buses to Imlil and Ourika, Marrakech|Marrakech|Imlil|-7.9208 31.1380||||Minibus||osm
+coach|Bus station, Agadir|Agadir|Essaouira|CTM, Essaouira|70||180|CTM||voy
+coach|Bus station, Agadir|Agadir|Ouarzazate|CTM, Ouarzazate|140||390|CTM||voy
+coach|Bus station, Agadir|Agadir|Tafraoute|CTM, Tafraoute|||285|CTM||voy
+coach|Bus station, Agadir|Agadir|Dakhla|Bus station, Dakhla|350||1200|Supratours / CTM||voy
+coach|Bus station, Agadir|Agadir|Laayoune|Bus station, Laayoune||||Supratours / CTM||voy
+coach|Bus station, Agadir|Agadir|Smara|Bus station, Smara||||Supratours / CTM||voy
+coach|Bus station, Laayoune|Laayoune|Dakhla|Bus station, Dakhla|230|2023||Supratours||voy
+coach|Bus station, Laayoune|Laayoune|Smara|Bus station, Smara||||Supratours||voy
+coach|CTM, Tiznit|Tiznit|Tafraoute|CTM, Tafraoute|||210|Local bus||voy
+coach|CTM, Casablanca|Casablanca|Essaouira|CTM, Essaouira|140||390|CTM||voy
+coach|CTM, Casablanca|Casablanca|Al Hoceima|-3.9313 35.2450|200||660|CTM||voy
+coach|CTM, Casablanca|Casablanca|Chefchaouen|Bus station, Chefchaouen|||360|CTM||voy
+coach|Bus station Ouled Ziane, Casablanca|Casablanca|Essaouira|Bus station, Essaouira|110||390|Local companies||voy
+coach|CTM, Rabat|Rabat|Al Hoceima|-3.9313 35.2450|170||600|CTM||voy
+coach|CTM, Rabat|Rabat|Chefchaouen|Bus station, Chefchaouen|||270|CTM||voy
+coach|CTM, Fes|Fes|Chefchaouen|Bus station, Chefchaouen|||255|CTM||voy
+coach|CTM, Fes|Fes|Al Hoceima|-3.9313 35.2450|110||360|CTM||voy
+coach|CTM, Fes|Fes|Nador|CTM, Nador|130||300|CTM||voy
+coach|CTM, Fes|Fes|Rissani|-4.2672 31.2818|165||570|CTM||voy
+coach|CTM, Fes|Fes|Erfoud|Bus station, Erfoud|140|||CTM||voy
+coach|CTM, Fes|Fes|Marrakech|CTM, Marrakech||||CTM||voy
+coach|CTM, Fes|Fes|Tangier|CTM, Tangier||||CTM||voy
+coach|CTM, Fes|Fes|Tetouan|CTM, Tetouan||||CTM||voy
+coach|CTM, Fes|Fes|Oujda|Bus station, Oujda||||CTM||voy
+coach|Supratours, Fes|Fes|Merzouga|Supratours, Merzouga|160|||Supratours||voy
+coach|CTM, Meknes|Meknes|Rissani|-4.2672 31.2818|150||525|CTM||voy
+coach|Bus station, Meknes|Meknes|Fes|Bus station, Fes|15||60|Local companies||voy
+coach|Bus station, Meknes|Meknes|Rabat|Bus station, Rabat|60||210|Local companies||voy
+coach|Bus station, Meknes|Meknes|Casablanca|Bus station Ouled Ziane, Casablanca|90||300|Local companies||voy
+coach|Bus station, Meknes|Meknes|Chefchaouen|Bus station, Chefchaouen|80||330|Local companies||voy
+coach|Bus station, Meknes|Meknes|Tangier|Bus station, Tangier|90||360|Local companies||voy
+coach|Bus station, Meknes|Meknes|Marrakech|Bus station Bab Doukkala, Marrakech|160||540|Local companies||voy
+coach|Bus station, Chefchaouen|Chefchaouen|Tetouan|CTM, Tetouan|||90|CTM||voy
+coach|Bus station, Chefchaouen|Chefchaouen|Tangier|CTM, Tangier|||180|CTM||voy
+coach|Bus station, Tangier|Tangier|Asilah|Bus station, Asilah|15|2011||Local companies||voy
+coach|CTM, Ouarzazate|Ouarzazate|Zagora|Bus station, Zagora|55|2017|190|CTM||voy
+coach|CTM, Ouarzazate|Ouarzazate|M’Hamid|CTM, M’Hamid|80|2017|345|CTM||voy
+coach|CTM, Ouarzazate|Ouarzazate|Errachidia|Bus station, Errachidia|||300|CTM||voy
+coach|Supratours, Merzouga|Merzouga|Ouarzazate|-6.9290 30.9256|||480|Supratours||voy
+coach|Bus station, Oujda|Oujda|Taza|Bus station, Taza|30|||Local companies||voy
+coach|Bus station, Oujda|Oujda|Berkane|Bus station, Berkane|||60|CTM||voy
+train|Tanger-Ville station|Tangier|Casablanca|Casa-Voyageurs station|||130|Al Boraq, the fast train|Kenitra station;Rabat-Agdal station|voy web
+train|Tanger-Ville station|Tangier|Fes|Fes station|110||270|Al Atlas|Asilah station;Ksar el-Kebir station;Souk el-Arbaa station;Sidi Kacem station;Meknes station|voy web
+train|Casa-Voyageurs station|Casablanca|Marrakech|Marrakech station|146||160|Al Atlas|Settat station;Benguerir station|voy web
+train|Casa-Voyageurs station|Casablanca|Fes|Fes station|110||210|Al Atlas|Rabat-Agdal station;Rabat-Ville station;Salé-Ville station;Kenitra station;Meknes station|voy web
+train|Fes station|Fes|Oujda|Oujda station|||330|Al Atlas|Taza station;Guercif station;Taourirt station|voy
+train|Fes station|Fes|Nador|Nador-Ville station||||Al Atlas|Taza station;Guercif station;Taourirt station|voy web
+train|Casa-Port station|Casablanca|Kenitra|Kenitra station|||105|Local train (TNR)|Casa Aïn Sebaa station;Mohammedia station;Bouznika station;Skhirat station;Temara station;Rabat-Agdal station;Rabat-Ville station;Salé-Ville station;Salé-Tabriquet station|web
+train|Casa-Voyageurs station|Casablanca|El Jadida|El Jadida station|||90|Local train|Casa-Oasis station;Azemmour station|voy
+train|Casa-Voyageurs station|Casablanca|Mohammed V airport|Casablanca Airport station|50|2023|45|Airport train|Casa-Oasis station|voy
+ferry|Tanger Ville port|Tangier|Tarifa, Spain|-5.6070 36.0090|||60|Fast ferry||voy
+ferry|Tanger Med port|Tanger Med|Algeciras, Spain|-5.4360 36.1290||||Ferry||voy web
+ferry|Tanger Med port|Tanger Med|Motril, Spain|-3.5230 36.7200|||480|Ferry||voy
+ferry|Nador port|Nador|Almeria, Spain|-2.4620 36.8300||||Ferry||voy
+ferry|Nador port|Nador|Motril, Spain|-3.5230 36.7200||||Ferry||voy
+stop|Marrakech Menara airport|Marrakech|Jemaa el-Fna|-7.9910 31.6242|30|2025|25|Bus L19||voy osm
+stop|Bus stop at Jemaa el-Fna, Marrakech|Marrakech|Ourika|-7.7850 31.3740|8|||Bus L25 / L40||voy
+stop|Agadir Al Massira airport|Agadir|The centre of Agadir|-9.5894 30.4117|50|2024||Airport shuttle||voy
+stop|Bus stop 32 and 33, Agadir|Agadir|Taghazout|-9.7110 30.5440|7|2026|45|Bus 32 / 33||voy osm
+stop|Bus station, Inezgane|Inezgane|The centre of Agadir|-9.5894 30.4117|4|||Bus 97 / 98 / 99||voy
+stop|Bus stop Bab Doukkala, Essaouira|Essaouira|Essaouira airport|Essaouira Mogador airport|7|||Lima bus 2||voy
+stop|Bus stop Bab El Borj, Essaouira|Essaouira|Ida Ougourd|-9.6368 31.4262||||Lima bus 1||osm
+stop|Bus stop Bab Doukkala, Essaouira|Essaouira|Sidi Kaouki|-9.7972 31.3541||||Lima bus 2||osm
+stop|Bus stop Bab Doukkala, Essaouira|Essaouira|Smimou|-9.7045 31.2096||||Lima bus 3||osm
+stop|Bus stop Bab Doukkala, Essaouira|Essaouira|El Hrarta|-9.6564 31.4579||||Lima bus 4||osm
+stop|Bus stop Bab Doukkala, Essaouira|Essaouira|Had Dra|-9.5367 31.5781||||Lima bus 5||osm
+stop|Bus stop Bab Doukkala, Essaouira|Essaouira|El Hanchane|-9.4371 31.5281||||Lima bus 6||osm
+stop|Bus stop Bab Doukkala, Essaouira|Essaouira|Tafetachte|-9.2560 31.5827||||Lima bus 9||osm
+stop|Tangier Ibn Battouta airport|Tangier|Tangier train station|Tanger-Ville station|40|2025||Airport bus AE||voy
+stop|Bus I-3, train station of Tangier|Tangier|Tanger Med port|Tanger Med port|8|2026||Bus I-3||voy
+stop|CTM, Tetouan|Tetouan|Fnideq|-5.3530 35.8450|||60|Bus 35||voy
+stop|Fes station|Fes|Place R’cif, old town|-4.9729 34.0620|3|||Bus 19||voy osm
+stop|Fes-Saïs airport|Fes|Fes train station|Fes station|4|2026|40|Bus 16||voy
+stop|Rabat-Salé airport|Rabat|Rabat train stations|Rabat-Agdal station|25|2025||Airport bus AE|Rabat-Ville station|voy
+stop|Bus stop Bab El Had, Rabat|Rabat|Rabat bus station|Bus station, Rabat|5|||Bus 36||voy
+stop|Bus stop 15, Meknes|Meknes|Moulay Idriss|-5.5230 34.0569|7|||Bus 15||voy osm
+stop|Bus stop 18, Tiznit|Tiznit|Mirleft|-10.0370 29.5820||||Bus 18||osm

@@ -6,6 +6,7 @@ window.KhfiPeople = (() => {
   const C = window.KhfiCity, P = window.KhfiPlan, { el, km } = C, { t: T } = window.KhfiLang, $ = s => document.querySelector(s);
   const { page, button, placeRow } = P;
   const MOST = 10; // ideas per person
+  const RIDES = { grand: 'Big taxi', petit: 'Small taxi', stop: 'City bus', coach: 'Bus to other cities', train: 'Train', tram: 'Tram', ferry: 'Ferry' };
   const KINDS = { nature: 'Nature & beaches', history: 'History', craft: 'Crafts & souks', food: 'Food & drink', water: 'Water sports', ride: 'Rides & treks', tour: 'Guided tours', museum: 'Museums', hammam: 'Hammams', fun: 'Family & sport' };
   const LANDS = ['tangier', 'chefchaouen', 'fes', 'marrakech', 'essaouira', 'merzouga', 'agadir', 'dakhla']; // known before app.js has run
   const REGIONS = () => window.KHFI_REGIONS, region = id => REGIONS().find(r => r.id === id);
@@ -25,8 +26,8 @@ window.KhfiPeople = (() => {
   const cut = (s, n) => typeof s === 'string' ? s.replace(/\s+/g, ' ').trim().slice(0, n) : '';
   const map = (o, ok) => Object.fromEntries(Object.entries(o && typeof o === 'object' ? o : {}).slice(0, 2000).filter(([, v]) => ok(v)));
   function clean(d) {
-    const ideas = (Array.isArray(d?.ideas) ? d.ideas : []).slice(0, MOST).map(i => ({ id: cut(i?.id, 40), region: i?.region, town: cut(i?.town, 60), kind: i?.kind, name: cut(i?.name, 60), text: cut(i?.text, 300), tel: PHONE.test(i?.tel) ? i.tel : '', checked: /^\d{4}-\d\d-\d\d$/.test(i?.checked) ? i.checked : '', day: cut(i?.day, 10), at: Array.isArray(i?.at) ? i.at.slice(0, 2).map(Number) : [], ...(i?.kind === 'taxi' && { to: cut(i.to, 60), price: Number.isInteger(i.price) && i.price > 0 && i.price < 2000 ? i.price : 0, small: i.small === true }) }))
-      .filter(i => i.id && i.name && (i.kind === 'taxi' ? i.small || i.to : i.text && Object.hasOwn(KINDS, i.kind)) && LANDS.includes(i.region) && i.at[0] > -17.5 && i.at[0] < -.9 && i.at[1] > 20.7 && i.at[1] < 36.1 && !private_(`${i.name} ${i.text} ${i.to || ''}`));
+    const ideas = (Array.isArray(d?.ideas) ? d.ideas : []).slice(0, MOST).map(i => ({ id: cut(i?.id, 40), region: i?.region, town: cut(i?.town, 60), kind: i?.kind, name: cut(i?.name, 60), text: cut(i?.text, 300), tel: PHONE.test(i?.tel) ? i.tel : '', checked: /^\d{4}-\d\d-\d\d$/.test(i?.checked) ? i.checked : '', day: cut(i?.day, 10), at: Array.isArray(i?.at) ? i.at.slice(0, 2).map(Number) : [], ...(i?.kind === 'taxi' && { to: cut(i.to, 60), price: Number.isInteger(i.price) && i.price > 0 && i.price < 2000 ? i.price : 0, way: Object.hasOwn(RIDES, i.way) ? i.way : i.small === true ? 'petit' : 'grand' }) }))
+      .filter(i => i.id && i.name && (i.kind === 'taxi' ? i.way === 'petit' || i.to : i.text && Object.hasOwn(KINDS, i.kind)) && LANDS.includes(i.region) && i.at[0] > -17.5 && i.at[0] < -.9 && i.at[1] > 20.7 && i.at[1] < 36.1 && !private_(`${i.name} ${i.text} ${i.to || ''}`));
     return { local: d?.local === true, ideas, votes: map(d?.votes, v => v === 'yes' || v === 'no'), reported: map(d?.reported, v => v === true) };
   }
   const PHONE = /^\+?[\d ().-]{8,20}$/;
@@ -82,12 +83,12 @@ window.KhfiPeople = (() => {
   const waiting = () => everyone().flatMap(p => p.ideas.map(i => ({ ...i, local: p.local }))).filter(i => !approved[i.id] && !refused[i.id]).sort((a, b) => a.day.localeCompare(b.day));
   // Ideas the team has approved, as places for the map.
   const places = id => shown().filter(i => i.region === id && i.kind !== 'taxi').map(i => ({ name: i.name, kind: i.kind, activity: i.text, town: i.town, at: i.at, idea: true, checked: i.checked }));
-  // Taxi stations and routes the team has approved: they stand among the other stations.
+  // Stations and routes the team has approved: they stand among the other stations.
   const seat = i => i.price ? T('About {n} dirhams a seat', { n: i.price }) : '', route = i => i.to ? `${i.name} → ${i.to}` : i.name;
   function rides(id) {
     const at = {}; // several routes from one station are one star on the map
     for (const i of shown()) if (i.region === id && i.kind === 'taxi') {
-      const p = at[[i.name, i.small, ...i.at]] ??= { way: i.small ? 'petit' : 'grand', name: i.name, at: i.at, idea: true, says: [] };
+      const p = at[[i.name, i.way, ...i.at]] ??= { way: i.way, name: i.name, at: i.at, idea: true, says: [] };
       p.says.push([i.to && T('To {place}', { place: i.to }), seat(i), i.text].filter(Boolean).join('. '));
     }
     return Object.values(at).map(({ says, ...p }) => ({ ...p, note: says.filter(Boolean).join('. ') }));
@@ -121,8 +122,8 @@ window.KhfiPeople = (() => {
   function open() {
     const id = here(), all = shown().sort((a, b) => (b.region === id) - (a.region === id)), n = waiting().length;
     const known = (window.KHFI_PLACES?.[id]?.places || []).filter(p => p.top && !p.checked && !p.warn && !mine.votes[`${id}/${p.name}`]).slice(0, 3);
-    page('Ideas from people', null, el('p', '', 'You make this app better. Add places, taxi stations and their routes. Our team checks everything before it goes on the map.'),
-      button('Add an activity', 'main', form), button('Add a taxi route', 'main', taxi), button('How we check a place', 'line', steps),
+    page('Ideas from people', null, el('p', '', 'You make this app better. Add places, stations and routes. Our team checks everything before it goes on the map.'),
+      button('Add an activity', 'main', form), button('Add a route', 'main', taxi), button('How we check a place', 'line', steps),
       team ? button(T('Review ideas ({n})', { n }), 'line', review) : null,
       ...(mine.ideas.length ? [el('h4', '', 'Your ideas'), cloud ? null : el('p', 'fine', 'This version works offline: your ideas stay on this phone until you send them.'), ...mine.ideas.map(own)] : []),
       ...(all.length ? [el('h4', '', 'New on the map'), ...all.map(added)] : []),
@@ -137,7 +138,7 @@ window.KhfiPeople = (() => {
     where.textContent = [T(i.town), T(region(i.region).name)].filter(Boolean).join(', ');
     a.href = `https://www.google.com/maps/search/?api=1&query=${i.at[1]},${i.at[0]}`; a.target = '_blank'; a.rel = 'noopener noreferrer';
     small.append(a);
-    box.append(el('span', 'kind', ride ? i.small ? 'Small taxi' : 'Big taxi' : KINDS[i.kind]), name, where, text, ...more, small);
+    box.append(el('span', 'kind', ride ? RIDES[i.way] : KINDS[i.kind]), name, where, text, ...more, small);
     box.links = small;
     return box;
   }
@@ -198,9 +199,10 @@ window.KhfiPeople = (() => {
     return p;
   }
   const taxi = () => form(true);
+  let first = 'grand'; // the kind of transport the form starts with
   async function form(ride) {
     ride = ride === true;
-    const title = ride ? 'Add a taxi route' : 'Add an activity';
+    const title = ride ? 'Add a route' : 'Add an activity';
     if (mine.ideas.length >= MOST) return page(title, open, el('p', '', 'You have ten ideas already. Delete one to add another.'));
     page(title, open, el('p', 'wait', 'Looking around.'));
     const waiting = $('#plan .page');
@@ -210,9 +212,8 @@ window.KhfiPeople = (() => {
     const input = (tag, max) => Object.assign(document.createElement(tag), { maxLength: max });
     const select = pairs => { const s = document.createElement('select'); for (const [v, text] of pairs) s.append(new Option(T(text), v)); return s; };
     const name = input('input', 60), text = input('textarea', 300), tel = input('input', 20), agree = Object.assign(document.createElement('input'), { type: 'checkbox' }), consent = el('label', 'field tick'), kind = select(Object.entries(KINDS)), land = select(REGIONS().map(r => [r.id, r.name])), town = select([]), say = el('p', 'note'), role = el('div', 'vote');
-    const goes = input('input', 60), price = input('input', 4), size = el('div', 'vote'); let small = false;
+    const goes = input('input', 60), price = input('input', 4), means = select(Object.entries(RIDES)); means.value = first;
     price.inputMode = 'numeric';
-    for (const [v, t] of [[false, 'Big taxi'], [true, 'Small taxi']]) { const b = button(t, '', () => { small = v; for (const x of size.children) x.setAttribute('aria-pressed', x === b); }); b.setAttribute('aria-pressed', !v); size.append(b); }
     text.rows = ride ? 2 : 4; tel.type = 'tel'; tel.autocomplete = 'off'; consent.append(agree, el('span', '', 'I follow the rules, the words are mine, and I agree that the Morocco Spots team keeps and checks what I send, and may show it in Morocco Spots.')); land.value = here(); say.hidden = true; say.setAttribute('role', 'alert');
     let spot = null, local = mine.local;
     const centres = () => window.KHFI_PLACES?.[land.value]?.towns || {}, at = t => { const c = centres()[t]; return Array.isArray(c) ? c : c?.at; };
@@ -227,9 +228,9 @@ window.KhfiPeople = (() => {
       navigator.geolocation.getCurrentPosition(p => { spot = [+p.coords.longitude.toFixed(4), +p.coords.latitude.toFixed(4)]; stand.textContent = T('This exact spot will be used'); tell(''); }, () => { stand.disabled = false; tell('Your location could not be found. The centre of the town is used instead.'); }, { enableHighAccuracy: true, timeout: 12000 });
     });
     const add = button('Add it', 'main', async () => {
-      const i = { id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`, region: land.value, town: town.value, kind: ride ? 'taxi' : kind.value, name: cut(name.value, 60), text: cut(text.value, 300), tel: cut(tel.value, 20), day: new Date().toLocaleDateString('en-CA'), at: spot || at(town.value), ...(ride && { to: cut(goes.value, 60), price: +price.value.trim() || 0, small }) };
-      if (ride && !i.name) return tell('Say where the taxis wait.');
-      if (ride && !small && !i.to) return tell('Say where the taxis go.');
+      const i = { id: `${Date.now().toString(36)}${Math.random().toString(36).slice(2, 8)}`, region: land.value, town: town.value, kind: ride ? 'taxi' : kind.value, name: cut(name.value, 60), text: cut(text.value, 300), tel: cut(tel.value, 20), day: new Date().toLocaleDateString('en-CA'), at: spot || at(town.value), ...(ride && { to: cut(goes.value, 60), price: +price.value.trim() || 0, way: means.value }) };
+      if (ride && !i.name) return tell('Say where it leaves from.');
+      if (ride && i.way !== 'petit' && !i.to) return tell('Say where it goes.');
       if (ride && !/^\d{0,4}$/.test(price.value.trim())) return tell('The price is a number, such as 25.');
       if (!ride && (!i.name || i.text.length < 10)) return tell('Give it a name, and say in a sentence what to do there.');
       if (private_(`${i.name} ${i.text} ${i.to || ''}`)) return tell('Please take out links and email addresses. A phone number goes in its own box.');
@@ -244,7 +245,7 @@ window.KhfiPeople = (() => {
       open();
       $('#plan .page').prepend(Object.assign(el('p', 'note', sent ? 'Thank you! The Morocco Spots team will check your idea, then add it to the map.' : 'Thank you! Your idea is kept on this phone. Press “Send it to Morocco Spots” so that our team can check it.'), { role: 'status' }));
     });
-    const ask = ride ? [el('p', '', 'Local people know the taxis best. Tell us one route, and every traveller after you can use it.'), size, field('Where do the taxis wait?', name), field('Region', land), field('Town', town), stand, field('Where do they go?', goes), field('Price of one seat in dirhams, if you know it', price), field('Which way do they go, or anything good to know', text)]
+    const ask = ride ? [el('p', '', 'Local people know the buses and taxis best. Tell us one route, and every traveller after you can use it.'), field('What is it?', means), field('Where does it leave from?', name), field('Region', land), field('Town', town), stand, field('Where does it go?', goes), field('Price of one seat in dirhams, if you know it', price), field('Line number, times, or anything good to know', text)]
       : [field('What is it called?', name), field('What can people do there?', text), field('Kind', kind), field('Region', land), field('Town', town), stand, field('Public phone number of the place, if it has one', tel)];
     page(title, open, ...ask, role, consent, say, add, button('Rules for ideas', 'line', rules), law());
   }
@@ -252,5 +253,5 @@ window.KhfiPeople = (() => {
 
   $('#ideas-open').addEventListener('click', e => { P.sheet(e.currentTarget, 'Ideas from people'); open(); });
   const add = (from, back = open) => { P.sheet(from, 'Ideas from people'); back === taxi ? taxi() : open(); };
-  return { check, places, rides, addTaxi: from => add(from, taxi), gone: (id, p) => !!hidden[`${id}/${p.name}`], checks, any, forget };
+  return { check, places, rides, addRoute: (from, way) => { first = Object.hasOwn(RIDES, way) ? way : 'grand'; add(from, taxi); }, gone: (id, p) => !!hidden[`${id}/${p.name}`], checks, any, forget };
 })();

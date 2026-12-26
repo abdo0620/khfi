@@ -195,29 +195,45 @@ window.KhfiCity = (() => {
   const fits = p => (!now.town || p.inn) && (now.only ? CHOICES[now.only][2](p) && (now.only !== 'move' || !now.way || window.KhfiMove.fits(p, now.way)) : p.kind !== 'stay' && p.kind !== 'move'); // hotels and transport show when asked for
   const some = () => now.only === 'move' ? now.moves : now.places;
 
-  /* ---------- Shared taxi lines: the usual road from a rank to each town it serves ---------- */
-  const lines = $('#lines'), SVG = 'http://www.w3.org/2000/svg';
+  /* ---------- Lines: the usual way of a taxi, bus, train, tram or boat ---------- */
+  const lines = $('#lines'), SVG = 'http://www.w3.org/2000/svg', CARS = { grand: 'grand-white', stop: 'bus', coach: 'coach', train: 'train', tram: 'tram', ferry: 'ferry' };
   const svg = (tag, at, ...inside) => { const e = document.createElementNS(SVG, tag); for (const k in at) e.setAttribute(k, at[k]); e.append(...inside); return e; };
-  function road(l) { // the steps of the road, on this region's map
-    const v = l.road.split(' '), { m } = now, out = [];
-    for (let i = 0, x = 0, y = 0; i < v.length; i += 2) out.push({ x: ((x += +v[i]) / 1e4 - m.x0) * m.kx, y: (m.y1 - (y += +v[i + 1]) / 1e4) * m.ky });
-    return l.back ? out.reverse() : out;
+  // The part of the way that lies on this region's map, seen from the station p. A cut end says where the line goes on.
+  function road(l, p) {
+    const v = l.road.split(' '), { m } = now, all = [], inside = q => q.x >= 0 && q.y >= 0 && q.x <= m.w && q.y <= m.h;
+    for (let i = 0, x = 0, y = 0; i < v.length; i += 2) all.push({ x: ((x += +v[i]) / 1e4 - m.x0) * m.kx, y: (m.y1 - (y += +v[i + 1]) / 1e4) * m.ky });
+    if (l.back) all.reverse();
+    p ||= all.find(inside) || all[0];
+    let i = 0;
+    if (l.pass || !inside(all[0])) all.forEach((q, n) => { if (Math.hypot(q.x - p.x, q.y - p.y) < Math.hypot(all[i].x - p.x, all[i].y - p.y)) i = n; });
+    const edge = (a, b) => { let lo = 0, hi = 1; const at = k => ({ x: a.x + (b.x - a.x) * k, y: a.y + (b.y - a.y) * k }); for (let n = 0; n < 12; n++) { const k = (lo + hi) / 2; if (inside(at(k))) lo = k; else hi = k; } return { ...at(lo), cut: true }; };
+    const walk = step => { const out = []; for (let n = i + step; n >= 0 && n < all.length; n += step) { if (inside(all[n])) out.push(all[n]); else { out.push(edge(all[n - step], all[n])); break; } } return out; };
+    return inside(all[i]) ? [...walk(-1).reverse(), all[i], ...walk(1)] : all;
+  }
+  const line = p => 'M' + p.map(q => `${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join('L');
+  // Without a chosen station: every line of the kind the map shows.
+  function some_() {
+    const { open, only, way } = now, key = [now.id, now.town, only, way, !!open].join();
+    if (now.kept?.key === key) return now.kept.list;
+    const seen = new Map();
+    if (only === 'move' && way && !open) for (const p of now.moves) if (fits(p)) for (const l of window.KhfiMove.all(p)) if ((l.way === way || way === 'plane' && p.way === 'plane') && !seen.has(l.n < 0 ? -1 - l.n : l.n)) seen.set(l.n < 0 ? -1 - l.n : l.n, { ...l, p });
+    now.kept = { key, list: [...seen.values()] };
+    return now.kept.list;
   }
   function trace() {
-    const { view: v, open, only, way, roads } = now, all = roads || (only === 'move' && (!way || way === 'grand') && !open ? window.KhfiMove.lines().filter(l => now.moves.some(p => fits(p) && p.at[0] === l.at[0] && p.at[1] === l.at[1])) : []);
-    const key = now.id + now.town + !!roads + all.map(l => l.n) + window.KhfiLang.lang, g = lines.firstChild;
+    const { view: v, roads, spot } = now, all = roads || some_();
+    const key = now.id + now.town + !!roads + (roads ? spot?.name : '') + all.map(l => l.n) + window.KhfiLang.lang, g = lines.firstChild;
     if (lines.key !== key) {
       lines.key = key;
       lines.classList.toggle('alone', !!roads);
-      g.replaceChildren(...all.flatMap(l => {
-        const p = road(l), d = 'M' + p.map(q => `${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join('L');
-        return [svg('path', { d, class: 'under' }), svg('path', { d, class: 'over', pathLength: 1 })];
-      }), ...(roads || []).flatMap(l => {
-        const p = road(l), d = 'M' + p.map(q => `${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join('L'), a = p[0], b = p.at(-1), name = svg('g', { class: 'end' }, svg('path', { d: 'M0-9L2.6-2.6L9 0L2.6 2.6L0 9L-2.6 2.6L-9 0L-2.6-2.6Z' }), svg('text', { y: b.y < a.y ? -15 : 27 }, T(l.back ? l.town : l.to)));
-        name.at = b;
-        if (calm.matches || roads.length > 4) return [name];
-        const car = svg('g', { class: 'car' }, svg('image', { href: 'assets/pics/grand-white.png', x: -19, y: -26, width: 38, height: 30 })), run = svg('g', {}, svg('animateMotion', { path: d, dur: Math.min(14, 5 + l.far / 12) + 's', repeatCount: 'indefinite' }), car);
-        return [name, run];
+      const drawn = all.map(l => [l, road(l, l.p || spot)]);
+      g.replaceChildren(...drawn.flatMap(([l, p]) => [svg('path', { d: line(p), class: 'under' }), svg('path', { d: line(p), class: 'over ' + l.way, pathLength: 1 })]), ...(roads ? drawn : []).flatMap(([l, p]) => {
+        const name = (e, o, text) => { const g = svg('g', { class: 'end' }, svg('path', { d: 'M0-9L2.6-2.6L9 0L2.6 2.6L0 9L-2.6 2.6L-9 0L-2.6-2.6Z' }), svg('text', { y: e.y < o.y ? -15 : 27 }, T(text) + (e.cut ? ' →' : ''))); g.at = e; return g; };
+        const a = p[0], b = p.at(-1), out = [name(b, a, l.back ? l.town : l.to)];
+        if (l.pass && Math.hypot(a.x - spot.x, a.y - spot.y) * v.s > 8) out.push(name(a, b, l.other));
+        if (calm.matches || roads.length > 4) return out;
+        const car = svg('g', { class: 'car' }, svg('image', { href: `assets/pics/${CARS[l.way]}.png`, x: -19, y: -26, width: 38, height: 30 }));
+        return [...out, svg('g', {}, svg('animateMotion', { path: line(p), dur: Math.min(14, 5 + l.far / 12) + 's', repeatCount: 'indefinite' }), car)];
       }));
     }
     if (!all.length) return;
@@ -535,36 +551,38 @@ window.KhfiCity = (() => {
   }
 
   // A place to take a taxi, a bus or a train.
-  function stop(p, line = null) {
-    const M = window.KhfiMove, goes = M.from(p), comes = M.back(p).map(l => ({ ...l, back: true, n: -1 - l.n })), taxi = p.way === 'grand' || p.way === 'rank';
+  function stop(p, chosen = null) {
+    const M = window.KhfiMove, all = M.all(p), taxi = p.way === 'grand' || p.way === 'rank', goes = all.filter(l => !l.back && !l.pass), comes = all.filter(l => l.back), pass = all.filter(l => l.pass);
     const w = window.KhfiMove.WAYS[p.way], face = el('div', 'face ride'), text = el('div', 'text'), part = (title, ...what) => { const s = el('section'); s.append(el('h4', '', title), ...what.map(w => el('p', '', w))); text.append(s); };
     face.append(picture(window.KhfiMove.face(p)));
     text.append(el('span', 'kind', w.name), el('h3', '', p.name));
     if (p.note) part('Good to know', p.note);
     if (p.way === 'rank') part('Which taxis?', 'The open map does not say if big or small taxis wait here. Look at the cars: small ones stay in the city.');
-    const all = [...goes, ...comes], picks = new Map(), ways = l => {
-      now.roads = l ? [l] : goes.length ? goes : comes;
+    const picks = new Map(), ways = l => {
+      now.spot = p;
+      now.roads = l ? [l] : goes.length ? goes : comes.length ? comes : pass;
       for (const [o, b] of picks) b.setAttribute('aria-pressed', o === l);
-      const at = now.roads.flatMap(road), r = room();
+      const at = now.roads.flatMap(l => road(l, p)), r = room();
       if (l) card.scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
       fly(fit([p, ...at], { ...r, t: r.t + 8, b: r.b - 16 }, 60 * 110.8 / now.m.ky));
     };
-    for (const [title, list] of [['Where these taxis go', goes], ['Taxis also come here from', comes]]) if (list.length) {
+    for (const [title, list] of [[taxi ? 'Where these taxis go' : 'Where you can go', goes], [taxi ? 'Taxis also come here from' : goes.length ? 'And also' : 'Where you can go', comes], ['Lines that stop here', pass]]) if (list.length) {
       const s = el('section', 'goes'); s.append(el('h4', '', title));
       for (const l of list) {
         const b = el('button', 'row'), t = el('span');
         b.type = 'button'; b.setAttribute('aria-pressed', false);
-        t.append(el('b', '', l.back ? l.town : l.to), el('small', '', M.about(l)));
-        b.append(picture('grand-white'), t);
+        t.append(el('b', '', M.called(l)), el('small', '', M.about(l)));
+        b.append(picture(CARS[l.way]), t);
         b.addEventListener('click', () => ways(b.getAttribute('aria-pressed') === 'true' ? null : l));
         picks.set(l, b); s.append(b);
       }
       text.append(s);
     }
-    if (all.length) text.append(el('p', 'fine', 'The line on the map is the usual road. A driver may take another. It is not a live position.'));
+    if (all.length) text.append(el('p', 'fine', taxi ? 'The line on the map is the usual road. A driver may take another. It is not a live position.' : 'The line on the map is the usual way, not a live position. Check the times before you go.'));
     else if (taxi && !p.idea) part('Where these taxis go', 'We do not know it yet. Say the name of your town to a driver, and they will show you the right car.');
+    else if (['stop', 'coach'].includes(p.way) && !p.idea) part('Where you can go', 'We do not know the lines of this stop yet. Ask the people who wait here.');
     if (p.idea) text.append(el('p', 'sure', 'Added by a traveller or a local, and checked by our team.'));
-    if (taxi) { const more = el('button', 'line', all.length ? 'Add another route' : 'Do you know? Add the route'); more.type = 'button'; more.addEventListener('click', () => { shut(); window.KhfiPeople.addTaxi($('#ideas-open')); }); text.append(more); }
+    if (p.way !== 'plane') { const more = el('button', 'line', all.length ? 'Add another route' : 'Do you know? Add the route'); more.type = 'button'; more.addEventListener('click', () => { shut(); window.KhfiPeople.addRoute($('#ideas-open'), p.way); }); text.append(more); }
     part('How to pay', w.pay[0], ...(w.price ? [w.price] : []));
     const more = el('button', 'line', 'How it works'), links = el('nav');
     more.type = 'button';
@@ -573,7 +591,7 @@ window.KhfiCity = (() => {
     text.append(more, links, el('small', '', 'From open map data, December 2026. Stops can move, so ask someone nearby.'));
     now.roads = null;
     lift(T(p.name), [face, text], p);
-    if (all.length) return ways(line && all.find(l => l.n === line.n));
+    if (all.length) return ways(chosen ? all.find(l => l.n === chosen.n) : all.length === 1 ? all[0] : null);
     const r = room(), s = Math.max(now.view.s, 60 * 110.8 / now.m.ky);
     fly({ s, x: (r.l + r.r) / 2 - p.x * s, y: (r.t + r.b) / 2 - p.y * s });
   }
@@ -804,12 +822,12 @@ window.KhfiCity = (() => {
     show(p, 45 * 110.8 / now.m.ky); // 45 pixels per km: the town and what is around it
   }
 
-  // One taxi line, chosen in the list of towns.
+  // One line, chosen in the list of places.
   function follow(p, line) {
     if (!now || p.region !== now.id) return;
-    const q = now.moves.find(q => q.at[0] === p.at[0] && q.at[1] === p.at[1]);
+    const q = now.moves.find(q => q.name === p.name && q.at[0] === p.at[0] && q.at[1] === p.at[1]);
     if (now.town && !q.inn) { open(now.id, now.deep); return follow(p, line); }
-    filter('move', 'grand');
+    filter('move', p.way === 'rank' ? 'grand' : p.way);
     stop(q, line);
   }
 

@@ -150,3 +150,54 @@ ferry|Tanger Ville port|-5.8035 35.7893|Ferries to Tarifa. In the city
 ferry|Tanger Med port|-5.5160 35.8774|Ferries to Algeciras. About 45 km from Tangier
 ferry|Al Hoceima port|-3.9234 35.2464|Mostly in summer
 ferry|Nador port|-2.9189 35.2711|In Beni Ensar
+train|Rabat-Ville station|-6.8384 34.0153|In the centre, beside the tram
+train|Kenitra-Medina station|-6.5683 34.2650|Near the centre
+train|Salé-Ville station|-6.8160 34.0380|Beside the tram
+train|Salé-Tabriquet station|-6.8054 34.0520|
+train|Temara station|-6.9309 33.9170|
+train|Skhirat station|-7.0393 33.8545|
+train|Bouznika station|-7.1621 33.7902|
+train|Mohammedia station|-7.3877 33.6957|
+train|Casa Aïn Sebaa station|-7.5241 33.6086|Beside the tram
+train|Berrechid station|-7.5925 33.2602|
+train|Azemmour station|-8.3431 33.2752|
+train|Sidi Slimane station|-5.9221 34.2698|
+train|Sidi Yahya station|-6.3081 34.3122|
+train|Mechra Bel Ksiri station|-5.9615 34.5774|
+train|Nador Sud station|-2.9592 35.1633|
+train|Beni Ensar port station|-2.9306 35.2654|Close to the ferries
+coach|Supratours, Agadir|-9.5604 30.4203|
+coach|CTM, Agdz|-6.4474 30.6937|
+coach|Bus station, Azrou|-5.2225 33.4381|
+coach|CTM, Aït Melloul|-9.5041 30.3340|
+coach|Bus station, Berkane|-2.3194 34.9276|
+coach|Bus station, Demnate|-7.0047 31.7313|
+coach|Bus station, El Kelaa des Sraghna|-7.3905 32.0600|
+coach|Bus station, Rich|-4.4892 32.2704|
+coach|Bus station, Fquih Ben Salah|-6.6886 32.4943|
+coach|CTM, Inezgane|-9.5327 30.3884|
+coach|Supratours, Inezgane|-9.5257 30.3864|
+coach|Bus station, Kasba Tadla|-6.2666 32.6004|
+coach|Bus station, Khemisset|-6.0741 33.8199|
+coach|Bus station, Erfoud|-4.2403 31.4294|
+coach|Bus station, Mirleft|-10.0530 29.5268|
+coach|Bus station, Rissani|-4.2743 31.2798|
+coach|Bus station, Sefrou|-4.8420 33.8301|
+coach|Bus station, Azemmour|-8.3427 33.2801|
+coach|Bus station, Imzouren|-3.8489 35.1565|
+coach|CTM, Tafraoute|-8.9713 29.7194|
+coach|CTM, Tagounite|-5.5831 29.9796|
+coach|Supratours, Tan-Tan|-11.1069 28.4394|
+coach|Bus station, Taounate|-4.6405 34.5466|
+coach|Bus station, Taourirt|-2.9135 34.4175|
+coach|Bus station, Targuist|-4.3149 34.9419|
+coach|CTM, Taznakht|-7.2078 30.5739|
+coach|Bus station, Tiflet|-6.3140 33.8918|
+stop|Bus stop at Jemaa el-Fna, Marrakech|-7.9910 31.6242|Bus L19 to the airport
+stop|Bus stop 32 and 33, Agadir|-9.5894 30.4117|
+stop|Bus stop Bab Doukkala, Essaouira|-9.7657 31.5160|Lima buses to the villages and the airport
+stop|Bus stop Bab El Borj, Essaouira|-9.7587 31.5004|
+stop|Bus I-3, train station of Tangier|-5.7847 35.7719|
+stop|Bus stop Bab El Had, Rabat|-6.8429 34.0207|
+stop|Bus stop 15, Meknes|-5.5539 33.8995|
+stop|Bus stop 18, Tiznit|-9.7207 29.6917|

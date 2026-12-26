@@ -5,6 +5,7 @@ import fs from 'fs';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright');
 const FPS = 30, W = 390, H = 844;
 const args = process.argv.slice(2), LANG = ['en', 'fr', 'es'].includes(args[0]) ? args.shift() : 'en', BEACH = { en: 'quiet beach', fr: 'plage calme', es: 'playa tranquila' }[LANG];
+const TEA = { en: 'Mint tea above the sea at sunset.', fr: 'Un thé à la menthe face à la mer.', es: 'Té de menta frente al mar.' }[LANG];
 
 const clock = () => {
   let now = 1000, id = 1; const due = new Map(); let frames = [];
@@ -50,14 +51,18 @@ const CLIPS = {
   choose: async c => { await city(c, 3); await c.roll(.6); await c.tap('#kinds [data-kind=menu]'); await c.roll(1.3); await c.tap('[data-pick=quad]'); await c.roll(2.2); },
   move: async c => {
     await enter(c); await c.tap(...region(0)); await c.skip(3); await c.tap('#cities button', 'Tangier'); await c.skip(4);
-    await c.tap('#kinds [data-kind=move]'); await c.skip(.4); await c.roll(.9); await c.tap('[data-way=grand]'); await c.roll(.7);
-    await c.show('#plan .row', 'Asilah'); await c.roll(.3); await c.tap('#plan .row', 'Asilah'); c.mark('route'); await c.roll(3.2);
+    await c.tap('#kinds [data-kind=move]'); await c.skip(.4); await c.roll(1.1); await c.run(() => window.KhfiPlan.shut()); await c.skip(.3);
+    for (const [way, to] of [['grand', 'Asilah'], ['train', 'Casablanca'], ['coach', 'Chefchaouen'], ['ferry', 'Tarifa, Spain']]) { // one route of each kind, one after the other
+      await c.run(([way, to]) => { const M = window.KhfiMove; for (const p of M.every()) if (Math.hypot(p.at[0] + 5.81, p.at[1] - 35.77) < .09) for (const l of M.all(p)) if (l.way === way && (l.back ? l.town : l.to) === to || l.way === way && l.pass && l.town === to) return void window.KhfiCity.follow(p, l); throw Error('no line to ' + to); }, [way, to]);
+      c.mark(way); await c.skip(.12); await c.roll(1.05);
+    }
+    await c.roll(.6);
   },
   add: async c => {
     await enter(c); await c.tap(...region(0)); await c.skip(3); await c.tap('#cities button', 'Tangier'); await c.skip(4);
-    await c.tap('#ideas-open'); await c.skip(.3); await c.roll(.7); await c.tap('#plan button', 'Add a taxi route'); await c.skip(.3); await c.roll(.4);
-    await c.type('#plan .field:nth-of-type(1) input', 'Gare routière', .05); await c.scroll('#plan', 260, .5);
-    await c.type('#plan .field:nth-of-type(4) input', 'Asilah', .06); await c.type('#plan .field:nth-of-type(5) input', '20', .1); await c.roll(1.2);
+    await c.tap('#ideas-open'); await c.skip(.3); await c.roll(.7); await c.tap('#plan button', 'Add an activity'); await c.skip(.3); await c.roll(.4);
+    await c.type('#plan .field:nth-of-type(1) input', 'Café Hafa', .06); await c.scroll('#plan', 330, .8);
+    await c.type('#plan textarea', TEA, 1.2 / TEA.length); await c.roll(1.1);
   },
   search: async c => { await city(c, 4); await c.roll(.5); await c.tap('#find'); await c.roll(.8); await c.type('#ask', BEACH, .77 / BEACH.length); await c.roll(.9); await c.scroll('#search', 330, 1.4); await c.roll(.6); },
   plan: async c => {
@@ -112,6 +117,7 @@ await Promise.all(want.map(async name => {
     },
     show: (sel, text) => page.evaluate(([sel, text]) => { const w = window.KhfiLang.t(text); [...document.querySelectorAll(sel)].find(e => e.textContent.trim().startsWith(w))?.scrollIntoView({ block: 'center' }); }, [sel, text]),
     mark: k => { marks[k] = n; },
+    run: (f, x) => page.evaluate(f, x),
   };
   try { await CLIPS[name](c); } catch (e) { console.log(name, 'STOPPED', e.message.slice(0, 200)); }
   done[name] = { frames: n, taps, marks };
