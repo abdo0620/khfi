@@ -147,14 +147,24 @@ const Logo = () => {
   </AbsoluteFill>;
 };
 
+// What people do today: it appears, then a line goes through it and the better way follows
+const Old = ({ text, start, end, size, color, line }) => {
+  const f = useCurrentFrame(), t = useT(), p = ramp(f, start, start + 12, 0, 1, out), cut = ramp(f, start + 20, start + 32, 0, 1, Easing.inOut(Easing.cubic));
+  return <div style={{ opacity: p * (1 - .12 * cut) * ramp(f, end - 12, end - 2, 1, 0, Easing.linear), transform: `translateY(${(1 - p) * 24}px)` }}>
+    <span style={{ position: 'relative', display: 'inline-block', font: `600 ${size}px/1.25 ${SANS}`, color, whiteSpace: 'nowrap' }}>{t(text)}
+      <i style={{ position: 'absolute', left: -8, right: -8, top: '50%', height: Math.round(size * .075), borderRadius: 9, background: line, transform: `scaleX(${cut}) rotate(-1deg)`, transformOrigin: '0 50%' }} /></span>
+  </div>;
+};
+
 /* ---------- Titles beside the phone ---------- */
 const Titles = () => {
   const f = useCurrentFrame(), { W, tall } = useLook();
   return SCENES.filter(s => s.clip && f >= s.at && f <= s.at + s.len).map(s => {
     const dark = s.bg[0] !== C.parchment, color = dark ? C.ivory : C.navy, end = s.at + s.len, box = tall ? { left: 70, right: 70, top: 120, height: 400, alignItems: 'center' } : { top: 0, bottom: 0, width: W * .43, [s.side > 0 ? 'left' : 'right']: W * .065 };
     return <div key={s.id} style={{ position: 'absolute', display: 'flex', flexDirection: 'column', justifyContent: 'center', gap: tall ? 22 : 30, ...box }}>
-      <Words text={s.title} start={s.at + 10} end={end} size={tall ? 92 : 100} color={color} mark={dark ? '#F2A03D' : C.amber} align={tall ? 'center' : 'left'} />
-      <Text start={s.at + 30} end={end} size={tall ? 40 : 37} color={color} align={tall ? 'center' : 'left'}>{s.text}</Text>
+      {s.old ? <Old text={s.old} start={s.at + 8} end={end} size={tall ? 60 : 60} color={color} line={dark ? '#F2A03D' : C.rust} /> : null}
+      <Words text={s.title} start={s.at + 32} end={end} size={tall ? 108 : 122} color={color} mark={dark ? '#F2A03D' : C.amber} align={tall ? 'center' : 'left'} />
+      {s.text ? <Text start={s.at + 46} end={end} size={tall ? 46 : 46} color={color} align={tall ? 'center' : 'left'}>{s.text}</Text> : null}
     </div>;
   });
 };
@@ -172,7 +182,7 @@ const Hook = () => {
 const Trio = () => {
   const f = useCurrentFrame(), { W, H, tall } = useLook(), { fps } = useVideoConfig(), { at, len, title } = S.trio, end = at + len, t = useT();
   if (f < at || f > end + 26) return null;
-  const names = [['near', 'Near me', 'What you can walk to'], ['advice', 'Travel advice', 'Safety, money and customs'], ['ideas', 'Ideas', 'Suggest a place, our team checks it']];
+  const names = [['near', 'Near me', 'On foot'], ['advice', 'Travel advice', 'Stay safe'], ['ideas', 'Ideas', 'Add yours']];
   const h = tall ? 790 : 640, away = ramp(f, end - 12, end + 18, 0, 1, Easing.in(Easing.cubic));
   return <AbsoluteFill>
     <div style={{ position: 'absolute', left: 60, right: 60, top: tall ? 170 : 62 }}><Words text={title} start={at + 8} end={end} size={tall ? 92 : 84} color={C.navy} align="center" /></div>
@@ -194,20 +204,20 @@ const Trio = () => {
 
 /* ---------- Six facts. The wide film is also the one on the Google Play page, where "free" and "coming soon" do not belong ---------- */
 const FACTS = [
-  ['Works without internet', 'The Android app keeps everything on your phone.', 'M-6-10H6V10H-6ZM-2 7H2M-3-4L3 2M3-4L-3 2', C.teal],
-  ['No account, no adverts', 'Your places and your location stay with you.', 'M0-10L8-6V0C8 5 4 8 0 10-4 8-8 5-8 0V-6ZM-3.500 0L-1 2.500 4-3', C.navy],
+  ['Works without internet', 'It is all on your phone.', 'M-6-10H6V10H-6ZM-2 7H2M-3-4L3 2M3-4L-3 2', C.teal],
+  ['No account', 'Your places stay with you.', 'M0-10L8-6V0C8 5 4 8 0 10-4 8-8 5-8 0V-6ZM-3.500 0L-1 2.500 4-3', C.navy],
   ['Three languages', 'English, Français, Español.', 'M-9 8.500V-6.500H9V5H-4.500ZM-5-2.500H5M-5 1H2', C.rust],
-  ['Checked by people', 'Our team decides what goes on the map.', 'M-9 1L-3 7 9-6', C.amber],
-  ['Free', 'A personal project, not made for money.', 'M0 9C-14 0-8-9 0-3 8-9 14 0 0 9Z', C.rust],
-  ['Coming later', 'An AI helper to plan with you.', STAR, C.teal],
+  ['Checked by people', 'Every new place.', 'M-9 1L-3 7 9-6', C.amber],
+  ['Free', 'Not made for money.', 'M0 9C-14 0-8-9 0-3 8-9 14 0 0 9Z', C.rust],
+  ['Coming later', 'An AI helper.', STAR, C.teal],
 ];
 const Facts = () => {
   const f = useCurrentFrame(), { tall } = useLook(), { fps } = useVideoConfig(), { at, len, title } = S.facts, end = at + len, t = useT();
   if (f < at || f > end) return null;
   return <AbsoluteFill style={{ padding: tall ? '0 64px' : '0 130px', justifyContent: 'center', gap: tall ? 60 : 50 }}>
-    <Words text={tall ? title : 'Simple and *private*'} start={at + 8} end={end} size={92} color={C.navy} align="center" />
+    <Words text={tall ? title : '*No adverts*'} start={at + 8} end={end} size={92} color={C.navy} align="center" />
     <div style={{ display: 'grid', gridTemplateColumns: tall ? '1fr 1fr' : '1fr 1fr 1fr', gap: 28 }}>
-      {(tall ? FACTS : FACTS.map(x => x[0] === 'Free' ? ['A personal project', 'Made to share Morocco, not to earn money.', x[2], x[3]] : x)).map(([name, text, d, color], i) => {
+      {(tall ? FACTS : FACTS.map(x => x[0] === 'Free' ? ['A personal project', 'Made to share Morocco.', x[2], x[3]] : x)).map(([name, text, d, color], i) => {
         const p = spring({ frame: f - at - 18 - i * 5, fps, config: { damping: 22, mass: .8 } }), q = ramp(f, end - 16 + i, end - 4 + i, 0, 1, Easing.in(Easing.cubic));
         return <div key={name} style={{ padding: tall ? '34px 30px 32px' : '34px 36px', minHeight: tall ? 330 : 268, borderRadius: 34, background: C.ivory, boxShadow: '0 2px 4px rgb(13 36 62/.08), 0 20px 46px rgb(13 36 62/.13)', color: C.navy, opacity: Math.min(1, p * 1.6) * (1 - q), transform: `translateY(${(1 - p) * 130 - q * 60}px) scale(${.92 + .08 * p})` }}>
           <svg viewBox="-16 -16 32 32" width="84" style={{ marginBottom: 16 }}><path d={STAR} transform="scale(1.55)" fill={color} /><path d={d} transform="scale(.72)" fill="none" stroke={C.ivory} strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" pathLength="1" strokeDasharray="1" strokeDashoffset={1 - ramp(f, at + 32 + i * 5, at + 56 + i * 5)} /></svg>
