@@ -132,6 +132,7 @@ window.KhfiCity = (() => {
       c.restore();
     };
     const said = new Set(now.shown.filter(p => p.side).map(p => p.text)); // already written beside a star
+    for (const l of now.roads || []) said.add(l.back ? l.town : l.to);
     for (const [x, y, kind, text] of m.names) if (zoom > FROM[kind] && !said.has(text)) write(x * v.s + v.x, y * v.s + v.y, kind, text);
     if (zoom > 70) for (const t of towns) for (const [x, y, kind, text, turn] of t.map.names || []) {
       if (zoom < (kind === 6 ? 90 : 190)) continue;
@@ -193,12 +194,45 @@ window.KhfiCity = (() => {
     city.classList.toggle('near', hide);
     now.low = $('#tools').getBoundingClientRect().top;
   }
-  const fits = p => (!now.town || p.inn) && (now.only ? CHOICES[now.only][2](p) && (now.only !== 'move' || !now.way || p.way === now.way) : p.kind !== 'stay' && p.kind !== 'move'); // hotels and transport show when asked for
+  const fits = p => (!now.town || p.inn) && (now.only ? CHOICES[now.only][2](p) && (now.only !== 'move' || !now.way || window.KhfiMove.fits(p, now.way)) : p.kind !== 'stay' && p.kind !== 'move'); // hotels and transport show when asked for
   const some = () => now.only === 'move' ? now.moves : now.places;
+
+  /* ---------- Shared taxi lines: the usual road from a rank to each town it serves ---------- */
+  const lines = $('#lines'), SVG = 'http://www.w3.org/2000/svg';
+  const svg = (tag, at, ...inside) => { const e = document.createElementNS(SVG, tag); for (const k in at) e.setAttribute(k, at[k]); e.append(...inside); return e; };
+  function road(l) { // the steps of the road, on this region's map
+    const v = l.road.split(' '), { m } = now, out = [];
+    for (let i = 0, x = 0, y = 0; i < v.length; i += 2) out.push({ x: ((x += +v[i]) / 1e4 - m.x0) * m.kx, y: (m.y1 - (y += +v[i + 1]) / 1e4) * m.ky });
+    return l.back ? out.reverse() : out;
+  }
+  function trace() {
+    const { view: v, open, only, way, roads } = now, all = roads || (only === 'move' && (!way || way === 'grand') && !open ? window.KhfiMove.lines().filter(l => now.moves.some(p => fits(p) && p.at[0] === l.at[0] && p.at[1] === l.at[1])) : []);
+    const key = now.id + now.town + !!roads + all.map(l => l.n) + window.KhfiLang.lang, g = lines.firstChild;
+    if (lines.key !== key) {
+      lines.key = key;
+      lines.classList.toggle('alone', !!roads);
+      g.replaceChildren(...all.flatMap(l => {
+        const p = road(l), d = 'M' + p.map(q => `${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join('L');
+        return [svg('path', { d, class: 'under' }), svg('path', { d, class: 'over', pathLength: 1 })];
+      }), ...(roads || []).flatMap(l => {
+        const p = road(l), d = 'M' + p.map(q => `${q.x.toFixed(1)} ${q.y.toFixed(1)}`).join('L'), a = p[0], b = p.at(-1), name = svg('g', { class: 'end' }, svg('path', { d: 'M0-9L2.6-2.6L9 0L2.6 2.6L0 9L-2.6 2.6L-9 0L-2.6-2.6Z' }), svg('text', { y: b.y < a.y ? -15 : 27 }, T(l.back ? l.town : l.to)));
+        name.at = b;
+        if (calm.matches || roads.length > 4) return [name];
+        const car = svg('g', { class: 'car' }, svg('image', { href: 'assets/pics/grand-white.png', x: -19, y: -26, width: 38, height: 30 })), run = svg('g', {}, svg('animateMotion', { path: d, dur: Math.min(14, 5 + l.far / 12) + 's', repeatCount: 'indefinite' }), car);
+        return [name, run];
+      }));
+    }
+    if (!all.length) return;
+    g.setAttribute('transform', `translate(${v.x} ${v.y}) scale(${v.s})`);
+    g.style.setProperty('--px', 1 / v.s);
+    for (const e of g.querySelectorAll('.end')) e.setAttribute('transform', `translate(${e.at.x} ${e.at.y}) scale(${1 / v.s})`);
+    for (const e of g.querySelectorAll('.car')) e.setAttribute('transform', `scale(${1 / v.s})`);
+  }
 
   let redraw = 0, flight = 0, arrival = 0;
   function look(v, settled) {
     now.view = clamp(v);
+    trace();
     strip();
     const a = now.view, d = now.drawn;
     approach();
@@ -251,7 +285,7 @@ window.KhfiCity = (() => {
   };
   function arrange() {
     const { view: v, only, open } = now, W = city.clientWidth, H = city.clientHeight, leads = [], cells = new Map();
-    const pool = some().filter(p => fits(p) || p === open);
+    const pool = now.roads ? [open] : some().filter(p => fits(p) || p === open); // a taxi line is shown alone
     if (open && pool.includes(open)) { pool.splice(pool.indexOf(open), 1); pool.unshift(open); } // the open place always shows as itself
     for (const p of pool) {
       p.sx = p.x * v.s + v.x; p.sy = p.y * v.s + v.y; p.group = [p];
@@ -503,18 +537,43 @@ window.KhfiCity = (() => {
   }
 
   // A place to take a taxi, a bus or a train.
-  function stop(p) {
+  function stop(p, line = null) {
+    const M = window.KhfiMove, goes = M.from(p), comes = M.back(p).map(l => ({ ...l, back: true, n: -1 - l.n })), taxi = p.way === 'grand' || p.way === 'rank';
     const w = window.KhfiMove.WAYS[p.way], face = el('div', 'face ride'), text = el('div', 'text'), part = (title, ...what) => { const s = el('section'); s.append(el('h4', '', title), ...what.map(w => el('p', '', w))); text.append(s); };
     face.append(picture(window.KhfiMove.face(p)));
     text.append(el('span', 'kind', w.name), el('h3', '', p.name));
     if (p.note) part('Good to know', p.note);
+    if (p.way === 'rank') part('Which taxis?', 'The open map does not say if big or small taxis wait here. Look at the cars: small ones stay in the city.');
+    const all = [...goes, ...comes], picks = new Map(), ways = l => {
+      now.roads = l ? [l] : goes.length ? goes : comes;
+      for (const [o, b] of picks) b.setAttribute('aria-pressed', o === l);
+      const at = now.roads.flatMap(road), r = room();
+      if (l) card.scrollTo({ top: 0, behavior: calm.matches ? 'auto' : 'smooth' });
+      fly(fit([p, ...at], { ...r, t: r.t + 8, b: r.b - 16 }, 60 * 110.8 / now.m.ky));
+    };
+    for (const [title, list] of [['Where these taxis go', goes], ['Taxis also come here from', comes]]) if (list.length) {
+      const s = el('section', 'goes'); s.append(el('h4', '', title));
+      for (const l of list) {
+        const b = el('button', 'row'), t = el('span');
+        b.type = 'button'; b.setAttribute('aria-pressed', false);
+        t.append(el('b', '', l.back ? l.town : l.to), el('small', '', M.about(l)));
+        b.append(picture('grand-white'), t);
+        b.addEventListener('click', () => ways(b.getAttribute('aria-pressed') === 'true' ? null : l));
+        picks.set(l, b); s.append(b);
+      }
+      text.append(s);
+    }
+    if (all.length) text.append(el('p', 'fine', 'The line on the map is the usual road. A driver may take another. It is not a live position.'));
+    else if (taxi) part('Where these taxis go', 'We do not know it yet. Say the name of your town to a driver, and they will show you the right car.');
     part('How to pay', w.pay[0], ...(w.price ? [w.price] : []));
     const more = el('button', 'line', 'How it works'), links = el('nav');
     more.type = 'button';
-    more.addEventListener('click', () => { shut(); window.KhfiPlan.sheet($('#kinds [data-kind=move]'), 'Getting around'); window.KhfiMove.way(p.way); });
+    more.addEventListener('click', () => { shut(); window.KhfiPlan.sheet($('#kinds [data-kind=move]'), 'Getting around'); window.KhfiMove.way(p.way === 'rank' ? 'grand' : p.way); });
     for (const [label, href] of [['Google Maps', `https://www.google.com/maps/search/?api=1&query=${p.at[1]},${p.at[0]}`], ['Directions', `https://www.google.com/maps/dir/?api=1&destination=${p.at[1]},${p.at[0]}`]]) { const a = el('a', '', label); a.href = href; a.target = '_blank'; a.rel = 'noopener noreferrer'; links.append(a); }
     text.append(more, links, el('small', '', 'From open map data, December 2026. Stops can move, so ask someone nearby.'));
+    now.roads = null;
     lift(T(p.name), [face, text], p);
+    if (all.length) return ways(line && all.find(l => l.n === line.n));
     const r = room(), s = Math.max(now.view.s, 60 * 110.8 / now.m.ky);
     fly({ s, x: (r.l + r.r) / 2 - p.x * s, y: (r.t + r.b) / 2 - p.y * s });
   }
@@ -575,12 +634,14 @@ window.KhfiCity = (() => {
     if (window.KhfiPlan?.shut()) return true;
     if (seeking()) { seek(false); return true; }
     if (!now?.asked) return false;
-    const p = now.open;
-    now.open = null; now.asked = false;
+    const p = now.open, far = now.roads;
+    now.open = null; now.asked = false; now.roads = null;
     city.classList.remove('reading');
     card.inert = true;
     p?.button?.classList.remove('sel');
     look(now.view, true);
+    const ranks = far ? some().filter(fits) : [];
+    if (ranks.length) fly(fit(ranks, room(), now.closest * .3)); // from the long road back to the ranks
     if (p?.on && p.button) p.button.focus({ preventScroll: true, focusVisible: false });
     return true;
   }
@@ -761,6 +822,15 @@ window.KhfiCity = (() => {
     show(p, 45 * 110.8 / now.m.ky); // 45 pixels per km: the town and what is around it
   }
 
+  // One taxi line, chosen in the list of towns.
+  function follow(p, line) {
+    if (!now || p.region !== now.id) return;
+    const q = now.moves.find(q => q.at[0] === p.at[0] && q.at[1] === p.at[1]);
+    if (now.town && !q.inn) { open(now.id, now.deep); return follow(p, line); }
+    filter('move', 'grand');
+    stop(q, line);
+  }
+
   /* ---------- Search ---------- */
   const search = $('#search'), ask = $('#ask'), found = $('#found');
   const IDEAS = ['A quiet beach to swim', 'Hidden waterfalls', 'Fun for kids', 'Buy a carpet', 'Hiking in the mountains', 'Romantic sunset'];
@@ -843,5 +913,5 @@ window.KhfiCity = (() => {
     if (now) arrange();
   }
   const middle = () => { const c = now.city?.at || [now.m.x0 + now.m.w / 2 / now.m.kx, now.m.y1 - now.m.h / 2 / now.m.ky]; return c; };
-  return { place: () => ({ id: now.id, town: now.city?.name || null, at: middle() }), only: filter, region: () => now?.id, KNOWN, long, walk, stand, load, hills, script, el, icon, small, km, position, prices, credit, open, again: () => now && open(now.id, now.deep, now.town), close, shut, reveal, isOpen: () => !!now };
+  return { place: () => ({ id: now.id, town: now.city?.name || null, at: middle() }), only: filter, region: () => now?.id, KNOWN, long, walk, stand, load, hills, script, el, icon, small, km, position, prices, credit, open, again: () => now && open(now.id, now.deep, now.town), close, shut, reveal, follow, isOpen: () => !!now };
 })();

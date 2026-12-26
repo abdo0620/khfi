@@ -1,7 +1,7 @@
 // Getting around: how each kind of transport works, how to pay, and where to take it. The places are in js/transport.js.
 // Written by hand and checked in December 2026 (sources at the end). Prices are only examples: look at them again every few months.
 window.KhfiMove = (() => {
-  const C = window.KhfiCity, P = window.KhfiPlan, { el, km, long } = C, { t: T } = window.KhfiLang;
+  const C = window.KhfiCity, P = window.KhfiPlan, { el, km, long } = C, { t: T, number } = window.KhfiLang;
   // The colour of the small taxis, where we are sure of it.
   const COLOUR = { Casablanca: 'red', Rabat: 'blue', Agadir: 'orange', Taghazout: 'orange', Essaouira: 'blue', Chefchaouen: 'blue', Marrakech: 'beige', Tangier: 'turquoise', Meknes: 'blue', Fes: 'red', Asilah: 'red' };
   const SAID = { red: 'Here they are red.', blue: 'Here they are blue.', orange: 'Here they are orange.', beige: 'Here they are beige or yellow.', turquoise: 'Here they are light blue.' };
@@ -15,6 +15,7 @@ window.KhfiMove = (() => {
       how: ['Go to the rank and say the name of your town.', 'It has six seats and leaves when they are full. There is no timetable.', 'In a hurry? Pay for the empty seats too, and it leaves at once.', 'Go in the morning. In the evening few taxis fill up.'],
       pay: ['Each seat has a fixed price. Ask another passenger what it costs.', 'Pay in cash, with small notes.', 'If you want the whole car, agree the price before you get in.', 'At airports, read the board with the fixed prices first.'],
       price: 'For one seat: Fes to Meknes about 25 to 30 dirhams, Marrakech to Essaouira about 75 to 100.', none: 'We do not know a rank here yet. Big taxis often wait beside the main bus station. Ask for “grand taxi”.' },
+    rank: { name: 'Taxi rank', pic: 'grand-white', lead: '', how: [], pay: ['Ask the driver first: “How much for one seat?” In a small taxi, ask for the meter.'], hidden: true },
     stop: { name: 'City bus', pic: 'bus', lead: 'Cheap, but often late and full.',
       how: ['Do not trust the times on the signs. Ask people at the stop which bus goes your way.', 'Leave much earlier than you need to.', 'Keep your bag in front of you.'],
       pay: ['Pay in cash when you get on. Have coins ready.', 'Keep your ticket until you get off.'],
@@ -38,11 +39,19 @@ window.KhfiMove = (() => {
   const pic = n => { const i = new Image(); i.src = `assets/pics/${n}.png`; i.alt = ''; i.decoding = 'async'; return i; };
   const face = (k, town) => k === 'petit' && COLOUR[town] ? `taxi-${COLOUR[town]}` : WAYS[k].pic;
   const every = () => Object.entries(window.KHFI_TRANSPORT || {}).flatMap(([region, l]) => l.map(([way, name, x, y, note]) => ({ kind: 'move', way, name, at: [x, y], note, region })));
+  // The shared taxi lines: which rank goes to which town, and by which road.
+  const LINES = () => LINES.all ??= (window.KHFI_TAXI_LINES || []).map(([x, y, town, to, tx, ty, far, price, year, road], n) => ({ n, at: [x, y], town, to, end: [tx, ty], far, price, year, road }));
+  const same = (a, b) => a[0] === b[0] && a[1] === b[1];
+  const from = p => LINES().filter(l => same(l.at, p.at));
+  // Lines that end at this rank; the taxis go back the same way.
+  const back = p => ['grand', 'rank'].includes(p.way) ? LINES().filter(l => km(l.end, p.at) < 1.2 && !from(p).some(o => o.to === l.town)).filter((l, i, all) => all.findIndex(o => o.town === l.town) === i) : [];
+  const about = l => [T('About {n} km by road', { n: number(Math.max(1, Math.round(l.far))) }), l.price && T(l.year ? 'about {n} dirhams a seat in {year}' : 'about {n} dirhams a seat', { n: l.price, year: l.year })].filter(Boolean).join(', ') + '.';
+  const fits = (p, k) => p.way === k || p.way === 'rank' && (k === 'grand' || k === 'petit');
   // The places of one kind: those of the city or region, and the nearest one elsewhere.
   function spots(k) {
-    const { id, town, at } = C.place(), all = every().filter(p => p.way === k), far = p => km(p.at, at);
+    const { id, town, at } = C.place(), all = every().filter(p => fits(p, k)).sort((a, b) => (a.way === 'rank') - (b.way === 'rank')), far = p => km(p.at, at);
     if (!town) return { here: all.filter(p => p.region === id), at };
-    all.sort((a, b) => far(a) - far(b));
+    all.sort((a, b) => far(a) - far(b) + ((a.way === 'rank') - (b.way === 'rank')) * 3); // first the ranks we are sure of
     const here = all.filter(p => far(p) < NEAR);
     return { here, next: here.length ? null : all[0], at };
   }
@@ -60,6 +69,20 @@ window.KhfiMove = (() => {
     if (w.also) parts.push(el('p', 'also', w.also));
     parts.push(el('p', '', w.lead));
     if (w.warn) parts.push(el('p', 'note', w.warn));
+    if (k === 'grand') {
+      const goes = LINES().filter(l => town ? km(l.at, at) < 15 : here.some(p => same(p.at, l.at))).filter((l, i, all) => all.findIndex(o => o.to === l.to && o.town === l.town) === i).sort((a, b) => a.far - b.far);
+      if (goes.length) {
+        const list = goes.map(l => {
+          const p = every().find(p => same(p.at, l.at)), b = P.button('', 'row', () => { P.shut(); C.follow(p, l); }), t = el('span');
+          t.append(el('b', '', town ? l.to : `${T(l.town)} → ${T(l.to)}`), el('small', '', about(l)));
+          b.append(pic(face(k, town)), t);
+          return b;
+        });
+        const rest = list.slice(14);
+        parts.push(el('h4', '', 'Where do you want to go?'), el('p', '', 'Choose a town. The map shows the rank and the usual road.'), ...list.slice(0, 14));
+        if (rest.length) { const more = P.button('Show all of them', 'line', () => { more.replaceWith(...rest); rest[0].focus({ preventScroll: true }); }); parts.push(more); }
+      }
+    }
     parts.push(el('h4', '', 'How it works'), points(k === 'petit' ? [SAID[COLOUR[town]] || 'Every city has its own colour.', ...w.how] : w.how), el('h4', '', 'How to pay'), points(w.pay));
     if (w.price) parts.push(el('p', 'cost', w.price));
     if (!['tram', 'app'].includes(k) && !(k === 'petit' && !here.length)) {
@@ -86,7 +109,7 @@ window.KhfiMove = (() => {
   // Every way to travel, as big pictures.
   function menu() {
     const { town } = C.place(), grid = el('div', 'pics');
-    for (const k of Object.keys(WAYS)) if (suits(k)) {
+    for (const k of Object.keys(WAYS)) if (!WAYS[k].hidden && suits(k)) {
       const b = P.button('', 'pic-choice', () => way(k));
       b.dataset.way = k;
       b.append(pic(face(k, town)), el('b', '', WAYS[k].name));
@@ -98,5 +121,5 @@ window.KhfiMove = (() => {
     P.page('Getting around', null, late, grid, P.button('See all of them on the map', 'line', () => { P.shut(); C.only('move'); }), el('p', 'fine', 'Checked in December 2026 with Wikivoyage, OpenStreetMap and the companies’ websites.'));
   }
   const start = from => { P.sheet(from, 'Getting around'); menu(); };
-  return { start, menu, way, WAYS, face: p => face(p.way, C.place().town), every };
+  return { start, menu, way, WAYS, face: p => face(p.way, C.place().town), every, fits, lines: LINES, from, back, about };
 })();

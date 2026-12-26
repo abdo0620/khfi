@@ -1,0 +1,109 @@
+# Shared taxi lines that a source names. Only add a line that someone has seen; never guess one.
+# rank it leaves from (lon lat) | its town | goes to | its place (lon lat) | dirhams a seat | year of the price | source
+# Sources: osm = the rank's own name on OpenStreetMap; voy = Wikivoyage (CC BY-SA); web = travel sites, December 2026
+-5.8177 35.7804|Tangier|Achakar beach|-5.9377 35.7592|||osm
+-5.8177 35.7804|Tangier|Boukhalef|-5.8809 35.7343|||osm
+-5.8199 35.7817|Tangier|Rmilat park|-5.8615 35.7914|||osm
+-5.8199 35.7817|Tangier|Cap Spartel|-5.9237 35.7904|||osm
+-5.8132 35.7791|Tangier|Beni Makada|-5.8107 35.7543|||osm
+-5.8145 35.7839|Tangier|Casabarata|-5.8238 35.7646|||osm
+-5.8145 35.7832|Tangier|Mesnana|-5.8583 35.7564|||osm
+-5.8151 35.7826|Tangier|Birchifa|-5.8292 35.7466|||osm
+-5.8038 35.7704|Tangier|Mesnana|-5.8583 35.7564|||osm
+-5.8038 35.7704|Tangier|Gueznaia|-5.9036 35.7160|||osm
+-5.8590 35.7282|Tangier|Asilah|-6.0314 35.4659|20|2026|osm voy
+-5.8590 35.7282|Tangier|Chefchaouen|-5.2756 35.1677|||osm
+-5.8590 35.7282|Tangier|Tetouan|-5.3719 35.5605|||osm
+-5.7846 35.7720|Tangier|Tanger Med port|-5.5137 35.8804|25|2025|osm
+-5.3534 35.8511|Fnideq|Tangier|-5.8600 35.7276|||osm voy
+-5.3628 35.5691|Tetouan|Oued Laou|-5.0919 35.4492|||osm
+-5.3693 35.5671|Tetouan|Martil|-5.2729 35.6184|||voy
+-5.3719 35.5605|Tetouan|Fnideq|-5.3534 35.8511|||voy
+-5.2756 35.1677|Chefchaouen|Tetouan|-5.3719 35.5605|||osm voy
+-5.2756 35.1677|Chefchaouen|Tangier|-5.8600 35.7276|||osm voy
+-5.2687 35.1702|Chefchaouen|Akchour|-5.1823 35.2437|||osm voy
+-5.2687 35.1702|Chefchaouen|Oued Laou|-5.0919 35.4492|||osm voy
+-5.2687 35.1702|Chefchaouen|Dar Akoubaa|-5.3225 35.2294|||osm voy
+-5.2628 35.1653|Chefchaouen|Bab Taza|-5.1971 35.0616|||osm voy
+-5.2628 35.1653|Chefchaouen|Ouezzane|-5.5805 34.7982|||osm voy
+-5.2873 35.1121|Dardara|Chefchaouen|-5.2628 35.1653|5||osm voy
+-6.0310 35.4652|Asilah|Larache|-6.1528 35.1924|20||osm voy
+-6.0314 35.4659|Asilah|Tangier|-5.8600 35.7276|20|2026|osm voy
+-5.9051 34.9904|Ksar el-Kebir|Ouezzane|-5.5805 34.7982|||osm
+-6.0043 34.6896|Souk el Arbaa|Ouezzane|-5.5805 34.7982|||osm
+-5.5535 33.8992|Meknes|Moulay Idriss|-5.5238 34.0570|12|2026|osm voy
+-5.5514 33.8966|Meknes|El Hajeb|-5.3742 33.6908|||osm
+-5.5367 33.8974|Meknes|Fes|-5.0050 34.0470|30|2026|osm web
+-5.5400 33.8976|Meknes|Ouislane|-5.4857 33.9139|||osm
+-5.0010 34.0310|Fes|Ifrane|-5.1186 33.5227|||osm voy
+-5.0010 34.0310|Fes|Azrou|-5.2215 33.4373|||osm voy
+-5.1186 33.5227|Ifrane|Azrou|-5.2215 33.4373|6||voy
+-5.1186 33.5227|Ifrane|Fes|-5.0010 34.0310|||voy
+-5.1186 33.5227|Ifrane|Meknes|-5.5455 33.8996|||voy
+-5.1186 33.5227|Ifrane|El Hajeb|-5.3742 33.6908|||voy
+-5.1186 33.5227|Ifrane|Imouzzer Kandar|-5.0110 33.7327|||voy
+-4.7299 33.3643|Boulemane|Enjil|-4.6344 33.2293|||osm
+-4.0169 34.2029|Taza|Bab Boudir|-4.1204 34.0699|14||osm voy
+-2.8922 34.4135|Taourirt|Oujda|-1.9306 34.6755|||osm
+-2.8946 34.4141|Taourirt|Guercif|-3.3523 34.2256|||osm
+-2.9301 35.1783|Nador|Zeghanghane|-3.0046 35.1549|||osm
+-2.3305 34.9283|Berkane|Saidia|-2.2147 35.0807|||osm
+-1.9306 34.6755|Oujda|Saidia|-2.2147 35.0807|20||voy
+-1.9306 34.6755|Oujda|Berkane|-2.3169 34.9289|18||voy
+-1.9306 34.6755|Oujda|Jerada|-2.1600 34.3110|15||voy
+-1.9306 34.6755|Oujda|Aïn Bni Mathar|-2.0265 34.0164|15||voy
+-1.9306 34.6755|Oujda|Taza|-4.0109 34.2224|||voy
+-3.8494 35.1566|Al Hoceima|Nador|-2.9205 35.1753|||osm
+-3.8494 35.1566|Al Hoceima|Tetouan|-5.3719 35.5605|||osm
+-6.5727 34.2640|Kenitra|Rabat|-6.8565 34.0002|||osm
+-6.5727 34.2640|Kenitra|Salé|-6.8059 34.0356|||osm
+-6.5698 34.2644|Kenitra|Mehdia|-6.6760 34.2533|||osm
+-6.5708 34.2618|Kenitra|Sidi Allal El Bahraoui|-6.5324 34.0107|||osm
+-6.5708 34.2618|Kenitra|Tiflet|-6.3167 33.8940|||osm
+-6.5708 34.2618|Kenitra|Khemisset|-6.0726 33.8303|||osm
+-6.5708 34.2618|Kenitra|Meknes|-5.5455 33.8996|||osm
+-7.6070 33.5899|Casablanca|Sbata|-7.5640 33.5377|||osm
+-7.6070 33.5899|Casablanca|Sidi Othmane|-7.5604 33.5570|||osm
+-7.6070 33.5899|Casablanca|Salmia|-7.5542 33.5384|||osm
+-7.5971 33.5715|Casablanca|Berrechid|-7.5799 33.2675|||osm
+-7.6368 33.5786|Casablanca|El Jadida|-8.5150 33.2505|||voy
+-7.3426 33.6855|Bni Yakhlef|Mohammedia|-7.3853 33.6965|||osm
+-7.5798 33.2676|Berrechid|Casablanca|-7.5971 33.5715|||osm
+-7.5842 33.2659|Berrechid|Ben Ahmed|-7.2439 33.0653|||osm
+-7.5842 33.2659|Berrechid|Khouribga|-6.9098 32.8859|||osm
+-7.6188 32.9974|Settat|Casablanca|-7.5971 33.5715|||osm
+-7.6187 32.9975|Settat|Berrechid|-7.5799 33.2675|||osm
+-7.6192 32.9971|Settat|Marrakech|-7.9973 31.6371|||osm
+-7.6129 33.0036|Settat|Ben Ahmed|-7.2439 33.0653|||osm
+-6.3725 32.5511|Beni Mellal|Kasba Tadla|-6.2677 32.5998|||osm
+-7.9901 31.6220|Marrakech|Imlil|-7.9211 31.1390|40||voy
+-7.9973 31.6371|Marrakech|Essaouira|-9.7652 31.5168|80||voy web
+-7.9211 31.1390|Imlil|Asni|-7.9788 31.2501|15||voy
+-7.9211 31.1390|Imlil|Marrakech|-7.9901 31.6220|40||voy
+-6.9291 30.9254|Ouarzazate|Aït Benhaddou|-7.1295 31.0475|20|2023|voy
+-6.9291 30.9254|Ouarzazate|Marrakech|-7.9901 31.6220|120||voy
+-6.5570 31.0613|Skoura|Ouarzazate|-6.9291 30.9254|||voy
+-6.9291 30.9254|Ouarzazate|Zagora|-5.8385 30.3312|||voy
+-5.5307 31.5222|Tinghir|Todra gorge|-5.5897 31.5875|8||osm voy
+-4.2647 31.2820|Rissani|Merzouga|-4.0112 31.0950|15||osm voy
+-4.2648 31.2808|Rissani|Erfoud|-4.2319 31.4306|10||voy
+-4.2648 31.2808|Rissani|Alnif|-5.1669 31.1163|25||voy
+-4.0112 31.0950|Merzouga|Rissani|-4.2648 31.2808|15||voy
+-4.0112 31.0950|Merzouga|Erfoud|-4.2319 31.4306|25||voy
+-4.2319 31.4306|Erfoud|Merzouga|-4.0112 31.0950|25||voy
+-4.2319 31.4306|Erfoud|Rissani|-4.2648 31.2808|10||voy
+-4.2319 31.4306|Erfoud|Errachidia|-4.4232 31.9304|||voy
+-9.5877 30.4097|Agadir|Taghazout|-9.7082 30.5449|10||voy
+-9.5272 30.3594|Inezgane|Agadir|-9.5877 30.4097|5||voy
+-9.5272 30.3594|Inezgane|Tiznit|-9.7205 29.6908|35|2023|voy
+-9.5272 30.3594|Inezgane|Taroudant|-8.8765 30.4646|||voy
+-8.8765 30.4646|Taroudant|Agadir|-9.5877 30.4097|||voy
+-8.8765 30.4646|Taroudant|Oulad Berhil|-8.4755 30.6409|||voy
+-9.3699 30.2181|Biougra|Agadir|-9.5877 30.4097|||osm
+-9.3699 30.2181|Biougra|Aït Melloul|-9.5047 30.3494|||osm
+-9.3699 30.2181|Biougra|Inezgane|-9.5272 30.3594|||osm
+-9.3710 30.2119|Biougra|Aït Amira|-9.4891 30.1768|||osm
+-9.3710 30.2119|Biougra|Belfaa|-9.5642 30.0484|||osm
+-9.7343 29.6987|Tiznit|Aglou beach|-9.8334 29.8025|||osm
+-9.7205 29.6908|Tiznit|Tafraoute|-8.9735 29.7208|||voy
+-13.4089 27.0984|Foum el Oued|Laayoune|-13.1954 27.1545|||voy

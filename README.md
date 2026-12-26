@@ -94,3 +94,7 @@ empty. Before filling it in, check that you may collect donations: Moroccan law 
 Play has its own rules for donation links.
 
 After adding a photo to `assets/places`, run `python3 tools/small_photos.py` and then `python3 tools/build_offline.py`.
+
+## Shared taxi lines
+
+Add a line someone has really seen to `data/taxi_lines.txt`, then run `python3 tools/build_taxi_lines.py` (finds the road) and `python3 tools/update_transport.py` (puts it in the app). `tools/import_taxi_ranks.py` renews the ranks in `data/taxi_ranks.txt`.

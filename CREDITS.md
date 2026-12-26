@@ -218,3 +218,9 @@ Word meanings in `js/words.js` are reduced from Explosion Vectors (CC0), as ship
 - Creative Commons: [BY 2.0](https://creativecommons.org/licenses/by/2.0/), [BY 3.0](https://creativecommons.org/licenses/by/3.0/), [BY 4.0](https://creativecommons.org/licenses/by/4.0/), [BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/), [BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/), [BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/), [CC0](https://creativecommons.org/publicdomain/zero/1.0/). Our cropped and cut-out versions of BY-SA pictures may be reused under the same licence.
 - Map data: OpenStreetMap contributors, [ODbL](https://www.openstreetmap.org/copyright), and the Overture Maps Foundation.
 - Fonts: Aref Ruqaa and El Messiri, SIL Open Font License. The licence texts are in assets/fonts.
+
+## Taxi ranks and shared taxi lines
+
+- Ranks: © OpenStreetMap contributors (ODbL), from the export of the Humanitarian OpenStreetMap Team of 7 May 2026.
+- Lines and seat prices: the names of the ranks on OpenStreetMap, [Wikivoyage](https://en.wikivoyage.org/wiki/Morocco) (CC BY-SA 4.0) and travel sites; each line in `data/taxi_lines.txt` names its source.
+- Roads: the quickest way over the main roads of Overture Maps / OpenStreetMap (ODbL). They are not recordings of real taxis.

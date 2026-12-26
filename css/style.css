@@ -521,3 +521,21 @@ ol.steps b{display:block;font:600 18px/1.2 "El Messiri",system-ui,sans-serif}
 @media (max-height:600px) and (min-height:481px){.folk{--u:min(100vw/390,82vh/844)}.brand{padding-top:72px}.brand svg{width:12vh}.tongues{margin-top:4px}}
 #start.early{animation:wait 1s ease-in-out infinite alternate}
 @keyframes wait{to{opacity:.65}}
+/* Shared taxi lines on the map */
+#lines{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+#lines path{fill:none;stroke-linecap:round;stroke-linejoin:round}
+#lines .under{stroke:var(--deep);stroke-width:calc(5px*var(--px));opacity:.55}
+#lines .over{stroke:#F2A03D;stroke-width:calc(2px*var(--px));opacity:.75}
+#lines.alone .under{stroke-width:calc(9px*var(--px));opacity:.9}
+#lines.alone .over{stroke-width:calc(4.5px*var(--px));opacity:1;stroke-dasharray:1;animation:drive 1.1s var(--ease) both}
+@keyframes drive{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
+#lines .end path{fill:var(--ivory);stroke:var(--deep);stroke-width:2}
+#lines .end text{fill:var(--ivory);stroke:var(--deep);stroke-width:4;paint-order:stroke;font:700 16px "El Messiri",system-ui,sans-serif;text-anchor:middle}
+#card .goes .row{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:5px 10px 5px 6px;border:0;border-radius:14px;background:none;color:inherit;text-align:left;cursor:pointer}
+#card .goes .row+.row{margin-top:2px}
+#card .goes .row img{width:44px;height:44px;border-radius:0;object-fit:contain}
+#card .goes .row[aria-pressed=true]{outline:2px solid var(--amber);outline-offset:-2px}
+@media (prefers-reduced-motion:reduce){#lines.alone .over{animation:none}}
+#card .goes .row b{font:600 17px/1.2 "El Messiri",system-ui,sans-serif}
+#card .goes+.goes{margin-top:14px}
+#card p.fine{font:400 14px/1.45 system-ui,sans-serif;opacity:.85}

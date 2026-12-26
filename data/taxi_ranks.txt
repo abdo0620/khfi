@@ -1,0 +1,300 @@
+# Taxi ranks from OpenStreetMap (ODbL), export of 7 May 2026. Written by tools/import_taxi_ranks.py.
+grand|Adouz|-4.1346 35.1401
+petit|Agdal, Fes|-5.0029 34.0435
+petit|Agdal, Fes|-5.0009 34.042
+rank|Agdal, Fes|-4.997 34.038
+rank|Agdal, Rabat|-6.855 34.0017
+rank|Agdal, Rabat|-6.8496 34.0006
+rank|Agdz|-6.4481 30.6933
+rank|Ain Lahjar|-9.5399 31.5799
+grand|Ain Sebaa, Kenitra|-6.5338 34.2312
+rank|Ain Sebaa, Kenitra|-6.5349 34.229
+rank|Akhlij|-7.804 31.3762
+rank|Al Aaroui|-3.0275 34.9943
+petit|Al Mostawsaf, Inezgane|-9.5326 30.3714
+rank|Al Wifaq, Meknes|-5.5741 33.897
+grand|Al-Amane, Inezgane|-9.5289 30.3596
+grand|Asni|-7.9788 31.2501
+rank|Assais, Aït Melloul|-9.5047 30.3494
+rank|Azghar|-3.9014 35.2096
+grand|Azilal|-6.5708 31.9582
+grand|Azrou|-5.2231 33.4384
+grand|Azrou|-5.223 33.4338
+grand|Azrou|-5.2215 33.4373
+petit|Azrou|-5.2221 33.4378
+rank|Aïn Bni Mathar|-2.0265 34.0164
+rank|Bab Doukkala, Marrakech|-7.9992 31.6336
+rank|Bab Doukkala, Marrakech|-7.9989 31.6374
+grand|Bab Fez, Kenitra|-6.5642 34.2689
+grand|Bab Fez, Kenitra|-6.5611 34.2692
+rank|Bab Lamrissa, Salé|-6.8157 34.0388
+rank|Battoire, Agadir|-9.5895 30.4113
+rank|Battoire, Agadir|-9.5893 30.4099
+rank|Battoire, Agadir|-9.5878 30.4097
+rank|Battoire, Agadir|-9.5857 30.4095
+grand|Ben Ahmed|-7.2439 33.0653
+grand|Beni Ensar|-2.9316 35.2644
+petit|Beni Ensar|-2.932 35.2651
+rank|Beni Ensar|-2.9342 35.2646
+rank|Beni Mellal|-6.3516 32.3377
+rank|Beni Mellal|-6.1206 32.2382
+rank|Beni Oukil|-3.3897 34.9764
+grand|Bettana, Salé|-6.8065 34.0351
+rank|Bililiten|-9.1517 30.0729
+grand|Biougra|-9.371 30.2119
+rank|Bouchentouf, Casablanca|-7.603 33.566
+rank|Bouizakarne|-9.7117 29.178
+grand|Boukhalef, Tangier|-5.8809 35.7343
+rank|Boulemane|-4.7304 33.3663
+rank|Boulemane|-4.7299 33.3643
+rank|Cala Bonita, Al Hoceima|-3.9301 35.234
+rank|Casabarata, Tangier|-5.8265 35.7687
+grand|Casablanca|-7.607 33.5899
+rank|Centre, Mohammedia|-7.3853 33.6965
+rank|Dar Bouazza|-7.9589 33.4715
+grand|Dardara|-5.2873 35.1121
+petit|Dcheïra, Inezgane|-9.539 30.3702
+rank|Derb Lihoudi, Berrechid|-7.5921 33.2601
+grand|Derb Omar, Settat|-7.6129 33.0036
+rank|Diour Jamaa, Rabat|-6.8425 34.0202
+grand|Diour Salam, Meknes|-5.5712 33.883
+grand|Douar Ait El Haj|-6.3725 32.5511
+grand|Douar Ait Jillali|-6.3684 32.5459
+grand|Douar Draoua|-7.4093 32.0461
+grand|Douar Draoua|-7.3904 32.0608
+rank|Douar Laarab|-9.4098 30.3308
+grand|El Jadida|-8.5001 33.2454
+rank|El Jadida|-8.5099 33.2207
+rank|El Jadida|-8.4978 33.2397
+grand|El Mellah, Kenitra|-6.5727 34.264
+grand|El Mellah, Kenitra|-6.5698 34.2644
+rank|Ennassim, Casablanca|-7.6549 33.5161
+grand|Errachidia|-4.4232 31.9304
+petit|Errachidia|-4.4255 31.931
+grand|Fes|-5.006 34.046
+petit|Fes|-5.0048 34.0461
+grand|Fnideq|-5.3534 35.8511
+rank|Founty, Agadir|-9.5964 30.3971
+rank|Fès-Médina, Fes|-4.9728 34.0622
+grand|Garage Allal, Casablanca|-7.5989 33.5788
+grand|Ghafsaï|-4.9159 34.6295
+rank|Guéliz, Marrakech|-8.0188 31.6295
+rank|Guéliz, Marrakech|-8.0174 31.631
+rank|Hassan, Rabat|-6.8314 34.0226
+grand|Hay Al Amal, Oujda|-1.908 34.6827
+grand|Hay Al Amal, Oujda|-1.9076 34.6803
+grand|Hay Al Hadiqa, Oujda|-1.9093 34.6781
+rank|Hay Alamal, Taounate|-4.6399 34.5477
+rank|Hay Alamane, Meknes|-5.5779 33.8904
+grand|Hay Atlas, Fes|-4.9967 34.031
+grand|Hay Drâa, Zagora|-5.8385 30.3312
+rank|Hay El Amal, Casablanca|-7.5971 33.5715
+rank|Hay Ennour, Casablanca|-7.5542 33.5385
+grand|Hay Hamza, Berkane|-2.339 34.9227
+grand|Hay Hamza, Berkane|-2.3342 34.9242
+grand|Hay Hamza, Berkane|-2.3305 34.9283
+grand|Hay Hjar Driane, Taounate|-4.6382 34.5367
+grand|Hay Mabrouka, Settat|-7.6192 32.9971
+grand|Hay Mabrouka, Settat|-7.6179 32.9944
+grand|Hay Mixta, Martil|-5.281 35.6146
+rank|Hay Mohammadi, Casablanca|-7.5573 33.5859
+grand|Hay Rabat, Oujda|-1.9091 34.6853
+rank|Hay Rjah Fi Allah, Oujda|-1.8921 34.7051
+rank|Hay Saada, Safi|-9.2204 32.3031
+rank|Hay Takadom, Berrechid|-7.5837 33.2682
+grand|Hay Tissir, Berrechid|-7.5798 33.2676
+grand|Hay Trifa I, Saidia|-2.2147 35.0807
+grand|Iberia, Tangier|-5.8199 35.7817
+grand|Iberia, Tangier|-5.8177 35.7804
+grand|Iberia, Tangier|-5.8132 35.7791
+grand|Ifrane|-5.1242 33.5242
+rank|Ikhourbane|-9.4104 30.3348
+rank|Imlil|-7.9205 31.1373
+rank|Imouzzer Kandar|-5.011 33.7327
+grand|Imélghas|-6.4219 31.658
+grand|Issaguen|-4.571 34.9171
+grand|Jorf El Melha|-5.5079 34.4656
+rank|Jrifat, Safi|-9.2277 32.2854
+grand|Kasbat el Mehdia, Kenitra|-6.6491 34.2655
+rank|Kasbat el Mehdia, Kenitra|-6.6492 34.256
+rank|Kelaat M’Gouna|-6.1299 31.2371
+grand|Kenitra|-6.5506 34.2436
+rank|Kenitra|-6.5712 34.2408
+grand|Khabbazate, Kenitra|-6.568 34.2652
+petit|Khabbazate, Kenitra|-6.5648 34.2655
+petit|Khabbazate, Kenitra|-6.5624 34.2621
+rank|Khlalfa|-4.6273 34.6729
+grand|Khouribga|-6.9098 32.8859
+rank|Krimda|-6.0696 35.2758
+rank|Ksar Tajilalit|-4.7412 32.6813
+grand|Ksar el Kebir|-5.3219 35.2292
+rank|Ksar el Kebir|-6.1446 35.1637
+grand|Ksar el-Kebir|-5.901 34.9969
+petit|L'Hivernage, Marrakech|-8.0128 31.6259
+grand|La Cigogne, Kenitra|-6.5708 34.2618
+rank|La Kasbah, Essaouira|-9.7712 31.5105
+grand|La Ville Haute, Kenitra|-6.5867 34.264
+rank|Les Parcs de l'Agdal, Marrakech|-7.9993 31.6061
+grand|Maalla, Biougra|-9.3699 30.2181
+petit|Maalla, Biougra|-9.3695 30.2181
+grand|Maamora, Kenitra|-6.5852 34.2592
+petit|Maamora, Kenitra|-6.585 34.2594
+petit|Maamora, Kenitra|-6.5833 34.2518
+rank|Madina, Rabat|-6.8341 34.0234
+grand|Madinat Al Irfane, Rabat|-6.8685 33.9883
+rank|Marina d'Agadir, Agadir|-9.619 30.4263
+rank|Marrakech|-8.0259 31.6008
+rank|Marrakech|-8.0023 31.6416
+rank|Marrakesh|-7.8501 31.5181
+rank|Marrakesh|-7.6663 31.5633
+grand|Massira Hassania, Mohammedia|-7.3857 33.6888
+rank|Massira Hassania, Mohammedia|-7.3772 33.6876
+petit|Mechouar Kasbah, Marrakech|-7.9918 31.6241
+petit|Mechouar Kasbah, Marrakech|-7.9902 31.6229
+rank|Mechouar Kasbah, Marrakech|-7.9893 31.6193
+grand|Mechra Bel Ksiri|-5.9577 34.575
+rank|Mechra Bel Ksiri|-5.9546 34.577
+grand|Medina Jdida, Safi|-9.2357 32.2896
+petit|Medina Jdida, Safi|-9.2362 32.2896
+rank|Medina, Marrakech|-7.9911 31.6349
+rank|Medina, Marrakech|-7.9898 31.6369
+grand|Meknes|-5.5447 33.8964
+grand|Meknes|-5.541 33.8942
+grand|Meknes|-5.54 33.8976
+grand|Meknes|-5.5039 33.8918
+petit|Meknes|-5.5587 33.9062
+petit|Meknes|-5.5445 33.8965
+petit|Meknes|-5.5038 33.895
+rank|Meknes|-5.5807 33.8557
+rank|Meknes|-5.5514 33.8966
+rank|Meknes|-5.5468 33.8578
+rank|Meknes|-5.5468 33.8965
+rank|Meknes|-5.5367 33.8974
+grand|Mellah, Essaouira|-9.7652 31.5168
+grand|Mellah, Meknes|-5.5741 33.891
+grand|Mellah, Meknes|-5.5674 33.8914
+grand|Mirleft|-10.0351 29.5794
+grand|Mohammedia|-7.3426 33.6855
+rank|Mohammedia|-7.3889 33.6896
+rank|Morro Viejo, Al Hoceima|-3.9283 35.2391
+rank|Mouassine, Marrakech|-7.9931 31.6316
+rank|Moulay Bousselham|-6.2886 34.8777
+grand|Moulay Ismaïl, Tangier|-5.8038 35.7704
+rank|Moulay Ismaïl, Tangier|-5.8139 35.7755
+rank|Moulay Yacoub|-5.1785 34.0865
+grand|Msalla, Tinghir|-5.5326 31.5204
+grand|My Brahim|-7.9644 31.2859
+grand|Médina, Tetouan|-5.3628 35.5691
+rank|Médina, Tetouan|-5.3741 35.5686
+rank|Médina, Tetouan|-5.3721 35.5688
+rank|Médina, Tetouan|-5.3635 35.571
+rank|M’diq|-5.3267 35.6825
+grand|Nahda, Temara|-6.9021 33.9296
+petit|Nahda, Temara|-6.9015 33.9294
+rank|Najah Amir, Safi|-9.2306 32.3125
+rank|Ouaouizert|-6.3542 32.1593
+rank|Ouarzazate|-6.9359 30.935
+rank|Ouarzazate|-6.9302 30.9261
+grand|Oued Aherdan, Tangier|-5.8151 35.7826
+grand|Oued Aherdan, Tangier|-5.8145 35.7839
+rank|Oued Aherdan, Tangier|-5.8132 35.7858
+rank|Oued Aherdan, Tangier|-5.8109 35.7834
+rank|Oued Aherdan, Tangier|-5.8084 35.7797
+rank|Oued Aherdan, Tangier|-5.8054 35.7896
+grand|Oued Laou|-5.0919 35.4492
+grand|Ouezzane|-5.5805 34.7982
+grand|Ouislane|-5.4857 33.9139
+rank|Oujeh Arous, Meknes|-5.5795 33.9008
+rank|Oulad Berhil|-8.4755 30.6409
+rank|Oulad Sbah|-8.3506 31.6652
+grand|Ouzoud|-6.718 32.0124
+grand|Qaria, Salé|-6.7688 34.0166
+rank|Qaria, Salé|-6.7683 34.0249
+rank|Quartier Administratif, Nador|-2.9301 35.1783
+rank|Quartier Administratif, Nador|-2.9277 35.1806
+rank|Quartier Administratif, Nador|-2.9217 35.1757
+grand|Quartier Al Amal, Berkane|-2.3171 34.929
+rank|Quartier Al Wahda, Oued Zem|-6.5721 32.8602
+rank|Quartier Souk lakdim, Berrechid|-7.5842 33.2659
+rank|Quds, Inezgane|-9.5312 30.3722
+grand|Rabat|-6.8534 33.9873
+rank|Rabat|-6.8522 33.9849
+rank|Rabat|-6.8496 33.9834
+rank|Riad, Meknes|-5.5693 33.8863
+rank|Rif Al Andalous, Chefchaouen|-5.261 35.1688
+rank|Rissani|-4.2696 31.2838
+rank|Rissani|-4.2647 31.282
+petit|Roches-Noires, Casablanca|-7.5903 33.5886
+rank|Salam, Agadir|-9.5509 30.4052
+rank|Salam, Agadir|-9.5481 30.4019
+grand|Salé|-6.7477 34.0356
+petit|Salé|-6.7844 34.0475
+rank|Salé|-6.7821 34.0619
+rank|Sebt Gzoula|-9.0831 32.1119
+rank|Setti Fatma|-7.6746 31.2263
+grand|Sidi Ahmed Chaoui, Fes|-4.9861 34.0646
+petit|Sidi Ahmed Chaoui, Fes|-4.9817 34.0597
+rank|Sidi Ahmed Chaoui, Fes|-4.9841 34.0615
+rank|Sidi Belyout, Casablanca|-7.6222 33.5946
+rank|Sidi Bouafif|-3.8494 35.1566
+rank|Sidi Ifni|-10.1739 29.3782
+rank|Sidi Ifni|-10.1709 29.3797
+rank|Sidi Kacem|-5.7115 34.2228
+grand|Sidi Kaouki|-9.798 31.3558
+grand|Sidi Taïbi|-6.676 34.2533
+rank|Sidi Youssef, Agadir|-9.5776 30.4107
+rank|Skhirat|-7.058 33.8348
+rank|Skhirat|-7.0572 33.8378
+rank|Skhirat|-7.0393 33.8512
+rank|Skhirat|-7.0372 33.8527
+grand|Skoura M'Daz|-4.2963 33.4703
+grand|Souika, Chefchaouen|-5.2663 35.1674
+petit|Souika, Chefchaouen|-5.267 35.1676
+rank|Souika, Chefchaouen|-5.2667 35.1662
+grand|Souk el Arbaa|-6.0043 34.6896
+petit|Souk el Arbaa|-5.9996 34.6844
+grand|Souk, Chefchaouen|-5.2694 35.1689
+grand|Souk, Chefchaouen|-5.2687 35.1702
+grand|Tabia, Taliouine|-7.9245 30.5326
+rank|Tafersit|-3.5403 35.0065
+rank|Tafersit|-3.5351 34.9432
+rank|Tafersit|-3.5345 34.9395
+rank|Tafraoute|-8.9735 29.7208
+rank|Taghazout|-9.7082 30.5449
+rank|Taghzout, Inezgane|-9.5327 30.358
+rank|Tahla|-4.2725 34.1915
+rank|Talat N'Yaaqoub|-8.1823 30.9938
+grand|Tamrout|-9.483 30.6793
+grand|Tan-Tan|-11.1102 28.4274
+rank|Tan-Tan|-11.104 28.435
+grand|Tangier|-5.9036 35.716
+grand|Tangier|-5.86 35.7276
+grand|Tangier|-5.7873 35.7715
+rank|Tangier|-5.9377 35.7592
+rank|Tangier|-5.911 35.7269
+grand|Taourirt|-2.8946 34.4141
+grand|Taourirt|-2.8922 34.4135
+petit|Taourirt|-2.8934 34.4089
+rank|Taourirt Chouha|-4.4028 32.8312
+grand|Taza|-4.0169 34.2029
+grand|Taza|-4.0109 34.2224
+grand|Temara|-6.9179 33.9245
+petit|Temara|-6.918 33.9249
+rank|Temara|-6.883 33.9679
+grand|Tetouan|-5.3737 35.5618
+rank|Tighassaline|-5.6691 32.9375
+rank|Tikiouine, Inezgane|-9.5055 30.3791
+rank|Tikiouine, Inezgane|-9.5037 30.3785
+grand|Tinghir|-5.5307 31.5222
+rank|Tissaf|-3.6977 33.3362
+petit|Tissir, Kenitra|-6.6373 34.2518
+rank|Tizi N'Isly|-5.7721 32.4658
+grand|Tiznit|-9.7343 29.6987
+grand|Tiznit|-9.7204 29.6895
+rank|Tiznit|-9.7248 29.6909
+rank|Touissit|-1.7659 34.4722
+grand|Village Toba Interieur, Oujda|-1.9149 34.6884
+rank|Yacoub El Mansour, Rabat|-6.8731 33.9905
+rank|Youssoufia|-8.5394 32.2399
+grand|Zaytoun, Meknes|-5.5529 33.8665
+grand|Zaytoun, Meknes|-5.5481 33.8666

@@ -10,6 +10,7 @@ window.KhfiLang = (() => {
   // t('{n} days', { n: 3 })
   const t = (text, values) => {
     let s = window.KHFI_TEXT?.[text] ?? text;
+    if (s === text && window.KHFI_TEXT && /^(Big taxis|Small taxis|Taxi rank), /.test(text)) s = text.split(', ').map(part => window.KHFI_TEXT[part] ?? part).join(', '); // hundreds of ranks, one rule
     if (values) s = s.replace(/\{(\w+)\}/g, (all, k) => values[k] ?? all);
     return s;
   };
