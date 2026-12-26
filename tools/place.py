@@ -10,14 +10,17 @@ if not name or len(name) > 60: sys.exit('The name must have 1 to 60 letters.')
 if do == 'add':
     text, spot = get('TEXT'), re.fullmatch(r'\(?(-?\d+\.\d+)\s*,\s*(-?\d+\.\d+)\)?', get('SPOT'))
     if get('CHECKED') != 'true': sys.exit('Tick the box: the place must be checked first.')
-    if not text or len(text) > 300: sys.exit('Say what to do there, in 1 to 300 letters.')
-    if re.search(r'https?:|www\.|\S@\S+\.\S|(?:\d[\s.-]?){8}', name + ' ' + text, re.I): sys.exit('Take out links, email addresses and phone numbers.')
+    taxi, to, price = get('KIND').endswith('taxi'), get('TO')[:60], get('PRICE')
+    if get('KIND') == 'big taxi' and not to: sys.exit('Say where the taxi goes.')
+    if price and not re.fullmatch(r'[1-9]\d{0,2}', price): sys.exit('The price must be a number, such as 25.')
+    if len(text) > 300 or not text and not taxi: sys.exit('Say what to do there, in 1 to 300 letters.')
+    if re.search(r'https?:|www\.|\S@\S+\.\S|(?:\d[\s.-]?){8}', ' '.join((name, text, to)), re.I): sys.exit('Take out links, email addresses and phone numbers.')
     if not spot: sys.exit('The spot must look like 31.6258, -7.9891')
     y, x = map(float, spot.groups())
     if not (20.7 < y < 36.1 and -17.5 < x < -.9): sys.exit('This spot is not in Morocco. Is the order right? First 31.6, then -7.9.')
-    data['places'] = [p for p in data['places'] if (p['region'], p['name']) != (region, name)]
+    data['places'] = [p for p in data['places'] if (p['region'], p['name'], p.get('to', '')) != (region, name, to if taxi else '')]
     today = datetime.date.today().isoformat()
-    data['places'].append(dict(id=uuid.uuid4().hex, region=region, town=get('TOWN')[:60], kind=get('KIND'), name=name, text=text, at=[round(x, 5), round(y, 5)], day=today, checked=today))
+    data['places'].append(dict(id=uuid.uuid4().hex, region=region, town=get('TOWN')[:60], kind='taxi' if taxi else get('KIND'), name=name, text=text, at=[round(x, 5), round(y, 5)], day=today, checked=today, **(dict(to=to, price=int(price or 0), small=get('KIND') == 'small taxi') if taxi else {})))
     data['hidden'] = [k for k in data['hidden'] if k != key]
 elif do == 'hide':
     added = [p for p in data['places'] if (p['region'], p['name']) == (region, name)]

@@ -54,38 +54,6 @@ for t, want in ('land', {'peak': 3}), ('water', {'lake': 4, 'reservoir': 4, 'lag
             c = g.interpolate(.5, normalized=True) if g.geom_type == 'LineString' else g.representative_point()
             names.append((c.x, c.y, want[r['class']], n, g.area * 1e6 + g.length))
 
-Z = 9
-def relief(k, x0, y0, x1, y1, area):
-    """Hills lit from the north-west: white where the light falls, black in the shade, clear on flat ground."""
-    X = lambda lon: (lon + 180) / 360 * 2 ** Z * 256
-    Y = lambda lat: (1 - np.arcsinh(np.tan(np.radians(lat))) / np.pi) / 2 * 2 ** Z * 256
-    a, b, c, e = int(X(x0) // 256), int(Y(y1) // 256), int(X(x1) // 256), int(Y(y0) // 256)
-    big = np.zeros(((e - b + 1) * 256, (c - a + 1) * 256), np.float32)
-    for i in range(a, c + 1):
-        for j in range(b, e + 1):
-            f = DEM / f'{i}_{j}.png'
-            if f.exists():
-                t = np.asarray(Image.open(f).convert('RGB')).astype(np.float32)
-                big[(j - b) * 256:(j - b + 1) * 256, (i - a) * 256:(i - a + 1) * 256] = t[..., 0] * 256 + t[..., 1] + t[..., 2] / 256 - 32768
-    km = 111.32 * math.cos(math.radians((y0 + y1) / 2))
-    w = min(1500, int((x1 - x0) * km / .28)); h = round(w * (y1 - y0) * 110.8 / ((x1 - x0) * km))
-    lon = x0 + (np.arange(w) + .5) / w * (x1 - x0); lat = y1 - (np.arange(h) + .5) / h * (y1 - y0)
-    n = max(1, round(big.shape[1] * (X(x1) - X(x0)) / big.shape[1] / w))
-    if n > 1: big = np.asarray(Image.fromarray(big).filter(ImageFilter.BoxBlur(n / 2)) if False else np.apply_along_axis(lambda v: np.convolve(v, np.ones(n) / n, 'same'), 1, np.apply_along_axis(lambda v: np.convolve(v, np.ones(n) / n, 'same'), 0, big)))
-    z = big[np.clip((Y(lat) - b * 256).astype(int), 0, big.shape[0] - 1)][:, np.clip((X(lon) - a * 256).astype(int), 0, big.shape[1] - 1)]
-    step = (x1 - x0) * km * 1000 / w
-    gy, gx = np.gradient(np.maximum(z, 0), step)
-    f = 3.2; light = (f * gx + f * gy + 1.0) / np.sqrt(1 + (f * gx) ** 2 + (f * gy) ** 2)   # light from the north-west, 1 on flat ground
-    v = np.clip(light - 1, -1, .8)
-    alpha = np.where(v < 0, -v * 175, v * 120).clip(0, 170)
-    img = np.zeros((h, w, 4), np.uint8); img[..., :3] = np.where(v[..., None] < 0, 0, 255); img[..., 3] = (alpha // 6 * 6).astype(np.uint8)
-    from PIL import ImageDraw
-    m = Image.new('L', (w, h)); dr = ImageDraw.Draw(m)
-    for g in getattr(area, 'geoms', [area]): dr.polygon([((x - x0) / (x1 - x0) * w, (y1 - y) / (y1 - y0) * h) for x, y in g.exterior.coords], fill=255)
-    img[..., 3] = np.minimum(img[..., 3], np.asarray(m))
-    (ROOT / 'assets/relief').mkdir(exist_ok=True)
-    Image.fromarray(img, 'RGBA').save(ROOT / f'assets/relief/{k}.webp', quality=62, alpha_quality=60, method=4)
-
 cells = voronoi_diagram(MultiPoint([p for v in SEEDS.values() for p in v]), envelope=box(-20, 15, 5, 40)).geoms
 def draw(k):
     seeds = SEEDS[k]
@@ -121,7 +89,6 @@ def draw(k):
     shapely.prepare(area)
     mine = sorted((n for n in names if area.contains(Point(n[:2]))), key=lambda n: (n[2] if n[2] < 2 else 2.5 if n[2] == 2 else 2, -n[4]))
     out['names'] = [[round((n[0] - x0) * kx), round((y1 - n[1]) * ky), n[2], n[3]] for n in mine]
-    relief(k, x0, y0, x1, y1, area)
     f = ROOT / f'js/regions/{k}.js'; f.parent.mkdir(exist_ok=True)
     f.write_text(f'(window.KHFI_STREETS ||= {{}}).{k} = {json.dumps(out, separators=(",", ":"), ensure_ascii=False)};\n')
     return ' '.join(map(str, (k, out['w'], out['h'], f.stat().st_size // 1024, 'KB', {a: len(b) // 1024 for a, b in layers.items()})))

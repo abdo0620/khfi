@@ -38,7 +38,7 @@ window.KhfiMove = (() => {
   const NEAR = 45; // km around a city
   const pic = n => { const i = new Image(); i.src = `assets/pics/${n}.png`; i.alt = ''; i.decoding = 'async'; return i; };
   const face = (k, town) => k === 'petit' && COLOUR[town] ? `taxi-${COLOUR[town]}` : WAYS[k].pic;
-  const every = () => Object.entries(window.KHFI_TRANSPORT || {}).flatMap(([region, l]) => l.map(([way, name, x, y, note]) => ({ kind: 'move', way, name, at: [x, y], note, region })));
+  const every = () => Object.entries(window.KHFI_TRANSPORT || {}).flatMap(([region, l]) => [...l.map(([way, name, x, y, note]) => ({ kind: 'move', way, name, at: [x, y], note, region })), ...window.KhfiPeople.rides(region).map(p => ({ ...p, kind: 'move', region }))]);
   // The shared taxi lines: which rank goes to which town, and by which road.
   const LINES = () => LINES.all ??= (window.KHFI_TAXI_LINES || []).map(([x, y, town, to, tx, ty, far, price, year, road], n) => ({ n, at: [x, y], town, to, end: [tx, ty], far, price, year, road }));
   const same = (a, b) => a[0] === b[0] && a[1] === b[1];
@@ -83,6 +83,7 @@ window.KhfiMove = (() => {
         if (rest.length) { const more = P.button('Show all of them', 'line', () => { more.replaceWith(...rest); rest[0].focus({ preventScroll: true }); }); parts.push(more); }
       }
     }
+    if (k === 'grand' || k === 'petit') parts.push(el('p', 'note', 'People like you make this list better. Do you know a station or a route that is missing?'), P.button('Add a taxi route', 'line', () => window.KhfiPeople.addTaxi(document.querySelector('#ideas-open'))));
     parts.push(el('h4', '', 'How it works'), points(k === 'petit' ? [SAID[COLOUR[town]] || 'Every city has its own colour.', ...w.how] : w.how), el('h4', '', 'How to pay'), points(w.pay));
     if (w.price) parts.push(el('p', 'cost', w.price));
     if (!['tram', 'app'].includes(k) && !(k === 'petit' && !here.length)) {

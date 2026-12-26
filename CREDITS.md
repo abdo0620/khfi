@@ -2,17 +2,6 @@
 
 Photographs from Wikimedia Commons, cropped and resized. The cropped versions keep each original licence.
 
-| File | Original | Author | Licence |
-|---|---|---|---|
-| tangier.jpg | [Tanger1.JPG](https://commons.wikimedia.org/wiki/File:Tanger1.JPG) | Hedwig Storch | CC BY-SA 3.0 |
-| chefchaouen.jpg | [Chaouen2 - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Chaouen2_-_panoramio.jpg) | Antoni Pons Oliver | CC BY-SA 3.0 |
-| fes.jpg | ["Eine Touristenattraktion trotz des starken Geruchs". 03.jpg](https://commons.wikimedia.org/wiki/File:%22Eine_Touristenattraktion_trotz_des_starken_Geruchs%22._03.jpg) | Holger Uwe Schmitt | CC BY-SA 4.0 |
-| marrakech.jpg | [Al koutoubia.jpg](https://commons.wikimedia.org/wiki/File:Al_koutoubia.jpg) | Saâd FARAJI | CC BY-SA 4.0 |
-| essaouira.jpg | [16th Century Portguese Cannons - panoramio.jpg](https://commons.wikimedia.org/wiki/File:16th_Century_Portguese_Cannons_-_panoramio.jpg) | Patrick Nouhailler's… | CC BY-SA 3.0 |
-| merzouga.jpg | ["Ein beeindruckender Teil der Sahara". 06.jpg](https://commons.wikimedia.org/wiki/File:%22Ein_beeindruckender_Teil_der_Sahara%22._06.jpg) | Holger Uwe Schmitt | CC BY-SA 4.0 |
-| agadir.jpg | [Agadir Areal view cropped.jpg](https://commons.wikimedia.org/wiki/File:Agadir_Areal_view_cropped.jpg) | Marco Riss | CC BY-SA 3.0 |
-| dakhla.jpg | [Dunes blanches dakhla.jpg](https://commons.wikimedia.org/wiki/File:Dunes_blanches_dakhla.jpg) | Houssain tork | CC BY-SA 4.0 |
-
 ## Pictures of the choices (assets/pics)
 
 The taxis, buses, quad, balloon and the other drawings are made for Morocco Spots. The other pictures are small copies of the cutouts below, with the same authors and licences.

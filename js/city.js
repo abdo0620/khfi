@@ -62,9 +62,7 @@ window.KhfiCity = (() => {
         const rail = (line, w, k = 1) => { c.setLineDash([5 / s / k, 4 / s / k]); line('rail', w, .8); c.setLineDash([]); };
     const closer = Math.max(1, Math.sqrt(s / now.home.s)), towns = now.towns.filter(t => t.map && t.near);
     const { path, fill, line } = layer(m, 1, x, y);
-    c.globalAlpha = .8; fill('land', deep); c.globalAlpha = 1; // the landscape behind shows only faintly through the land
-    fill('land', IVORY(.13));
-    if (m.relief) c.drawImage(m.relief, 0, 0, m.w, m.h);
+        fill('land', IVORY(.13));
     fill('sand', IVORY(.1));
     fill('green', IVORY(.07));
     if (closer < 5) fill('green', tile);
@@ -564,7 +562,9 @@ window.KhfiCity = (() => {
       text.append(s);
     }
     if (all.length) text.append(el('p', 'fine', 'The line on the map is the usual road. A driver may take another. It is not a live position.'));
-    else if (taxi) part('Where these taxis go', 'We do not know it yet. Say the name of your town to a driver, and they will show you the right car.');
+    else if (taxi && !p.idea) part('Where these taxis go', 'We do not know it yet. Say the name of your town to a driver, and they will show you the right car.');
+    if (p.idea) text.append(el('p', 'sure', 'Added by a traveller or a local, and checked by our team.'));
+    if (taxi) { const more = el('button', 'line', all.length ? 'Add another route' : 'Do you know? Add the route'); more.type = 'button'; more.addEventListener('click', () => { shut(); window.KhfiPeople.addTaxi($('#ideas-open')); }); text.append(more); }
     part('How to pay', w.pay[0], ...(w.price ? [w.price] : []));
     const more = el('button', 'line', 'How it works'), links = el('nav');
     more.type = 'button';
@@ -731,23 +731,6 @@ window.KhfiCity = (() => {
     return i;
   }
 
-  // The hills are a big picture. It is unpacked in the background before the region opens; only the last two are kept.
-  const unpacked = [], reliefs = {};
-  function hills(id) {
-    return reliefs[id] ??= (async () => {
-      const src = `assets/relief/${id}.webp`, m = window.KHFI_STREETS[id];
-      try { m.relief = await createImageBitmap(await (await fetch(src)).blob()); }
-      catch { // a closed-off preview may refuse fetch
-        const i = new Image(); i.src = src;
-        try { await i.decode(); m.relief = await createImageBitmap(i); } catch { delete reliefs[id]; return; }
-      }
-      unpacked.push(id);
-      if (unpacked.length > 2) { const old = unpacked.shift(), o = window.KHFI_STREETS[old]; if (old !== now?.id) { o.relief.close(); o.relief = null; delete reliefs[old]; } else unpacked.push(old); }
-      if (now?.id === id) setTimeout(() => now?.id === id && draw(), city.classList.contains('arriving') ? 900 : 0); // not while the map is still moving
-    })();
-  }
-
-  // Call after load(id) has finished.
   // town: one city of the region, or nothing for all of it.
   function open(id, deep, town = null) {
     const m = window.KHFI_STREETS[id], d = window.KHFI_PLACES[id];
@@ -757,9 +740,8 @@ window.KhfiCity = (() => {
     $('#city-hint').textContent = place ? T(d.name) : KNOWN[id].split(', ').map(s => T(s)).join(', ');
     fingers.clear();
     now = { id, m, deep, town: place ? town : null, city: place, scope: place ? 'city' : 'region', centres: d.towns, shown: [], updated: d.updated, only: 'best', open: null, asked: false, drawn: null };
-    hills(id); // drawn when they are ready, if they are not yet
     now.places = [...d.places.filter(p => !window.KhfiPeople.gone(id, p)), ...window.KhfiPeople.places(id), ...(window.KHFI_HOTELS?.[id] || []).map(h => ({ ...h, kind: 'stay' }))].map(p => ({ ...p, x: (p.at[0] - m.x0) * m.kx, y: (m.y1 - p.at[1]) * m.ky }));
-    now.moves = (window.KHFI_TRANSPORT?.[id] || []).map(([way, name, x, y, note]) => ({ kind: 'move', way, name, at: [x, y], note, x: (x - m.x0) * m.kx, y: (m.y1 - y) * m.ky }));
+    now.moves = [...(window.KHFI_TRANSPORT?.[id] || []).map(([way, name, x, y, note]) => ({ way, name, at: [x, y], note })), ...window.KhfiPeople.rides(id)].map(p => ({ ...p, kind: 'move', x: (p.at[0] - m.x0) * m.kx, y: (m.y1 - p.at[1]) * m.ky }));
     now.places.sort((a, b) => !!b.top - !!a.top);
     // The fifteen to start with: the best known with a photo, and a few hidden gems.
     if (now.town) for (const p of [...now.places, ...now.moves]) p.inn = window.KhfiCityOf(id, p) === town;
@@ -913,5 +895,5 @@ window.KhfiCity = (() => {
     if (now) arrange();
   }
   const middle = () => { const c = now.city?.at || [now.m.x0 + now.m.w / 2 / now.m.kx, now.m.y1 - now.m.h / 2 / now.m.ky]; return c; };
-  return { place: () => ({ id: now.id, town: now.city?.name || null, at: middle() }), only: filter, region: () => now?.id, KNOWN, long, walk, stand, load, hills, script, el, icon, small, km, position, prices, credit, open, again: () => now && open(now.id, now.deep, now.town), close, shut, reveal, follow, isOpen: () => !!now };
+  return { place: () => ({ id: now.id, town: now.city?.name || null, at: middle() }), only: filter, region: () => now?.id, KNOWN, long, walk, stand, load, script, el, icon, small, km, position, prices, credit, open, again: () => now && open(now.id, now.deep, now.town), close, shut, reveal, follow, isOpen: () => !!now };
 })();

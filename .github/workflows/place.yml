@@ -7,10 +7,12 @@ on:
       do: { description: What to do, type: choice, options: [add, hide, show again] }
       region: { description: Region, type: choice, options: [North, Rif, Saiss, Atlas, Coast, Tafilalt, Souss, Sahara] }
       name: { description: 'Name of the place (to hide: exactly as in Morocco Spots)', required: true }
-      kind: { description: Kind, type: choice, options: [nature, history, craft, food, water, ride, tour, museum, hammam, fun] }
+      kind: { description: Kind, type: choice, options: [nature, history, craft, food, water, ride, tour, museum, hammam, fun, big taxi, small taxi] }
       town: { description: Town }
       text: { description: What to do there, in English (300 letters at most) }
       spot: { description: 'Spot from Google Maps, such as 31.6258, -7.9891' }
+      to: { description: 'Taxi only: where it goes' }
+      price: { description: 'Taxi only: price of one seat in dirhams, such as 25' }
       checked: { description: 'I read it, looked for it, called the place if it has a number, and it is safe and legal', type: boolean }
 permissions: { contents: write, actions: write }
 concurrency: { group: place, cancel-in-progress: false }
@@ -28,6 +30,8 @@ jobs:
           TOWN: ${{ inputs.town }}
           TEXT: ${{ inputs.text }}
           SPOT: ${{ inputs.spot }}
+          TO: ${{ inputs.to }}
+          PRICE: ${{ inputs.price }}
           CHECKED: ${{ inputs.checked }}
           GH_TOKEN: ${{ github.token }}
         run: |

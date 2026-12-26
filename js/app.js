@@ -14,7 +14,6 @@
   window.KHFI_REGIONS = REGIONS;
   const T = window.KhfiLang.t;
   for (const r of REGIONS) { r.en = r.name; r.name = T(r.en); }
-  const PHOTO = id => `assets/images/${id}.jpg`;
 
   const $ = s => document.querySelector(s);
   const NS = 'http://www.w3.org/2000/svg';
@@ -47,8 +46,8 @@
     r.label = t;
 
     for (const n of [g, t]) {
-      n.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hovered = r; show(); } });
-      n.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hovered = null; show(); } });
+      n.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse' && !step) { hovered = r; show(); } });
+      n.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse' && !step) { hovered = null; show(); } });
       n.addEventListener('click', () => select(r));
     }
     g.addEventListener('keydown', e => {
@@ -57,22 +56,6 @@
   }
 
   map.append(...labels); // above every region, so no name is covered by a neighbour
-
-  /* ---------- Photos: clipped to the region, faded in once loaded. If one fails, the region keeps its colour and zellige. ---------- */
-  const defs = el('defs', {}, map);
-  function photo(r) {
-    if (r.loaded) return;
-    const img = new Image();
-    img.src = PHOTO(r.id);
-    r.loaded = img.decode().then(() => {
-      const box = r.el.querySelector('.base').getBBox();
-      el('path', { d: M.regions[r.id] }, el('clipPath', { id: `clip-${r.id}` }, defs));
-      r.photo = el('g', { class: 'photo', 'clip-path': `url(#clip-${r.id})` });
-      el('image', { href: img.src, x: box.x, y: box.y, width: box.width, height: box.height, preserveAspectRatio: 'xMidYMid slice' }, r.photo);
-      r.el.querySelector('.edge').before(r.photo);
-      return true;
-    }, () => { r.loaded = null; return false; });
-  }
 
   /* ---------- Cities: each has its own colour, photo, landscape and objects, like a region ---------- */
   const turnHue = (hex, by) => { // the same colour a little further round the colour wheel
@@ -157,7 +140,8 @@
   const SINE = 'cubic-bezier(.37,0,.63,1)'; // back and forth like a pendulum
   let paraded = 0;
 
-  function flyIn(img, order) {
+  // from: where the same object stands now, if it is already on the screen; then it only walks to its new place.
+  function flyIn(img, order, from) {
     if (img.classList.contains('on')) return;
     const d = img.side, n = img.spot, e = n % 2 ? -1 : 1, flies = img.row === 'sky' || img.row === 'air';
     img.classList.remove('going');
@@ -167,7 +151,10 @@
     img.moves = [];
     if (calm.matches) return;
     // One swing in, a little too far and back.
-    img.moves.push(img.animate([{ transform: away(d) }, { transform: 'none' }], { duration: 900, delay: order * 45, fill: 'backwards', easing: 'cubic-bezier(.2,1.14,.36,1)' }));
+    const wait = from ? 0 : 140 + order * 40;
+    img.moves.push(from ? img.animate([{ transform: from }, { transform: 'none' }], { duration: 850, easing: 'cubic-bezier(.5,0,.2,1)' })
+      : img.animate([{ transform: away(d), opacity: 0 }, { opacity: 1, offset: .35 }, { transform: 'none', opacity: 1 }], { duration: 950, delay: wait, fill: 'backwards', easing: 'cubic-bezier(.22,1,.36,1)' }));
+    img.shade?.animate([{ opacity: 0 }, { opacity: 0, offset: .6 }, { opacity: 1 }], { duration: 950, delay: wait, fill: 'backwards' }); // the shadow comes when the object stands on it
     // And two slow swings that never stop. Their lengths differ, so no two objects move alike.
     const swing = (from, to, duration) => img.moves.push(img.animate([from, to], { duration, iterations: Infinity, direction: 'alternate', easing: SINE }));
     const long = 1900 + (n * 7 % 11) * 130, turn = flies ? 3.5 : 1.7;
@@ -184,20 +171,36 @@
     if (calm.matches || !all.length) return;
     const from = getComputedStyle(img).transform;
     img.classList.add('going'); // the slow swings go on, so nothing jumps
-    const out = img.animate([{ transform: from }, { transform: away(img.side) }], { duration: 380, fill: 'forwards', easing: 'cubic-bezier(.5,0,.85,.6)' });
+    const out = img.animate([{ transform: from, opacity: 1 }, { opacity: 1, offset: .5 }, { transform: away(img.side), opacity: 0 }], { duration: 520, fill: 'forwards', easing: 'cubic-bezier(.55,0,.8,.5)' });
     img.moves = [...all, out];
     out.finished.then(() => { img.classList.remove('going'); img.moves.forEach(a => a.cancel()); img.moves = []; img.rest?.(); }, () => {});
   }
 
   // All of a region's objects pop in together and stay until another region is chosen.
   async function parade(r) {
-    const turn = ++paraded;
-    for (const x of ALL) if (x !== r) x.pngs?.forEach(flyOut);
+    const turn = ++paraded, stay = new Map(), now = () => ALL.flatMap(x => x === r ? [] : (x.pngs || []).filter(i => i.classList.contains('on')).map(i => [x, i]));
+    const take = r && new Set(r.things.map(t => t.name));
+    for (const [x, i] of now()) if (!take?.has(x.things[i.spot].name)) flyOut(i);
     if (!r) return;
     const pngs = cutouts(r);
     // Unpack the pictures before they move, not while they do. A slow phone waits a quarter of a second at most.
     await Promise.race([Promise.allSettled(pngs.map(i => i.decode())), new Promise(ok => setTimeout(ok, 250))]);
-    if (turn === paraded) requestAnimationFrame(() => { if (turn === paraded) pngs.forEach(flyIn); });
+    requestAnimationFrame(() => {
+      if (turn !== paraded) return;
+      // An object that both places have does not leave and come back: it goes from its old place to the new one.
+      for (const [x, i] of now()) {
+        const name = x.things[i.spot].name, a = x.boxes?.[i.spot];
+        if (!take.has(name) || !a || stay.has(name) || calm.matches) { flyOut(i); continue; }
+        stay.set(name, a);
+        i.moves?.forEach(m => m.cancel()); i.moves = [];
+        i.classList.remove('on', 'going'); i.shade?.classList.remove('on');
+        i.rest?.();
+      }
+      pngs.forEach((i, n) => {
+        const a = stay.get(r.things[i.spot].name), b = r.boxes?.[i.spot], k = a && b && a.h / b.h, up = i.row === 'sky' || i.row === 'air' ? .5 : 1;
+        flyIn(i, n, k && `translate(${a.x + a.w / 2 - b.x - b.w / 2}px,${a.y + a.h * up - b.y - b.h * up}px) scale(${k})`);
+      });
+    });
   }
 
   /* ---------- Rosette: a 16-fold zellige star drawn from rings of star polygons ---------- */
@@ -223,7 +226,7 @@
     selected = r;
     for (const x of REGIONS) x.el.setAttribute('aria-pressed', x === r);
     show();
-    setTimeout(() => { if (selected === r) KhfiCity.load(r.id).then(() => KhfiCity.hills(r.id)).catch(() => {}); }, 1100); // after the objects have landed
+    setTimeout(() => { if (selected === r) KhfiCity.load(r.id).catch(() => {}); }, 1100); // after the objects have landed
     // Let the objects land first; if they already have, go straight in.
     clearTimeout(going);
     going = setTimeout(near, seen ? 0 : Math.max(0, ZOOM - (performance.now() - since)), r);
@@ -269,8 +272,6 @@
     land.replaceChildren();
     const d = M.regions[r.id];
     for (const c of ['base', 'own']) el('path', { d, class: c }, land);
-    el('path', { d }, el('clipPath', { id: 'clip-land' }, land));
-    el('g', { class: 'views', 'clip-path': 'url(#clip-land)' }, land);
     for (const c of ['tiles', 'edge']) el('path', { d, class: c }, land);
     spots.replaceChildren(...r.cities.map((c, n) => {
       const b = c.pin = document.createElement('button'), name = document.createElement('span');
@@ -287,18 +288,6 @@
     }));
     place(r);
   }
-  // The photo of what is chosen, inside the region's shape. The old one stays until the new one covers it.
-  function picture(c) {
-    const views = land.querySelector('.views'), src = c.src || PHOTO((c.region || c).id), old = [...views.children];
-    if (old.at(-1)?.getAttribute('href') === src) return;
-    const img = new Image();
-    img.src = src;
-    img.decode().then(() => {
-      if (step !== (c.region || c) || current !== c) return;
-      const b = step.box, i = el('image', { href: src, x: b.x, y: b.y, width: b.width, height: b.height, preserveAspectRatio: 'xMidYMid slice' }, views);
-      i.animate([{ opacity: 0 }, { opacity: 1 }], { duration: calm.matches ? 0 : 450, easing: 'ease-in-out' }).finished.then(() => old.forEach(o => o.remove()), () => {});
-    }, () => {}); // no photo: the colour and pattern stay
-  }
   const grow = (node, frames, opacity) => {
     if (calm.matches) return;
     node.getAnimations().forEach(a => a.cancel());
@@ -312,14 +301,13 @@
     step = r; city = null;
     build(r);
     show();
-    picture(r);
     stage.classList.add('near');
     whole.hidden = false;
     said();
     if (!quick) {
       const p = plan(r);
       grow(land, [p.small, 'none'], [{ opacity: 0 }, { opacity: 1, offset: .3 }, { opacity: 1 }]);
-      grow(map, ['none', p.large], [{ opacity: 1, visibility: 'visible' }, { opacity: 0, offset: .55 }, { opacity: 0, visibility: 'visible' }]);
+      grow(map, ['none', p.large], [{ opacity: 1, visibility: 'visible' }, { opacity: 0, offset: .38 }, { opacity: 0, visibility: 'visible' }]);
     }
     since = performance.now();
     try { if (history.state?.region !== r.id) history.pushState({ map: true, region: r.id }, ''); } catch { /* sandboxed: the arrow still works */ }
@@ -353,7 +341,6 @@
   let since = 0, going = 0;
   async function visit(r, c = null) {
     try { await KhfiCity.load(r.id); } catch { return; } // no street map: stay here, still selected
-    await Promise.race([KhfiCity.hills(r.id), new Promise(ok => setTimeout(ok, 500))]);
     if (selected !== r || step !== r || city !== c || KhfiCity.isOpen()) return;
     hovered = null;
     show();
@@ -384,8 +371,7 @@
       selected = step = r; city = null;
       build(r);
       show();
-      picture(r);
-      said();
+        said();
       for (const x of REGIONS) x.el.setAttribute('aria-pressed', x === r);
       parade(null);
       KhfiCity.open(r.id, r.deep);
@@ -414,7 +400,17 @@
   });
   addEventListener('keydown', e => { if (e.key !== 'Escape') return; if (!KhfiCity.isOpen()) { if (open) up(); } else if (!KhfiCity.shut()) back(); });
 
-  const view1 = r => window.KhfiScene(r.scene || r.id, innerWidth, innerHeight, r.id, r.seed, c => r.hue ? turnHue(c, r.hue) : c);
+// Behind a region or a city: no picture, only its own colours. Moorish arches one inside the other, and soft ground for the objects.
+  let backs = 0;
+  function view1(r) {
+    const W = innerWidth, H = innerHeight, tall = H > W * 1.12, u = tall ? Math.min(W / 390, H / 750) : Math.min(H / 560, W / 1000), g = H - (tall ? 205 : 160) * u, x = W / 2, n = ++backs, f = v => v.toFixed(1);
+    const arch = w => `M${f(x - w)} ${f(H)}V${f(g - w * .55)}C${f(x - w)} ${f(g - w * 1.15)} ${f(x - w * .42)} ${f(g - w * 1.4)} ${f(x)} ${f(g - w * 1.75)}C${f(x + w * .42)} ${f(g - w * 1.4)} ${f(x + w)} ${f(g - w * 1.15)} ${f(x + w)} ${f(g - w * .55)}V${f(H)}Z`;
+    const big = tall ? Math.max(W * .8, H * .5) : W * .5, step = big * .17;
+    const wave = (y, d, side) => `M0 ${f(y + d * side)}C${f(W * .3)} ${f(y - d)} ${f(W * .62)} ${f(y + d * 1.3)} ${f(W)} ${f(y - d * side)}V${f(H)}H0Z`;
+    return `<svg viewBox="0 0 ${W} ${H}" preserveAspectRatio="none" aria-hidden="true"><defs><linearGradient id="sky${n}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="${r.deep}"/><stop offset="1" stop-color="${r.color}"/></linearGradient><linearGradient id="soil${n}" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#F2D6AE"/><stop offset="1" stop-color="#D99A5E"/></linearGradient></defs><path fill="url(#sky${n})" d="M0 0H${W}V${H}H0Z"/>`
+      + Array.from({ length: 5 }, (_, i) => `<path fill="#FBF6EE" opacity="${.045 + i * .012}" d="${arch(big - i * step)}"/>`).join('')
+      + `<path fill="${r.deep}" opacity=".45" d="${wave(g - 16 * u, 16 * u, 1)}"/><path fill="url(#soil${n})" d="${wave(g + 14 * u, 11 * u, -1)}"/></svg>`;
+  }
   function show() {
     const r = hovered || city || selected;
     if (r === current) return;
@@ -428,7 +424,6 @@
     // One landscape fades straight into the next: the old one stays whole underneath until the new one covers it, so nothing flashes.
     const olds = [...ambient.querySelectorAll('i')];
     if (!r) {
-      for (const x of REGIONS) x.photo?.classList.remove('on');
       themeColor.content = '#F6E9DA';
       for (const o of olds) o.animate([{ opacity: 1 }, { opacity: 0 }], { duration: calm.matches ? 0 : 350, fill: 'forwards' }).finished.then(() => o.remove(), () => {});
       return;
@@ -438,16 +433,8 @@
     now.innerHTML = view1(r);
     ambient.append(now);
     themeColor.content = r.deep;
-    now.animate([{ opacity: 0 }, { opacity: 1 }], { duration: calm.matches ? 0 : 450, easing: 'ease-in-out' }).finished.then(() => olds.forEach(o => o.remove()), () => {});
+    now.animate([{ opacity: 0 }, { opacity: 1 }], { duration: calm.matches ? 0 : 700, easing: 'ease-in-out' }).finished.then(() => olds.forEach(o => o.remove()), () => {});
     stage.style.setProperty('--accent', r.color);
-
-    if (step) picture(r);
-    if (r.region) return;
-    photo(r);
-    r.loaded.then(ok => {
-      if (current !== r) return;
-      for (const x of REGIONS) x.photo?.classList.toggle('on', ok && x === r);
-    });
   }
 
   /* ---------- Layout ---------- */
@@ -526,12 +513,10 @@
     for (const r of REGIONS) {
       while (performance.now() - since < 1600) await new Promise(ok => setTimeout(ok, 300)); // a region or a city is just opening
       await quiet(); cutouts(r);
-      await quiet(); photo(r); await r.loaded;
     }
   }, 2600);
   const words = () => {
     for (const a of document.querySelectorAll('[data-law]')) a.hash = window.KhfiLang.lang;
-    $('#when').textContent = T(new Date() < new Date(window.KHFI_CONTACT.final) ? 'This is an offline version. The final version comes next week.' : 'This is an offline version. The final version is coming soon.');
   };
   words();
   addEventListener('khfi-lang', () => {
