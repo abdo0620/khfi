@@ -166,17 +166,18 @@ window.KhfiCity = (() => {
 
   /* ---------- The view: where the map sits on the screen, in pixels ---------- */
   const beside = () => matchMedia('(min-width: 800px), (orientation: landscape)').matches; // the card opens at the side, not from below
+  const arabic = () => document.documentElement.dir === 'rtl'; // then the card opens on the left
   const room = () => { // the part of the screen that is free for places
     const W = city.clientWidth, H = city.clientHeight;
     const r = { l: 0, t: $('#city-hint').getBoundingClientRect().bottom, r: W, b: $('#tools').getBoundingClientRect().top };
-    if (now.open) { if (beside()) r.r = W - card.offsetWidth - 16; else r.b = H - card.offsetHeight; }
+    if (now.open) { if (beside()) { if (arabic()) r.l = card.offsetWidth + 16; else r.r = W - card.offsetWidth - 16; } else r.b = H - card.offsetHeight; }
     return r;
   };
   function clamp(v) {
     const { m } = now, W = city.clientWidth, H = city.clientHeight;
     const s = Math.min(Math.max(v.s, now.least), now.closest), M = 90; // the region may be dragged until only M pixels of it are left
-    const keep = (p, size, max, slack, start = 0) => Math.min(max - M - slack, Math.max(M + start - size, p));
-    return { s, x: keep(v.x, m.w * s, W, now.open && beside() ? card.offsetWidth : 0), y: keep(v.y, m.h * s, H, now.open && !beside() ? card.offsetHeight : 0, now.top) };
+    const keep = (p, size, max, slack, start = 0) => Math.min(max - M - slack, Math.max(M + start - size, p)), side = now.open && beside() ? card.offsetWidth : 0;
+    return { s, x: keep(v.x, m.w * s, W, arabic() ? 0 : side, arabic() ? side : 0), y: keep(v.y, m.h * s, H, now.open && !beside() ? card.offsetHeight : 0, now.top) };
   }
   function fit(places, r, closest = Infinity) {
     const xs = places.map(p => p.x), ys = places.map(p => p.y), x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
@@ -372,7 +373,7 @@ window.KhfiCity = (() => {
   const icon = k => { const t = document.createElement('template'); t.innerHTML = `<svg viewBox="-12 -12 24 24" aria-hidden="true"><use href="#k-${k}"/></svg>`; return t.content.firstChild; };
   const km = (a, b) => Math.hypot((a[0] - b[0]) * 111.32 * Math.cos(a[1] * Math.PI / 180), (a[1] - b[1]) * 110.8);
 
-  const long = d => d < 1 ? `${Math.max(50, Math.round(d * 20) * 50)} m` : `${number(d, d < 10 ? 1 : 0)} km`;
+  const long = d => d < 1 ? `${Math.max(50, Math.round(d * 20) * 50)} ${T('m')}` : `${number(d, d < 10 ? 1 : 0)} ${T('km')}`;
   const walk = d => Math.max(5, Math.round(d * 1.35 / 4.5 * 12) * 5); // minutes: streets are about a third longer than a straight line
 
   function way(p) {
@@ -421,7 +422,7 @@ window.KhfiCity = (() => {
     return s;
   };
 
-  const month = d => new Date(d.slice(0, 7) + '-15T12:00').toLocaleDateString(window.KhfiLang.lang, { month: 'long', year: 'numeric' });
+  const month = d => new Date(d.slice(0, 7) + '-15T12:00').toLocaleDateString(window.KhfiLang.locale, { month: 'long', year: 'numeric' });
   // Extra photos stay at Wikimedia Commons and are written as 'a/a9/Name.jpg', or 'thumb/a/a9/Name.jpg' when a smaller size exists there.
   const WEB = 'wikimedia.org/wikipedia/commons/', far = s => /^(thumb\/)?[0-9a-f]\/[0-9a-f]{2}\//.test(s), title = s => s.split('/').pop();
   const address = (s, size) => !far(s) ? `assets/places/${s}.jpg` : s.startsWith('thumb/') ? `https://thumb.${WEB}${s}/${size}px-${title(s)}${/\.(jpe?g|png|webp)$/i.test(s) ? '' : '.jpg'}` : `https://upload.${WEB}${s}`;
@@ -767,7 +768,7 @@ window.KhfiCity = (() => {
     city.style.setProperty('--deep', deep);
     const place = window.KHFI_CITIES[id].find(c => c.town === town);
     $('#city-name').textContent = T(place ? place.name : d.name);
-    $('#city-hint').textContent = place ? T(d.name) : KNOWN[id].split(', ').map(s => T(s)).join(', ');
+    $('#city-hint').textContent = place ? T(d.name) : KNOWN[id].split(', ').map(s => T(s)).join(window.KhfiLang.comma);
     fingers.clear();
     now = { id, m, deep, town: place ? town : null, city: place, scope: place ? 'city' : 'region', centres: d.towns, shown: [], updated: d.updated, only: 'best', open: null, asked: false, drawn: null };
     now.places = [...d.places.filter(p => !window.KhfiPeople.gone(id, p)), ...window.KhfiPeople.places(id), ...(window.KHFI_HOTELS?.[id] || []).map(h => ({ ...h, kind: 'stay' }))].map(p => ({ ...p, x: (p.at[0] - m.x0) * m.kx, y: (m.y1 - p.at[1]) * m.ky }));
@@ -890,7 +891,7 @@ window.KhfiCity = (() => {
       if (hits.length) { const c = now.city?.at || now.places[0].at; hits.sort((a, b) => km(a.p.at, c) - km(b.p.at, c)); hits.length = Math.min(hits.length, 12); }
     }
     // Asked for a taxi or a bus: the guide to getting around comes first.
-    const going = /\b(taxi|bus|autobus|coach|train|tren|tram|tramway|transport|indrive|uber|careem|ferry|airport|a[ée]roport|aeropuerto|gare|station)/i.test(text) ? el('button', 'getting-around') : null;
+    const going = /\b(taxi|bus|autobus|coach|train|tren|tram|tramway|transport|indrive|uber|careem|ferry|airport|a[ée]roport|aeropuerto|gare|station)|طاكسي|تاكسي|حافل|قطار|ترام|مطار|محط|أجرة|سفين|نقل/i.test(text) ? el('button', 'getting-around') : null;
     if (going) { going.type = 'button'; going.append(picture('grand-white'), el('b', '', 'Getting around: taxis, buses and trains')); going.addEventListener('click', () => { seek(false); window.KhfiMove.start($('#find')); }); }
     if (!hits.length) return found.replaceChildren(...(going ? [going] : []), el('p', '', 'Nothing found. Try other words, such as "beach", "museum" or a town.'));
     const ul = el('ul');

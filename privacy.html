@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Morocco Spots privacy</title>
 <style>
-@font-face{font-family:"Aref Ruqaa";src:url(assets/fonts/aref-ruqaa-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Aref Ruqaa";src:url(assets/fonts/aref-ruqaa-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0-5FF,U+1E00-22FF}
+@font-face{font-family:"Aref Ruqaa";src:url(assets/fonts/aref-ruqaa-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+60C-6FF,U+750-77F,U+FB50-FDFF,U+FE70-FEFC}
 body{margin:0;background:#F6E9DA;color:#0D243E;font:17px/1.55 system-ui,sans-serif}
 main{max-width:640px;margin:auto;padding:28px 20px 60px}
 h1{font:700 40px/1.1 "Aref Ruqaa",Georgia,serif;margin:.4em 0 .2em}
 h2{font-size:20px;margin:1.6em 0 .2em;color:#A83728}
-p,ul{margin:.4em 0}ul{padding-left:1.2em}
+p,ul{margin:.4em 0}ul{padding-inline-start:1.2em}
 a{color:#005F74}
 nav{display:flex;flex-wrap:wrap;gap:10px}
 nav a{display:grid;place-items:center;min-height:46px;padding:0 18px;border:1.5px solid #0D243E;border-radius:14px;color:#0D243E;text-decoration:none;background:#FBF6EE}
@@ -20,7 +21,7 @@ article{display:none}article.on{display:block}
 </head>
 <body>
 <main>
-<nav aria-label="Language"><a href="#en">English</a><a href="#fr">Français</a><a href="#es">Español</a></nav>
+<nav aria-label="Language"><a href="#en">English</a><a href="#fr">Français</a><a href="#es">Español</a><a href="#ar">العربية</a></nav>
 <article id="p-en" lang="en">
 <h1>Privacy</h1>
 <p>Morocco Spots, 25 December 2026. In short: Morocco Spots has no accounts, no advertising and no tracking. What you save stays on your phone. Only ideas and answers that you agree to send reach the Morocco Spots team.</p>
@@ -90,10 +91,33 @@ article{display:none}article.on{display:block}
 <p>Morocco Spots no tiene datos sobre ti, salvo las ideas y comprobaciones que compartes y los mensajes que nos envíes. Puedes pedir verlos, corregirlos o borrarlos, u oponerte a su uso. En Marruecos también puedes reclamar ante la CNDP, la autoridad de protección de datos. <span class="ask" data-none="La dirección de contacto se añadirá aquí antes del lanzamiento.">Escribe a </span></p>
 <p>Si esta página cambia, también cambia la fecha de arriba.</p>
 </article>
+<article id="p-ar" lang="ar" dir="rtl">
+<h1>الخصوصية</h1>
+<p>آخر تحديث: 26 دجنبر 2026. باختصار: لا حسابات في Morocco Spots ولا إعلانات ولا تتبع. ما تحفظه يبقى على هاتفك. لا يصل إلى فريق Morocco Spots إلا الأفكار والإجابات التي توافق على إرسالها.</p>
+<h2>ما يُحفظ على هاتفك</h2>
+<p>الأماكن التي تحفظها، وأختامك، وإجاباتك وخطة رحلتك، ولغتك، والخرائط والصور التي تحتفظ بها للاستعمال بدون إنترنت. لا يستطيع أحد غيرك رؤيتها. يمكنك حذف الأماكن والأختام والخطة في «رحلتي»، تحت «بياناتك». حذف التطبيق يحذف كل شيء.</p>
+<h2>موقعك</h2>
+<p>لا يطلبه Morocco Spots إلا عندما تضغط «استعمل موقعي». يُستعمل على هاتفك لإيجاد الأماكن القريبة، ولا يرسله Morocco Spots ولا يحفظه. الاستثناء الوحيد: إذا أضفت فكرة وضغطت «أنا هناك الآن»، يصبح هذا الموقع جزءاً من الفكرة. يمكنك اختيار مدينة بدلاً من ذلك.</p>
+<h2>الأفكار والتحققات التي تشاركها</h2>
+<p>إذا أضفت فكرة ووافقت، يتلقى فريق Morocco Spots: نصك، والمكان أو المحطة وموقعه، والمسار وسعره، ورقم الهاتف العام الذي تعطيه، وهل أنت في زيارة أم تعيش في المغرب. ويتلقى أيضاً إجاباتك «صحيح» و«خطأ» و«إبلاغ». في التطبيق تبقى على هاتفك حتى ترسلها. وحيث يملك Morocco Spots تخزينه على الإنترنت، تُحفظ هناك تحت رقم، لا تحت اسمك.</p>
+<p>نستعمل ذلك فقط للتحقق من الأماكن وعرض الجيد منها. الفريق وحده يراه. إذا أضفنا فكرتك، يرى الزوار نصها وموقعها ولا يرون شيئاً عنك. للتحقق، قد نتصل بالمكان على رقمه العام. لا نتصل بك أبداً. يمكنك حذف فكرة في أي وقت في «أفكار». وإذا كانت على الخريطة، اضغط «إبلاغ» أو اكتب إلينا فنزيلها.</p>
+<h2>ما يخرج من هاتفك</h2>
+<ul>
+<li>لعرض الصفحات والخرائط والصور، يطلب هاتفك الملفات من الشركة التي تستضيف Morocco Spots. ومثل أي موقع، ترى عنوان الإنترنت الخاص بك وقد تحفظه مدة قصيرة للأمان. تطبيق أندرويد يحتوي أصلاً على صفحاته وخرائطه وصوره: يحمّل فقط قائمة الأماكن التي تم التحقق منها حديثاً، من GitHub.</li>
+<li>الصور الإضافية للمكان تأتي من Wikimedia Commons، وهي مكتبة صور حرة. عندما تشاهدها، ترى Wikimedia عنوان الإنترنت الخاص بك. وتنطبق حينها <a href="https://foundation.wikimedia.org/wiki/Policy:Privacy_policy">قواعد الخصوصية الخاصة بها</a>.</li>
+<li>لا تُفتح Google Maps و YouTube ومواقع الحجز وأرقام الهاتف والروابط الأخرى إلا عندما تضغطها. وتنطبق حينها قواعد الخصوصية الخاصة بها.</li>
+<li>لا يُرسل بلاغ أو صورة إلا إذا اخترت إرساله، عبر التطبيق الذي تختاره. يحتوي البلاغ على المكان والخطأ وما تكتبه.</li>
+</ul>
+<h2>الأطفال</h2>
+<p>لا يطلب Morocco Spots اسماً حقيقياً ولا عمراً ولا بيانات اتصال. إضافة الأفكار لمن عمرهم 16 سنة أو أكثر.</p>
+<h2>حقوقك وأسئلتك</h2>
+<p>لا يملك Morocco Spots بيانات عنك، إلا الأفكار والتحققات التي تشاركها والرسائل التي ترسلها إلينا. يمكنك أن تطلب منا عرضها أو تصحيحها أو حذفها أو التوقف عن استعمالها. في المغرب يمكنك أيضاً تقديم شكاية إلى اللجنة الوطنية لمراقبة حماية المعطيات ذات الطابع الشخصي (CNDP). <span class="ask" data-none="سيضاف عنوان التواصل هنا قبل الإطلاق.">اكتب إلى </span></p>
+<p>إذا تغيرت هذه الصفحة، يتغير أيضاً التاريخ في الأعلى.</p>
+</article>
 </main>
 <script src="js/contact.js"></script>
 <script>
-const show = () => { const l = ['en', 'fr', 'es'].find(l => '#' + l === location.hash) || 'en'; document.documentElement.lang = l;
+const show = () => { const l = ['en', 'fr', 'es', 'ar'].find(l => '#' + l === location.hash) || 'en'; document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
   for (const a of document.querySelectorAll('article')) a.classList.toggle('on', a.lang === l);
   for (const a of document.querySelectorAll('nav a')) a.hash === '#' + l ? a.setAttribute('aria-current', 'true') : a.removeAttribute('aria-current'); };
 if (KHFI_CONTACT.cndp) for (const a of document.querySelectorAll('article')) a.append(Object.assign(document.createElement('p'), { textContent: 'CNDP: ' + KHFI_CONTACT.cndp }));

@@ -278,7 +278,7 @@ window.KhfiMe = (() => {
       const li = el('li'), b = button('', '', () => { P.shut(); C.go(s.region, s.name, s.at); }), mark = el('i');
       li.style.setProperty('--c', region(s.region).deep); li.style.setProperty('--turn', `${(i * 37 % 13) - 6}deg`);
       mark.append(icon('star'), icon(s.kind));
-      b.append(mark, el('b', '', s.name), el('small', '', new Date(s.day + 'T12:00').toLocaleDateString(window.KhfiLang.lang, { day: 'numeric', month: 'short', year: 'numeric' })));
+      b.append(mark, el('b', '', s.name), el('small', '', new Date(s.day + 'T12:00').toLocaleDateString(window.KhfiLang.locale, { day: 'numeric', month: 'short', year: 'numeric' })));
       li.append(b); book.append(li);
     });
     page('My Morocco passport', null, n ? el('p', 'type', '') : el('p', '', 'Been somewhere? Press “I was here” on its card and get a stamp. Five stamps fill a region with colour.'), map, bars,
@@ -329,7 +329,7 @@ window.KhfiMe = (() => {
     frame(20, 30, 5.2, 6.7, '#007A94');
     c.save(); c.translate(20, 30); c.scale(5.2, 6.7); c.beginPath(); c.clip(arch); c.scale(1 / 5.2, 1 / 6.7); c.beginPath(); c.rect(0, 0, W, H); tile(W, H, 'rgb(251 246 238 / .45)'); c.restore();
     frame(72, 110, 4.68, 6.28, '#FBF6EE');
-    c.textAlign = 'center'; c.fillStyle = INK;
+    c.textAlign = 'center'; c.direction = document.documentElement.dir || 'ltr'; c.fillStyle = INK;
     const write = (text, y, size, font = '"El Messiri"', color = INK, most = 760) => { c.fillStyle = color; do c.font = `600 ${size}px ${font},Georgia,serif`; while (c.measureText(text).width > most && --size > 18); c.fillText(text, W / 2, y); };
     write('Morocco Spots', 440, 92, '"Aref Ruqaa"');
     write(T(what === 'trip' ? 'My trip to Morocco' : 'My Morocco passport'), 545, 62, '"Aref Ruqaa"', '#A83728', 590);

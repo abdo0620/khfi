@@ -4,8 +4,11 @@ import { loadFont } from '@remotion/fonts';
 import { WORDS } from './words.js';
 import { C, CLIPS, COLOURS, SCENES, TOTAL } from './scenes.js';
 
-loadFont({ family: 'Aref Ruqaa', url: staticFile('fonts/aref-ruqaa-latin-700-normal.woff2'), weight: '700' });
-loadFont({ family: 'El Messiri', url: staticFile('fonts/el-messiri-latin-600-normal.woff2'), weight: '600' });
+loadFont({ family: 'Aref Ruqaa', url: staticFile('fonts/aref-ruqaa-latin-700-normal.woff2'), weight: '700', unicodeRange: 'U+0-5FF,U+1E00-22FF' });
+loadFont({ family: 'El Messiri', url: staticFile('fonts/el-messiri-latin-600-normal.woff2'), weight: '600', unicodeRange: 'U+0-5FF,U+1E00-22FF' });
+const ARABIC = 'U+60C-6FF,U+750-77F,U+FB50-FDFF,U+FE70-FEFC';
+loadFont({ family: 'Aref Ruqaa', url: staticFile('fonts/aref-ruqaa-arabic-700-normal.woff2'), weight: '700', unicodeRange: ARABIC });
+loadFont({ family: 'El Messiri', url: staticFile('fonts/el-messiri-arabic-600-normal.woff2'), weight: '600', unicodeRange: ARABIC });
 const SERIF = '"Aref Ruqaa",Georgia,serif', SANS = '"El Messiri",system-ui,sans-serif';
 const hold = { extrapolateLeft: 'clamp', extrapolateRight: 'clamp' };
 const glide = Easing.bezier(.62, .02, .2, 1), out = Easing.bezier(.2, .8, .2, 1);
@@ -47,7 +50,7 @@ const Words = ({ text, start, end, size, color, mark = C.amber, align = 'left' }
   const groups = []; for (const w of words) { const g = groups.at(-1); if (g && g.on === w.on) g.list.push(w.w); else groups.push({ on: w.on, list: [w.w] }); }
   let n = 0;
   const line = ramp(f, start + 4 + words.length * 2.5, start + 26 + words.length * 2.5, 0, 1);
-  return <div style={{ font: `700 ${size}px/1.14 ${SERIF}`, color, textAlign: align, textWrap: 'balance', opacity: ramp(f, end - 10, end, 1, 0, Easing.linear), transform: `translateY(${ramp(f, end - 12, end, 0, -34, Easing.in(Easing.cubic))}px)` }}>
+  return <div dir={React.useContext(Lang) === 'ar' ? 'rtl' : 'ltr'} style={{ font: `700 ${size}px/1.14 ${SERIF}`, color, textAlign: align, textWrap: 'balance', opacity: ramp(f, end - 10, end, 1, 0, Easing.linear), transform: `translateY(${ramp(f, end - 12, end, 0, -34, Easing.in(Easing.cubic))}px)` }}>
     {groups.map((g, i) => {
       const inner = g.list.map((w, j) => {
         const p = spring({ frame: f - start - n++ * 2.5, fps, config: { damping: 200, mass: .7 } });
@@ -206,7 +209,7 @@ const Trio = () => {
 const FACTS = [
   ['Works without internet', 'It is all on your phone.', 'M-6-10H6V10H-6ZM-2 7H2M-3-4L3 2M3-4L-3 2', C.teal],
   ['No account', 'Your places stay with you.', 'M0-10L8-6V0C8 5 4 8 0 10-4 8-8 5-8 0V-6ZM-3.500 0L-1 2.500 4-3', C.navy],
-  ['Three languages', 'English, Français, Español.', 'M-9 8.500V-6.500H9V5H-4.500ZM-5-2.500H5M-5 1H2', C.rust],
+  ['Four languages', 'English, Français, Español, العربية.', 'M-9 8.500V-6.500H9V5H-4.500ZM-5-2.500H5M-5 1H2', C.rust],
   ['Checked by people', 'Every new place.', 'M-9 1L-3 7 9-6', C.amber],
   ['Free', 'Not made for money.', 'M0 9C-14 0-8-9 0-3 8-9 14 0 0 9Z', C.rust],
   ['Coming later', 'An AI helper.', STAR, C.teal],
@@ -241,7 +244,7 @@ const End = () => {
     <div style={{ position: 'absolute', left: 60, right: 60, top: tall ? 190 : 50, display: 'flex', flexDirection: 'column', alignItems: 'center', gap: tall ? 34 : 14 }}>
       <Arch start={at + 14} width={tall ? 340 : 196} />
       <Words text="Discover the *secret side* of Morocco" start={at + 44} end={TOTAL + 90} size={tall ? 86 : 68} color={C.navy} align="center" />
-      <Text start={at + 72} end={TOTAL + 90} size={tall ? 44 : 34} color={C.navy} align="center">{tall ? 'Coming soon to Google Play' : 'In English, French and Spanish'}</Text>
+      <Text start={at + 72} end={TOTAL + 90} size={tall ? 44 : 34} color={C.navy} align="center">{tall ? 'Coming soon to Google Play' : 'In English, French, Spanish and Arabic'}</Text>
     </div>
     <div style={{ position: 'absolute', left: 50, right: 50, bottom: tall ? 60 : 16 }}><Text start={at + 72} end={TOTAL + 90} size={tall ? 22 : 18} color={C.ivory} align="center">Photo authors: github.com/abdo0620/khfi, file CREDITS.md. Map data: OpenStreetMap contributors, Overture Maps Foundation.</Text></div>
   </AbsoluteFill>;

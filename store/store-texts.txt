@@ -36,7 +36,7 @@ No account and no adverts. Your saved places and your location stay on your phon
 YOU MAKE IT BETTER
 Know a good place, or a taxi or bus route and its price? Add it in the app and send it to us. Our team checks everything before it goes on the map.
 
-Morocco Spots is in English, French and Spanish. It is an independent guide, not an official or government app. Details can change, so check them before you go. Map data: OpenStreetMap contributors and Overture Maps Foundation.
+Morocco Spots is in English, French, Spanish and Arabic. It is an independent guide, not an official or government app. Details can change, so check them before you go. Map data: OpenStreetMap contributors and Overture Maps Foundation.
 
 ALT TEXT OF THE PICTURES
 feature.jpg: The Morocco Spots arch in a desert landscape with people in Moroccan dress, palms and a camel
@@ -88,7 +88,7 @@ Ni compte, ni publicité. Vos lieux gardés et votre position restent sur votre 
 C'EST VOUS QUI L'AMÉLIOREZ
 Vous connaissez un bon endroit, ou un trajet de taxi ou de bus et son prix ? Ajoutez-les dans l'appli et envoyez-les-nous. Notre équipe vérifie tout avant de les mettre sur la carte.
 
-Morocco Spots existe en français, en anglais et en espagnol. C'est un guide indépendant, pas une appli officielle ou gouvernementale. Les informations peuvent changer : vérifiez avant de partir. Données : contributeurs OpenStreetMap et Overture Maps Foundation.
+Morocco Spots existe en français, en anglais, en espagnol et en arabe. C'est un guide indépendant, pas une appli officielle ou gouvernementale. Les informations peuvent changer : vérifiez avant de partir. Données : contributeurs OpenStreetMap et Overture Maps Foundation.
 
 ALT TEXT OF THE PICTURES
 feature.jpg: L'arche Morocco Spots dans un paysage de désert, avec des personnes en tenue marocaine, des palmiers et un dromadaire
@@ -140,7 +140,7 @@ Sin cuenta ni anuncios. Tus lugares guardados y tu ubicación se quedan en tu te
 TÚ LA HACES MEJOR
 ¿Conoces un buen lugar, o una ruta de taxi o autobús y su precio? Añádelos en la app y envíanoslos. Nuestro equipo lo comprueba todo antes de ponerlo en el mapa.
 
-Morocco Spots está en español, inglés y francés. Es una guía independiente, no una app oficial ni del gobierno. Los datos pueden cambiar: compruébalos antes de ir. Datos: colaboradores de OpenStreetMap y Overture Maps Foundation.
+Morocco Spots está en español, inglés, francés y árabe. Es una guía independiente, no una app oficial ni del gobierno. Los datos pueden cambiar: compruébalos antes de ir. Datos: colaboradores de OpenStreetMap y Overture Maps Foundation.
 
 ALT TEXT OF THE PICTURES
 feature.jpg: El arco de Morocco Spots en un paisaje de desierto, con personas vestidas al estilo marroquí, palmeras y un dromedario
@@ -154,3 +154,53 @@ phone-7.jpg: Un plan de viaje con lugares y un hotel para cada día
 phone-8.jpg: Resultados de la búsqueda «playa tranquila»
 
 
+===== AR =====   pictures: folder ar
+TITLE
+Morocco Spots: كنوز المغرب
+
+SHORT DESCRIPTION
+كنوز مخفية وخريطة بدون إنترنت وأنشطة وفنادق وخطط رحلات في كل المغرب.
+
+FULL DESCRIPTION
+تعبت من تصفح مواقع التواصل بحثاً عن مكان جميل غير معروف؟ Morocco Spots دليل سفر يجمع هذه الأماكن على خريطة واحدة للمغرب.
+
+اختر منطقة، ثم مدينة، وشاهد ماذا يمكنك أن تفعل: مدن قديمة وأسواق، شواطئ، شلالات، حِرف، طعام، حمامات، مشي وكنوز مخفية.
+
+ماذا تجد
+- خريطة للمغرب بدون إنترنت، في ثماني مناطق
+- أكثر من 1,200 مكان وفندق، مع الاتجاهات في تطبيق الخرائط
+- 76 كنزاً مخفياً باللون الذهبي، وكنز جديد كل يوم
+- أنشطة حسب النوع: كواد، ركوب الأمواج، جمال، منطاد، حمامات، جولات بالحافلة وغيرها
+- 200 مسار لسيارات الأجرة والحافلات والقطارات والترام والسفن على الخريطة، مع الأسعار التي وجدناها
+- كيف تأخذ سيارات الأجرة والحافلات والقطارات، وكيف تدفع
+- خطة لكل يوم من رحلتك بعد سبعة أسئلة قصيرة
+- فنادق ورياضات حسب قربها من أهم المعالم
+- بحث في مدينة أو منطقة أو كل المغرب، بكلماتك، مثل «شاطئ هادئ»
+- قريب مني: ما يمكنك الوصول إليه مشياً
+- جواز مغربي فيه أختام وتحديات
+- نصائح عن السلامة والمال والصحة والعادات
+
+أين
+مراكش وفاس وشفشاون وطنجة والرباط والدار البيضاء ومكناس والصويرة وأكادير وورزازات ومرزوكة والصحراء والداخلة، وأماكن صغيرة كثيرة بينها.
+
+يعمل بدون إنترنت
+تبقى الخريطة والأماكن على هاتفك. وتصل الأماكن الجديدة عندما تتصل بالإنترنت.
+
+خاص
+لا حساب ولا إعلانات. أماكنك المحفوظة وموقعك يبقيان على هاتفك.
+
+أنت من يحسّنه
+هل تعرف مكاناً جميلاً، أو مسار سيارة أجرة أو حافلة وسعره؟ أضفه في التطبيق وأرسله إلينا. فريقنا يتحقق من كل شيء قبل وضعه على الخريطة.
+
+Morocco Spots بالعربية والفرنسية والإنجليزية والإسبانية. هو دليل مستقل، وليس تطبيقاً رسمياً أو حكومياً. قد تتغير التفاصيل، فتحقق منها قبل الذهاب. بيانات الخرائط: المساهمون في OpenStreetMap و Overture Maps Foundation.
+
+ALT TEXT OF THE PICTURES
+feature.jpg: قوس Morocco Spots في منظر صحراوي مع أشخاص بلباس مغربي ونخيل وجمل
+phone-1.jpg: خريطة المغرب في Morocco Spots والساحل مضاء، مع قارب وفارس وشجرة أركان
+phone-2.jpg: منطقة الساحل ومدنها على شكل نجوم، والوليدية مختارة
+phone-3.jpg: الكنوز المخفية للساحل الأطلسي كنجوم ذهبية على الخريطة، مع قائمة
+phone-4.jpg: أنشطة للاختيار بالصور: كواد وجمل ومنطاد وغيرها
+phone-5.jpg: كل وسائل النقل في مدينة: سيارات أجرة وحافلات وقطارات و inDrive ومطار وسفينة
+phone-6.jpg: صفحة بحيرة الوليدية مع صورة قارب أخضر
+phone-7.jpg: خطة رحلة فيها أماكن وفندق لكل يوم
+phone-8.jpg: نتائج البحث عن «شاطئ هادئ»

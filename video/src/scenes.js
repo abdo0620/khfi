@@ -1,7 +1,8 @@
 import en from '../public/clips/en.json';
 import fr from '../public/clips/fr.json';
 import es from '../public/clips/es.json';
-export const CLIPS = { en, fr, es };
+import ar from '../public/clips/ar.json';
+export const CLIPS = { en, fr, es, ar };
 
 export const C = { parchment: '#F6E9DA', ivory: '#FBF6EE', navy: '#0D243E', teal: '#007A94', rust: '#A83728', amber: '#E07A22' };
 // Every length is a whole number of beats: 18 frames each. `side` is where the phone stands on a wide screen.

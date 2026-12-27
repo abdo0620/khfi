@@ -525,9 +525,9 @@
   words();
   addEventListener('khfi-lang', () => {
     words();
-    said();
     for (const r of REGIONS) for (const c of r.cities) { c.name = T(c.en); if (c.pin) c.pin.lastChild.textContent = c.name; }
     for (const r of REGIONS) { r.name = T(r.en); r.label.textContent = r.name; r.el.setAttribute('aria-label', r.name); }
+    said();
     dispatchEvent(new Event('resize')); // the names have new widths
   });
   // The scene behind the start page, and people in it. Left to right: name, place in percent, height on a phone.

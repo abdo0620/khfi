@@ -53,8 +53,8 @@ window.KhfiMove = (() => {
   const time = m => m < 60 ? `${m}\u00a0min` : `${m / 60 | 0}\u00a0h${m % 60 ? '\u00a0' + String(m % 60).padStart(2, '0') : ''}`;
   const called = l => l.pass ? `${T(l.other)} – ${T(l.to)}` : T(l.back ? l.town : l.to);
   const about = l => {
-    const say = [T(l.way === 'grand' ? 'About {n} km by road' : 'About {n} km', { n: number(Math.max(1, Math.round(l.far))) }), l.minutes && T('about {time}', { time: time(l.minutes) }), l.price && T(l.year ? 'about {n} dirhams a seat in {year}' : 'about {n} dirhams a seat', { n: l.price, year: l.year })].filter(Boolean).join(', ') + '.';
-    return [l.name && T(l.name) + '.', say, l.stops.length && T('Stops: {list}.', { list: l.stops.map(s => T(s.replace(/ station$/, ''))).join(', ') })].filter(Boolean).join(' ');
+    const say = [T(l.way === 'grand' ? 'About {n} km by road' : 'About {n} km', { n: number(Math.max(1, Math.round(l.far))) }), l.minutes && T('about {time}', { time: time(l.minutes) }), l.price && T(l.year ? 'about {n} dirhams a seat in {year}' : 'about {n} dirhams a seat', { n: l.price, year: l.year })].filter(Boolean).join(window.KhfiLang.comma) + '.';
+    return [l.name && T(l.name) + '.', say, l.stops.length && T('Stops: {list}.', { list: l.stops.map(s => T(s.replace(/ station$/, ''))).join(window.KhfiLang.comma) })].filter(Boolean).join(' ');
   };
   const fits = (p, k) => p.way === k || p.way === 'rank' && (k === 'grand' || k === 'petit');
   // The places of one kind: those of the city or region, and the nearest one elsewhere.

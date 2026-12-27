@@ -5,7 +5,7 @@ Create app
 Store settings
   Category: Travel & Local
   Tags: choose up to five that fit, all about travel guides, maps and sightseeing
-  Main store listing: put the texts and pictures of en/ first, then add French and Spanish as translations
+  Main store listing: put the texts and pictures of en/ first, then add French, Spanish and Arabic as translations
 
 App content
   Privacy policy: https://abdo0620.github.io/khfi/privacy.html

@@ -118,7 +118,7 @@ window.KhfiPeople = (() => {
   }
 
   /* ---------- The page ---------- */
-  const here = () => C.region() || 'marrakech', date = d => new Date(d + 'T12:00').toLocaleDateString(window.KhfiLang.lang, { day: 'numeric', month: 'long', year: 'numeric' });
+  const here = () => C.region() || 'marrakech', date = d => new Date(d + 'T12:00').toLocaleDateString(window.KhfiLang.locale, { day: 'numeric', month: 'long', year: 'numeric' });
   function open() {
     const id = here(), all = shown().sort((a, b) => (b.region === id) - (a.region === id)), n = waiting().length;
     const known = (window.KHFI_PLACES?.[id]?.places || []).filter(p => p.top && !p.checked && !p.warn && !mine.votes[`${id}/${p.name}`]).slice(0, 3);

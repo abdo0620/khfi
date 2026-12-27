@@ -1,5 +1,7 @@
-@font-face{font-family:"Aref Ruqaa";src:url(../assets/fonts/aref-ruqaa-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
-@font-face{font-family:"El Messiri";src:url(../assets/fonts/el-messiri-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Aref Ruqaa";src:url(../assets/fonts/aref-ruqaa-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+0-5FF,U+1E00-22FF}
+@font-face{font-family:"El Messiri";src:url(../assets/fonts/el-messiri-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+0-5FF,U+1E00-22FF}
+@font-face{font-family:"Aref Ruqaa";src:url(../assets/fonts/aref-ruqaa-arabic-700-normal.woff2) format("woff2");font-weight:700;font-display:swap;unicode-range:U+60C-6FF,U+750-77F,U+FB50-FDFF,U+FE70-FEFC}
+@font-face{font-family:"El Messiri";src:url(../assets/fonts/el-messiri-arabic-600-normal.woff2) format("woff2");font-weight:600;font-display:swap;unicode-range:U+60C-6FF,U+750-77F,U+FB50-FDFF,U+FE70-FEFC}
 
 :root{
   color-scheme:light;
@@ -169,7 +171,7 @@ body.lit h1{color:var(--ivory)}
 .pic .open>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:scale .5s var(--ease)}
 .pic .open:hover>img{scale:1.06}
 .pic .open>svg{position:absolute;left:50%;top:30%;width:40px;height:40px;translate:-50% -50%;fill:none;stroke:var(--ivory);stroke-width:1.4}
-.pic .open>span{position:absolute;inset:auto 0 0;padding:34px 10px 8px;background:linear-gradient(transparent,rgb(8 20 34/.86) 58%);text-align:left}
+.pic .open>span{position:absolute;inset:auto 0 0;padding:34px 10px 8px;background:linear-gradient(transparent,rgb(8 20 34/.86) 58%);text-align:start}
 .pic b{display:block;font:600 15px/1.15 "El Messiri",system-ui,sans-serif;overflow-wrap:anywhere}
 .pic em{display:block;width:max-content;max-width:100%;margin-bottom:4px;padding:3px 7px 1px;border-radius:6px;background:#F2A03D;color:var(--navy);font:600 12px/1.15 "El Messiri",system-ui,sans-serif}
 .pic.today{width:clamp(150px,46vw,190px)}
@@ -223,7 +225,7 @@ body.lit h1{color:var(--ivory)}
 #card li button>span{min-width:0}
 #card li button b{display:block;font-weight:600;line-height:1.2;overflow-wrap:anywhere}
 #card li button small{display:block;margin-top:1px;font:400 14px/1.3 system-ui,sans-serif;opacity:.8}
-.getting-around{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:10px;padding:10px 14px;border:1.5px solid rgb(13 36 62/.2);border-radius:16px;background:#fff;color:var(--navy);font:600 17px/1.2 "El Messiri",system-ui,sans-serif;text-align:left;cursor:pointer}
+.getting-around{display:flex;align-items:center;gap:14px;width:100%;margin-bottom:10px;padding:10px 14px;border:1.5px solid rgb(13 36 62/.2);border-radius:16px;background:#fff;color:var(--navy);font:600 17px/1.2 "El Messiri",system-ui,sans-serif;text-align:start;cursor:pointer}
 .getting-around img{width:62px;height:44px;object-fit:contain}
 #city>small{position:absolute;right:8px;bottom:4px;font-size:11px;opacity:.85;pointer-events:none;text-shadow:0 0 4px var(--deep)}
 #card{position:absolute;z-index:5;left:0;right:0;bottom:0;max-height:62%;overflow-y:auto;overscroll-behavior:contain;border-radius:30px 30px 0 0;background:var(--ivory);color:var(--navy);transform:translateY(105%);visibility:hidden;transition:transform .45s var(--ease),visibility 0s .45s;touch-action:pan-y;outline:0}
@@ -264,7 +266,7 @@ body.lit h1{color:var(--ivory)}
 .reach li{display:flex;align-items:center;gap:12px;min-height:44px;border-bottom:1px solid rgb(13 36 62/.14)}
 .reach span{flex:none;width:76px;font-size:14px;opacity:.75}
 .reach a{display:flex;align-items:center;min-height:44px;min-width:0;color:var(--deep);font-weight:600;overflow-wrap:anywhere}
-#card li button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 0;border:0;border-bottom:1px solid rgb(13 36 62/.14);background:none;color:inherit;font:500 16px/1.2 "El Messiri",system-ui,sans-serif;text-align:left;cursor:pointer}
+#card li button{display:flex;align-items:center;gap:10px;width:100%;min-height:44px;padding:4px 0;border:0;border-bottom:1px solid rgb(13 36 62/.14);background:none;color:inherit;font:500 16px/1.2 "El Messiri",system-ui,sans-serif;text-align:start;cursor:pointer}
 #card li svg{color:var(--deep)}
 .shut{position:sticky;z-index:2;top:10px;float:right;margin:10px 10px -54px 0;width:44px;height:44px;padding:8px;border:0;border-radius:50%;background:var(--ivory);color:var(--navy);cursor:pointer}
 .shut svg{display:block;width:100%;height:100%;stroke:currentColor;stroke-width:2;stroke-linecap:round}
@@ -280,7 +282,7 @@ body.lit h1{color:var(--ivory)}
 #found{flex:1;overflow-y:auto;overscroll-behavior:contain;padding:12px 0 24px}
 #found p{margin:14px 4px;font-size:16px}
 #found ul{list-style:none;margin:0;padding:0}
-#found li button{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:8px 4px;border:0;border-bottom:1px solid rgb(13 36 62/.14);background:none;color:inherit;font:inherit;text-align:left;cursor:pointer}
+#found li button{display:flex;align-items:center;gap:14px;width:100%;min-height:68px;padding:8px 4px;border:0;border-bottom:1px solid rgb(13 36 62/.14);background:none;color:inherit;font:inherit;text-align:start;cursor:pointer}
 #found li svg,#found li img{flex:none;width:52px;height:52px;border-radius:12px}
 #found li svg{padding:12px;background:var(--deep);fill:none;stroke:var(--ivory);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 #found li .gem svg{background:#F2A03D;stroke:var(--navy)}
@@ -313,7 +315,7 @@ body.lit h1{color:var(--ivory)}
 .type b{color:var(--deep)}
 .options{display:grid;gap:10px;margin:14px 0 18px;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
 .options.small{grid-template-columns:repeat(auto-fill,minmax(104px,1fr))}
-.options button{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px;border:1.5px solid rgb(13 36 62/.3);border-radius:16px;background:#fff;text-align:left;font-size:17px;transition:background .2s ease,color .2s ease}
+.options button{display:flex;align-items:center;gap:12px;min-height:60px;padding:8px 16px;border:1.5px solid rgb(13 36 62/.3);border-radius:16px;background:#fff;text-align:start;font-size:17px;transition:background .2s ease,color .2s ease}
 .options.small button{min-height:52px;padding:6px 8px;justify-content:center;font-size:16px}
 .options svg{flex:none;width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .options b{display:block;font-weight:600}
@@ -336,7 +338,7 @@ body.lit h1{color:var(--ivory)}
 .page summary::-webkit-details-marker{display:none}
 .page summary::after{content:"";width:9px;height:9px;margin-right:6px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);transition:transform .2s ease}
 .page [open]>summary::after{transform:rotate(225deg)}
-#plan .row{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:9px 0;border:0;border-bottom:1px solid rgb(13 36 62/.14);background:none;text-align:left}
+#plan .row{display:flex;align-items:center;gap:14px;width:100%;min-height:72px;padding:9px 0;border:0;border-bottom:1px solid rgb(13 36 62/.14);background:none;text-align:start}
 .row img,.row svg{flex:none;width:56px;height:56px;border-radius:14px;object-fit:cover}
 .row svg{padding:13px;background:var(--deep);fill:none;stroke:var(--ivory);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .row.gem svg{background:#F2A03D;stroke:var(--navy)}
@@ -368,7 +370,7 @@ body.lit h1{color:var(--ivory)}
 .act[aria-pressed=true]:not(.stamp) svg{fill:currentColor}
 #card .got{flex-basis:100%;margin:0;font-weight:600;color:var(--deep)}
 #card .got:empty{display:none}
-#plan .ticket{display:flex;align-items:center;gap:16px;width:100%;margin:12px 0;padding:16px 18px;border:0;border-radius:18px;background:var(--deep);color:var(--ivory);text-align:left}
+#plan .ticket{display:flex;align-items:center;gap:16px;width:100%;margin:12px 0;padding:16px 18px;border:0;border-radius:18px;background:var(--deep);color:var(--ivory);text-align:start}
 .ticket svg{flex:none;width:36px;height:36px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
 .ticket b{display:block;font-size:20px;line-height:1.2}
 .ticket small{display:block;margin-top:3px;font-size:14.5px;line-height:1.35;opacity:.92}
@@ -384,7 +386,7 @@ body.lit h1{color:var(--ivory)}
 .bars li{display:flex;align-items:center;gap:12px;min-height:34px}
 .bars b{width:84px;font-weight:600}
 .bars i{flex:1;height:10px;border-radius:5px;background:linear-gradient(var(--c),var(--c)) 0/calc(var(--part)*100%) 100% no-repeat,rgb(13 36 62/.12)}
-.bars span{width:28px;font-size:14px;text-align:right}
+.bars span{width:28px;font-size:14px;text-align:end}
 .book{display:grid;gap:16px 10px;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));margin:10px 0 18px;padding:0;list-style:none}
 #plan .book button{width:100%;padding:0;border:0;background:none;text-align:center;color:var(--c)}
 .book i{position:relative;display:block;width:78px;height:78px;margin:0 auto 5px;rotate:var(--turn)}
@@ -409,7 +411,7 @@ body.lit h1{color:var(--ivory)}
 #note.on{visibility:visible;opacity:1;transform:none;transition:transform .6s cubic-bezier(.2,1.12,.35,1),opacity .2s ease}
 #note>svg{flex:none;width:28px;fill:var(--rust)}
 #note button{border:0;background:none;color:inherit;cursor:pointer;border-radius:16px}#note button:focus-visible{outline:3px solid var(--amber)}
-#note-open{flex:1;min-height:54px;padding:4px 12px;text-align:left}
+#note-open{flex:1;min-height:54px;padding:4px 12px;text-align:start}
 #note b,#note small{display:block}#note b{font:700 18px/1.2 "Aref Ruqaa",Georgia,serif}#note small{font:600 14.5px/1.25 "El Messiri",system-ui,sans-serif;text-decoration:underline}
 #note-shut{display:grid;place-items:center;width:48px;height:48px}#note-shut svg{width:20px;fill:none;stroke:var(--navy);stroke-width:2;stroke-linecap:round}
 
@@ -450,7 +452,7 @@ body.lit h1{color:var(--ivory)}
 .hello li{position:relative;padding:3px 0 3px 19px}
 .hello li::before{content:"";position:absolute;left:2px;top:7px;width:10px;height:10px;background:var(--rust);clip-path:polygon(50% 0,64.6% 14.6%,85.4% 14.6%,85.4% 35.4%,100% 50%,85.4% 64.6%,85.4% 85.4%,64.6% 85.4%,50% 100%,35.4% 85.4%,14.6% 85.4%,14.6% 64.6%,0 50%,14.6% 35.4%,14.6% 14.6%,35.4% 14.6%)}
 .hello li:nth-child(2)::before{background:var(--teal)}.hello li:nth-child(3)::before{background:var(--amber)}.hello li:nth-child(4)::before{background:var(--navy)}
-#news{position:absolute;z-index:1;top:12px;left:0;right:0;margin:auto;display:flex;align-items:center;gap:11px;width:fit-content;max-width:calc(100% - 24px);min-height:54px;padding:6px 22px 6px 14px;border:0;border-radius:27px;background:var(--ivory);color:var(--navy);text-align:left;box-shadow:0 1px 2px rgb(13 36 62/.14),0 8px 22px rgb(13 36 62/.18);cursor:pointer;animation:arrive .8s cubic-bezier(.2,1.12,.35,1) 1.7s both}
+#news{position:absolute;z-index:1;top:12px;left:0;right:0;margin:auto;display:flex;align-items:center;gap:11px;width:fit-content;max-width:calc(100% - 24px);min-height:54px;padding:6px 22px 6px 14px;border:0;border-radius:27px;background:var(--ivory);color:var(--navy);text-align:start;box-shadow:0 1px 2px rgb(13 36 62/.14),0 8px 22px rgb(13 36 62/.18);cursor:pointer;animation:arrive .8s cubic-bezier(.2,1.12,.35,1) 1.7s both}
 #news svg{flex:none;width:25px;fill:var(--teal)}#news path{fill:var(--ivory)}
 #news b,#news small{display:block}#news b{font:700 17px/1.2 "Aref Ruqaa",Georgia,serif}#news small{font:600 13.5px/1.25 "El Messiri",system-ui,sans-serif}
 #news:focus-visible,#hush:focus-visible{outline:3px solid var(--amber)}
@@ -527,7 +529,7 @@ ol.steps b{display:block;font:600 18px/1.2 "El Messiri",system-ui,sans-serif}
 @keyframes drive{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 #lines .end path{fill:var(--ivory);stroke:var(--deep);stroke-width:2}
 #lines .end text{fill:var(--ivory);stroke:var(--deep);stroke-width:4;paint-order:stroke;font:700 16px "El Messiri",system-ui,sans-serif;text-anchor:middle}
-#card .goes .row{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:5px 10px 5px 6px;border:0;border-radius:14px;background:none;color:inherit;text-align:left;cursor:pointer}
+#card .goes .row{display:flex;align-items:center;gap:12px;width:100%;min-height:58px;padding:5px 10px 5px 6px;border:0;border-radius:14px;background:none;color:inherit;text-align:start;cursor:pointer}
 #card .goes .row+.row{margin-top:2px}
 #card .goes .row img{width:44px;height:44px;border-radius:0;object-fit:contain}
 #card .goes .row[aria-pressed=true]{outline:2px solid var(--amber);outline-offset:-2px}
@@ -535,3 +537,43 @@ ol.steps b{display:block;font:600 18px/1.2 "El Messiri",system-ui,sans-serif}
 #card .goes .row b{font:600 17px/1.2 "El Messiri",system-ui,sans-serif}
 #card .goes+.goes{margin-top:14px}
 #card p.fine{font:400 14px/1.45 system-ui,sans-serif;opacity:.85}
+
+/* Arabic reads from right to left. Maps, photos and moving pictures keep their sides. */
+#stage,#ground,#lines,#pins,#cities,.reel,.view,.folk{direction:ltr}
+[dir=rtl] :is(#cities,.pin) span{direction:rtl}
+[dir=rtl] a[href^="tel:"],[dir=rtl] a[href^="mailto:"],[dir=rtl] input[type=tel]{direction:ltr;unicode-bidi:isolate}
+[dir=rtl] :is(#home,#back){left:auto;right:12px}
+[dir=rtl] :is(#home,#back) svg{transform:scaleX(-1)}
+[dir=rtl] #find{right:auto;left:12px}
+[dir=rtl] .heart{right:auto;left:0}
+[dir=rtl] #kinds b{right:auto;left:4px}
+[dir=rtl] .pic-choice small{right:auto;left:9px}
+[dir=rtl] .chosen{padding:0 0 0 44px}
+[dir=rtl] #card h3{margin:0 0 0 40px}
+[dir=rtl] .shut{float:left;margin:10px 0 -54px 10px}
+[dir=rtl] #card .warn{border-left:0;border-right:4px solid var(--rust);border-radius:12px 0 0 12px}
+[dir=rtl] .points li{padding:4px 22px 4px 0}
+[dir=rtl] .points li::before{left:auto;right:3px}
+[dir=rtl] .page summary::after{margin:0 0 0 6px}
+[dir=rtl] .wait::before{margin:0 3px -1px 12px}
+[dir=rtl] .act{padding:4px 12px 4px 16px}
+[dir=rtl] #plan .kept .row{padding-right:0;padding-left:56px}
+[dir=rtl] #note{padding:4px 16px 4px 4px}
+[dir=rtl] .hello{padding:7px 14px 12px 6px}
+[dir=rtl] .hello ul{margin:0 0 0 8px}
+[dir=rtl] .hello li{padding:3px 19px 3px 0}
+[dir=rtl] .hello li::before{left:auto;right:2px}
+[dir=rtl] #news{padding:6px 14px 6px 22px}
+[dir=rtl] ol.steps li{padding:2px 54px 2px 0}
+[dir=rtl] ol.steps li::before{left:auto;right:0}
+[dir=rtl] #card .goes .row{padding:5px 6px 5px 10px}
+[dir=rtl] :is(#city>small,.count,.bars span:last-child){direction:ltr}
+@media (min-width:800px),(orientation:landscape){
+  [dir=rtl] #card{right:auto;left:16px;transform:translateX(-110%)}
+  [dir=rtl] .reading #card{transform:none}
+  [dir=rtl] .reading #tools{right:0;left:calc(min(380px,46vw) + 24px)}
+  [dir=rtl] #city.reading>small{right:8px}
+}
+@media (max-height:480px){[dir=rtl] #tabs{margin:0 12px 0 0}[dir=rtl] :is(.hello,#news){right:auto;left:12px}}
+@media (max-width:400px){.tongues button{padding:4px 11px}}
+@media (max-width:340px){.tongues button{padding:4px 8px}}

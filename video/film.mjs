@@ -1,11 +1,11 @@
 // Films the real Morocco Spots app for the video. The page's clock is stepped by hand, one video frame at a time, so every movement is smooth.
-// node film.mjs [en|fr|es] [clip ...]   needs the app at http://localhost:8123 and writes public/clips/<language>/<clip>/0000.jpg and public/clips/<language>.json
+// node film.mjs [en|fr|es|ar] [clip ...]   needs the app at http://localhost:8123 and writes public/clips/<language>/<clip>/0000.jpg and public/clips/<language>.json
 import { createRequire } from 'module';
 import fs from 'fs';
 const { chromium } = createRequire(import.meta.url)(process.env.PLAYWRIGHT || 'playwright');
 const FPS = 30, W = 390, H = 844;
-const args = process.argv.slice(2), LANG = ['en', 'fr', 'es'].includes(args[0]) ? args.shift() : 'en', BEACH = { en: 'quiet beach', fr: 'plage calme', es: 'playa tranquila' }[LANG];
-const TEA = { en: 'Mint tea above the sea at sunset.', fr: 'Un thé à la menthe face à la mer.', es: 'Té de menta frente al mar.' }[LANG];
+const args = process.argv.slice(2), LANG = ['en', 'fr', 'es', 'ar'].includes(args[0]) ? args.shift() : 'en', BEACH = { en: 'quiet beach', fr: 'plage calme', es: 'playa tranquila', ar: 'شاطئ هادئ' }[LANG];
+const TEA = { en: 'Mint tea above the sea at sunset.', fr: 'Un thé à la menthe face à la mer.', es: 'Té de menta frente al mar.', ar: 'شاي بالنعناع أمام البحر.' }[LANG];
 
 const clock = () => {
   let now = 1000, id = 1; const due = new Map(); let frames = [];
@@ -46,7 +46,7 @@ const CLIPS = {
     await c.tap(...region(4)); await c.roll(2.5); c.mark('cities');
     await c.tap('#cities button', null, 1); await c.roll(1.5); await c.tap('#whole'); await c.roll(.3); c.mark('city'); await c.roll(2.4);
     c.mark('gems'); await c.tap('#kinds [data-kind=gem]'); await c.roll(2);
-    c.mark('place'); await c.tap('#card li button', 'Oualidia'); await c.roll(1.6); await c.scroll('#card', 430, 1.5); await c.roll(1.3);
+    c.mark('place'); await c.tap('#card li button', LANG === 'ar' ? 'Oualidia lagoon' : 'Oualidia'); await c.roll(1.6); await c.scroll('#card', 430, 1.5); await c.roll(1.3);
   },
   choose: async c => { await city(c, 3); await c.roll(.6); await c.tap('#kinds [data-kind=menu]'); await c.roll(1.3); await c.tap('[data-pick=quad]'); await c.roll(2.2); },
   move: async c => {
