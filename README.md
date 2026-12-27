@@ -10,7 +10,7 @@ Static app, no build step. Serve the folder and open it:
 - `js/city.js`: the region screen (map of every town, stars, type buttons, detail card)
 - `js/cities.js`: the cities of each region, with their photo, landscape and objects; also which city a place belongs to
 - `js/me.js`: saved places, My trip, the Morocco passport, Near me, the row of photos with today's hidden gem, and the pictures to share. All kept on the phone (`localStorage`: `khfi-me`, `khfi-plan`, `khfi-you`, `khfi-lang`)
-- `js/i18n.js`: languages; `js/lang/fr.js` and `js/lang/es.js`: English text on the left, translation on the right. A missing text shows in English. Have a native speaker read them before launch
+- `js/i18n.js`: languages; `js/lang/fr.js`, `es.js` and `ar.js` (Arabic, read from right to left): English text on the left, translation on the right. A missing text shows in English. Have a native speaker read them before launch
 - `sw.js`: opens Morocco Spots without internet; `offline.json`: the files behind the "Keep Morocco Spots on this phone" button. Run `python3 tools/build_offline.py` after adding or renaming files. When a picture changes, give it a new name
 - `manifest.webmanifest`, `assets/icons/`: name and icon when installed on a phone
 - `js/search.js`: search by meaning over all places, on the phone itself; `js/words.js`: its word meanings (`tools/build_words.py`), with French, Spanish, Arabic and Darija words from `data/words.json`
